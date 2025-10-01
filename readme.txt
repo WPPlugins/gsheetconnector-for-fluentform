@@ -1,0 +1,122 @@
+=== GSheetConnector for FluentForm ===
+Contributors: westerndeal, abdullah17, gsheetconnector
+Donate link: https://www.paypal.me/WesternDeal
+Author URL: https://www.gsheetconnector.com/
+Tags: fluent forms google sheet, google sheet, forms, fluent forms, google sheets integration
+Tested up to: 6.8
+Requires at least: 3.6
+Requires PHP: 8.2
+Requires Plugins: fluentform
+Stable tag: 1.0.8
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+This addon plugin helps to send your Fluent form submissions directly to your selected Google Sheet.
+
+== Description ==
+
+GSheetConnector for FluentForm is an addon plugin—a bridge between your [WordPress](https://wordpress.org/) based [Fluent Form](https://wordpress.org/plugins/fluentform/) forms and [Google Sheets](https://www.google.com/sheets/about/).
+
+When a visitor submits a Fluent Form on your website, their data is also sent to your connected Google Sheet.
+
+= 📝 Fluent Form ➜ to ✍️ Google Sheets =
+Easily connect your Fluent Forms to Google Sheets without writing code. This plugin helps you avoid manual errors by guiding you through the setup of sheet names and column headers step-by-step.
+
+= ⚡️ How to Use this Plugin =
+
+* **Step 1: In Google Sheets**
+➜ Log into your Google Account and open Google Sheets.  
+➜ Create a new Sheet and name it.  
+➜ Use or rename the default tab.  
+➜ Copy the Sheet Name, Sheet ID, Tab Name, and Tab ID (Refer to Screenshots)
+
+* **Step 2: In WordPress Admin**  
+➜ Create or edit the Fluent Form you want to sync.  
+➜ Navigate to the "Google Sheets" tab.  
+➜ Paste the copied Sheet and Tab names and click "Save".
+
+* **Step 3: Set up Google Sheet Columns**  
+➜ In Row 1 of your Google Sheet, use "date" as the first column.  
+➜ Use Fluent Form field names (submission tags) as headers for the remaining columns.
+
+= Important Notes =
+
+➜ Ensure names and spellings match exactly between your Sheet and form settings. Mismatches may result in sync failure.
+
+== Installation ==
+
+1. Upload `gsheetsconnector-for-fluentform` to `/wp-content/plugins/`, or install via Plugins > Add New > Search.
+2. Activate the plugin via the 'Plugins' screen.
+3. Go to `Fluent Form > Google Sheets` and click "Get Code" to authorize and connect to Google Sheets.
+4. Paste the Access Code and save.
+
+== Screenshots ==
+
+1. Google Sheet Integration and Auth Permissions.
+2. Sheet Name and Tab Name input fields.
+3. Column header mapping to Fluent Form fields.
+4. Role Settings configuration.
+5. Fluent Form Database integration.
+6. Beta features view.
+7. System status screen.
+
+== Frequently Asked Questions ==
+
+= Why isn't the data sent to the spreadsheet? Fluent Form is just spinning. =
+
+If it spins indefinitely and doesn’t send, check:
+
+1. Access Code is correct (see debug log)
+2. Sheet or Tab name spelling is correct
+3. Column headers follow the naming rules (use lowercase letters, no spaces, special characters, etc.)
+
+= How do I get the Google Access Code? =
+
+* Go to `Fluent Form > Google Sheets`, click "Get Code"
+* Allow access via your Google account
+* Copy the generated code and paste it back into the plugin settings.
+
+== External services ==
+
+This plugin connects Fluent Forms with Google Sheets using Google APIs.
+
+1. Google APIs (Sheets & Drive)
+- Purpose: Send form submissions to Google Sheets.
+- Data: Selected form submission data is sent. Tokens (and sheet details in Pro) are stored only in the site’s own database.
+- Scopes: spreadsheets, drive.file
+- Terms: https://policies.google.com/terms
+- Privacy: https://policies.google.com/privacy
+
+2. Google OAuth 2.0
+- Purpose: Secure authentication with Google.
+- Data: Authentication requests and tokens (stored locally).
+- Terms: https://developers.google.com/terms
+- Privacy: https://policies.google.com/privacy
+
+3. GSheetConnector Auth Service
+- Purpose: Facilitate Google OAuth connection.
+- Data: Only site URL and plugin ID during authentication. No form data stored.
+- Terms: https://www.gsheetconnector.com/terms-condition
+- Privacy: https://www.gsheetconnector.com/privacy-policy
+
+
+== Changelog ==
+
+= 1.0.8 (27-09-2025) =
+Added: Add Freemius Integration.
+
+= 1.0.7 =
+Fix: Removed heredoc in Batch.php to comply with coding standards.
+
+= 1.0.6 =
+Fix: Update the library files to the latest google-api-php-client v2.18.3 for PHP 8.3.
+
+= 1.0.5 =
+Fix: update library files to resolve compatibility issue.
+
+= 1.0.4 =
+Fixed: Warnings and errors reported by Plugin Check.
+
+= 1.0 =
+* First public release
+* Integrates Fluent Form with Google Sheets
