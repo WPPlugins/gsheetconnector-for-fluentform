@@ -14,8 +14,8 @@ function remove_footer_admin()
 {
   ?>
   <p id="footer-left" class="alignleft">
-    <?php echo esc_html("Please rate", "gsheetconnector-for-fluentform"); ?><strong><?php echo esc_html('Fluent Forms GSheetConnector', 'gsheetconnector-for-fluentform'); ?></strong>
-    <a href="#" target="_blank" rel="noopener noreferrer">★★★★★</a> on <a href="#" target="_blank"
+    <?php echo esc_html("Please rate ", "gsheetconnector-for-fluentform"); ?><strong><?php echo esc_html('Fluent Forms GSheetConnector', 'gsheetconnector-for-fluentform'); ?></strong>
+    <a href="https://wordpress.org/support/plugin/gsheetconnector-for-fluentform/reviews/" target="_blank" rel="noopener noreferrer">★★★★★</a> on <a href="https://wordpress.org/support/plugin/gsheetconnector-for-fluentform/reviews/" target="_blank"
       rel="noopener"><?php echo esc_html("WordPress.org", 'gsheetconnector-for-fluentform'); ?></a>
     <?php echo esc_html(__('to help us spread the word.', 'gsheetconnector-for-fluentform')); ?>
   </p>
@@ -29,7 +29,7 @@ add_filter('admin_footer_text', 'remove_footer_admin');
   <ul class="gsheetconnect-footer-promotion-links">
     <li> <a href="https://www.gsheetconnector.com/support"
         target="_blank"><?php echo esc_html(__('Support', 'gsheetconnector-for-fluentform')); ?></a> </li>
-    <li> <a href="https://support.gsheetconnector.com/kb/ninjaforms-gsheetconnector-introduction"
+    <li> <a href="https://www.gsheetconnector.com/docs/fluent-forms-gsheetconnector"
         target="_blank"><?php echo esc_html(__('Docs', 'gsheetconnector-for-fluentform')); ?></a> </li>
     <li> <a href="https://www.facebook.com/gsheetconnectorofficial"
         target="_blank"><?php echo esc_html(__('VIP Circle', 'gsheetconnector-for-fluentform')); ?> </a> </li>

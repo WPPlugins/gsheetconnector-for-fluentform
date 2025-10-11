@@ -16,6 +16,8 @@
  *
  * PHP version 5 and 7
  *
+ * @category  Crypt
+ * @package   EC
  * @author    Jim Wigginton <terrafrost@php.net>
  * @copyright 2019 Jim Wigginton
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
@@ -32,14 +34,16 @@ use phpseclib3\Math\PrimeField\Integer as PrimeInteger;
 /**
  * Curves over y^2 = x^3 + a*x + x
  *
+ * @package EC
  * @author  Jim Wigginton <terrafrost@php.net>
+ * @access  public
  */
 class Montgomery extends Base
 {
     /**
      * Prime Field Integer factory
      *
-     * @var PrimeField
+     * @var \phpseclib3\Math\PrimeField
      */
     protected $factory;
 
@@ -219,7 +223,7 @@ class Montgomery extends Base
     public function multiplyPoint(array $p, BigInteger $d)
     {
         $p1 = [$this->one, $this->zero];
-        $alreadyInternal = isset($p[1]);
+        $alreadyInternal = isset($x[1]);
         $p2 = $this->convertToInternal($p);
         $x = $p[0];
 

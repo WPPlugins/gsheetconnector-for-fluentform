@@ -26,35 +26,24 @@ $feedList = $wpdb->get_results(
 
 // Check if the user is authenticated
 $authenticated = get_option('gscfff_fluentform_token');
-// $authenticatedManual = get_option('fluentform_token_manual');
 $gscfff_fluentform_manual_setting = get_option('gscfff_fluentform_manual_setting');
 $gsc_ff_is_valid = get_option('gscfff_fluentform_verify');
 $show_setting = 0;
 $selected_method = '';
 
-if ($gscfff_fluentform_manual_setting == 0) {
-    $selected_method = esc_html('Use Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-for-fluentform');
-} elseif ($gscfff_fluentform_manual_setting == 1) {
-    $selected_method = esc_html('Use Manual Client/Secret Key (Use Your Google API Configuration)', 'gsheetconnector-for-fluentform');
-} elseif ($gscfff_fluentform_manual_setting == 2) {
-    $selected_method = esc_html('Service Account (Recommended)', 'gsheetconnector-for-fluentform');
+if ($gscfff_fluentform_manual_setting === '0') {
+    $selected_method = esc_html__('Use Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-for-fluentform');
 }
 
 // Check if the user is authenticated when saving existing API method
 if ((!empty($authenticated) && $gsc_ff_is_valid == 'valid' && $gscfff_fluentform_manual_setting == 0)) {
     $show_setting = 1;
 }
-
-// Check if the user is authenticated when saving manual API method
-elseif (!empty($authenticatedManual) && $gsc_ff_is_valid == 'valid' && $gscfff_fluentform_manual_setting == 1) {
-    $show_setting = 1;
-} elseif ($gscfff_fluentform_manual_setting == 2 && $gsc_ff_is_valid == 'valid') {
-    $show_setting = 1;
-} else {
-    ?>
+else {
+?>
     <?php
     if ($gscfff_fluentform_manual_setting == 0) {
-        $selected_method = __('Use Existing Client/Secret Key (Recommended if handling small data sets).', 'gsheetconnector-for-fluentform'); ?>
+        $selected_method = esc_html__('Use Existing Client/Secret Key (Recommended if handling small data sets).', 'gsheetconnector-for-fluentform'); ?>
         <div class="msg warning-msg">
             <i class="fa-solid fa-triangle-exclamation"></i>
             <p>
@@ -63,7 +52,7 @@ elseif (!empty($authenticatedManual) && $gsc_ff_is_valid == 'valid' && $gscfff_f
                 <br><br>
                 <strong><?php esc_html_e('Important:', 'gsheetconnector-for-fluentform'); ?></strong>
                 <?php esc_html_e("It looks like you haven't configured this yet.", 'gsheetconnector-for-fluentform'); ?>
-                <a href="admin.php?page=gf_googlesheet&tab=integration" target="_blank">
+                <a href="admin.php?page=fluentform-google-sheet-config&tab=integration" target="_blank">
                     <?php esc_html_e('Click here to configure it now.', 'gsheetconnector-for-fluentform'); ?>
                 </a>
                 <br>
@@ -79,59 +68,9 @@ elseif (!empty($authenticatedManual) && $gsc_ff_is_valid == 'valid' && $gscfff_f
                 <?php esc_html_e('permissions to enable and complete the configuration settings.', 'gsheetconnector-for-fluentform'); ?>
             </p>
         </div>
-        <?php
-    } elseif ($gscfff_fluentform_manual_setting == 1) {
-        $selected_method = __('Use Manual Client/Secret Key (Recommended if using Google Workspace).', 'gsheetconnector-for-fluentform'); ?>
-        <div class="msg warning-msg">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p>
-                <strong><?php esc_html_e('Make Sure, your selected Method is:', 'gsheetconnector-for-fluentform'); ?></strong>
-                <?php echo esc_html($selected_method); ?>
-                <br><br>
-                <strong><?php esc_html_e('Important:', 'gsheetconnector-for-fluentform'); ?></strong>
-                <?php esc_html_e("It looks like you haven't configured this yet.", 'gsheetconnector-for-fluentform'); ?>
-                <a href="admin.php?page=gf_googlesheet&tab=integration" target="_blank">
-                    <?php esc_html_e('Click here to configure it now.', 'gsheetconnector-for-fluentform'); ?>
-                </a>
-                <br>
-                <strong><?php esc_html_e('Please', 'gsheetconnector-for-fluentform'); ?></strong>
-                <?php esc_html_e('refer to', 'gsheetconnector-for-fluentform'); ?>
-                <a href="#" target="_blank">
-                    <?php esc_html_e('this guide', 'gsheetconnector-for-fluentform'); ?>
-                </a>
-                <?php esc_html_e('for setup instructions.', 'gsheetconnector-for-fluentform'); ?>
-                <br>
-                <?php esc_html_e('You must authenticate using your Google Account with', 'gsheetconnector-for-fluentform'); ?>
-                <strong><?php esc_html_e('Google Drive and Google Sheets', 'gsheetconnector-for-fluentform'); ?></strong>
-                <?php esc_html_e('permissions to enable and complete the configuration settings.', 'gsheetconnector-for-fluentform'); ?>
-            </p>
-        </div>
-        <?php
-    } elseif ($gscfff_fluentform_manual_setting == 2) {
-        $selected_method = __('Service Account (Recommended if using a personal Google Account).', 'gsheetconnector-for-fluentform'); ?>
-        <div class="msg warning-msg">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p>
-                <strong><?php esc_html_e('Make Sure, your selected Method is:', 'gsheetconnector-for-fluentform'); ?></strong>
-                <?php echo esc_html($selected_method); ?>
-                <br><br>
-                <strong><?php esc_html_e('Please', 'gsheetconnector-for-fluentform'); ?></strong>
-                <?php esc_html_e('refer to', 'gsheetconnector-for-fluentform'); ?>
-                <a href="#" target="_blank">
-                    <?php esc_html_e('this guide', 'gsheetconnector-for-fluentform'); ?>
-                </a>
-                <?php esc_html_e('for setup instructions.', 'gsheetconnector-for-fluentform'); ?>
-                <br>
-                <strong><?php esc_html_e('Important:', 'gsheetconnector-for-fluentform'); ?></strong>
-                <?php esc_html_e("It looks like you haven't configured this yet.", 'gsheetconnector-for-fluentform'); ?>
-                <a href="admin.php?page=gf_googlesheet&tab=integration" target="_blank">
-                    <?php esc_html_e('Click here to configure it now.', 'gsheetconnector-for-fluentform'); ?>
-                </a>
-            </p>
-        </div>
-        <?php
+    <?php
     }
-?>
+    ?>
 <?php
 }
 
@@ -159,7 +98,7 @@ if ($show_setting == 1) { ?>
                             <input type="text" id="feed_name" class="feedName" name="feed_name" />
 
                             <label
-                                for="gsc-fluentform_form_select"><?php echo esc_html('Select Form:', 'gsheetconnector-for-fluentform'); ?></label>
+                                for="gsc-fluentform_form_select"><?php echo esc_html('Select Form', 'gsheetconnector-for-fluentform'); ?></label>
                             <select id="gsc-fluentform_form_select" name="gsc-fluentforms" class="gsc-fluentforms">
                                 <option value=""><?php echo esc_html('Select Form', 'gsheetconnector-for-fluentform'); ?>
                                 </option>
@@ -171,7 +110,7 @@ if ($show_setting == 1) { ?>
                                         <option value="<?php echo esc_attr($gsc_ff_form->id); ?>">
                                             <?php echo esc_html($gsc_ff_form->title); ?>
                                         </option>
-                                    <?php }
+                                <?php }
                                 }
                                 ?>
                             </select>
@@ -189,7 +128,7 @@ if ($show_setting == 1) { ?>
                 <table style="border:'0'" id="gsc-fluentformformtable">
                     <?php
                     if (!empty($feedList)) {
-                        ?>
+                    ?>
                         <tr>
                             <th><?php echo esc_html('Sr No', 'gsheetconnector-for-fluentform'); ?></th>
                             <th><?php echo esc_html('Form ID', 'gsheetconnector-for-fluentform'); ?></th>
@@ -208,7 +147,7 @@ if ($show_setting == 1) { ?>
                             $form_id = $value->post_id;
                             $form_name = $wpdb->get_var($wpdb->prepare("SELECT title FROM {$wpdb->prefix}fluentform_forms WHERE id = %d", $form_id));
                             $embed_pages = get_pages_with_fluentform_shortcode($form_id);
-                            ?>
+                        ?>
                             <tr id="feed-<?php echo esc_attr($value->meta_id); ?>">
                                 <td><?php echo esc_html($key + 1); ?></td>
                                 <td><?php echo esc_html($value->post_id); ?></td>
@@ -216,38 +155,42 @@ if ($show_setting == 1) { ?>
                                     <div class="feed-info">
                                         <div class="feed-title"><?php echo esc_html($value->meta_key); ?></div>
                                     </div>
-                    </div> <!-- Feed Info #end -->
-                    </td>
-                    <td><?php echo esc_html($form_name); ?></td> <!-- New Column for Form Name -->
-                    <td><a
-                            href="?page=fluentform-google-sheet-config&tab=google-sheet&form_id=<?php echo esc_attr($value->post_id); ?>&feed_id=<?php echo esc_attr($value->meta_id); ?>"><i
-                                class="fa-regular fa-pen-to-square"></i></a></td>
-                    <td>
-                        <a href="#" data-feed-id="<?php echo esc_attr($value->meta_id); ?>" class="delete gscfff-gs-btn delete-feed">
-                            <i class="fa-regular fa-trash-can"></i></a>
-                    </td>
-                    <td><a href="<?php echo esc_url(home_url('/?fluent_forms_pages=1&design_mode=1&preview_id=' . $form_id . '#gscfff_preview')); ?>"
-                            target="_blank">
+            </div> <!-- Feed Info #end -->
+            </td>
+            <td><?php echo esc_html($form_name); ?></td> <!-- New Column for Form Name -->
+            <td><a
+                    href="?page=fluentform-google-sheet-config&tab=google-sheet&form_id=<?php echo esc_attr($value->post_id); ?>&feed_id=<?php echo esc_attr($value->meta_id); ?>"><i
+                        class="fa-regular fa-pen-to-square"></i></a></td>
+            <td>
 
-                            <i class="fa-regular fa-eye"></i></a></td>
-                    </tr>
-                    <?php
+                <a href="#" data-feed-id="<?php echo esc_attr($value->meta_id); ?>" class="delete gscfff-gs-btn delete-feed">
+                    <i class="fa-regular fa-trash-can"></i></a>
+                    <span class="loading-sign-delete-feed-<?php echo $value->meta_id; ?>">
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+            </td>
+            <td><a href="<?php echo esc_url(home_url('/?fluent_forms_pages=1&design_mode=1&preview_id=' . $form_id . '#gscfff_preview')); ?>"
+                    target="_blank">
+
+                    <i class="fa-regular fa-eye"></i></a></td>
+            </tr>
+        <?php
                         }
                     } else {
-                        ?>
-                <tr>
-                    <td colspan="4">
-                        <h3><?php echo esc_html('No feeds found', 'gsheetconnector-for-fluentform'); ?></h3>
-                    </td>
-                </tr>
-                <?php
+        ?>
+        <tr>
+            <td colspan="4">
+                <h3><?php echo esc_html('No feeds found', 'gsheetconnector-for-fluentform'); ?></h3>
+            </td>
+        </tr>
+    <?php
                     }
-                    ?>
-            </table>
+    ?>
+    </table>
         </div>
     </div>
     </div>
-    <?php
+<?php
 }
 
 /**

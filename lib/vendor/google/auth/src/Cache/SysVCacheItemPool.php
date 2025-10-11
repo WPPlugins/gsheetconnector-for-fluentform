@@ -68,8 +68,7 @@ class SysVCacheItemPool implements CacheItemPoolInterface
      *     [optional] Configuration options.
      *
      *     @type int    $variableKey The variable key for getting the data from the shared memory. **Defaults to** 1.
-     *     @type string $proj        The project identifier for ftok. This needs to be a one character string.
-     *                               **Defaults to** 'A'.
+     *     @type string $proj        The project identifier for ftok. This needs to be a one character string. **Defaults to** 'A'.
      *     @type int    $memsize     The memory size in bytes for shm_attach. **Defaults to** 10000.
      *     @type int    $perm        The permission for shm_attach. **Defaults to** 0600.
      * }
@@ -110,10 +109,11 @@ class SysVCacheItemPool implements CacheItemPoolInterface
     {
         $this->loadItems();
         $items = [];
+        $itemClass = \PHP_VERSION_ID >= 80000 ? TypedItem::class : Item::class;
         foreach ($keys as $key) {
             $items[$key] = $this->hasItem($key) ?
                 clone $this->items[$key] :
-                new TypedItem($key);
+                new $itemClass($key);
         }
         return $items;
     }

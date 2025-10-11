@@ -1,9 +1,10 @@
 <?php
+
 /**
  * Plugin Name: GSheetConnector for FluentForm
  * Plugin URI: https://www.gsheetconnector.com/gsheetconnector-for-fluentForms
  * Description: Send your Fluent Forms data to your Google Sheets.
- * Version: 1.0.8
+ * Version: 1.0.9
  * Author: GSheetConnector
  * Author URI: https://www.gsheetconnector.com/
  * License:      GPLv2
@@ -17,57 +18,59 @@ if (!defined('ABSPATH')) {
 }
 if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for-fluentform/gsheetconnector-for-fluentform.php')) {
 
-   if ( ! function_exists( 'gscfff_ff' ) ) {
-    // Create a helper function for easy SDK access.
-    function gscfff_ff() {
-        global $gscfff_ff;
+    if (! function_exists('gscfff_ff')) {
 
-        if ( ! isset( $gscfff_ff ) ) {
-            // Activate multisite network integration.
-            if ( ! defined( 'WP_FS__PRODUCT_20928_MULTISITE' ) ) {
-                define( 'WP_FS__PRODUCT_20928_MULTISITE', true );
+        // Create a helper function for easy SDK access.
+
+        function gscfff_ff()
+        {
+            global $gscfff_ff;
+
+            if (! isset($gscfff_ff)) {
+                // Activate multisite network integration.
+                if (! defined('WP_FS__PRODUCT_20928_MULTISITE')) {
+                    define('WP_FS__PRODUCT_20928_MULTISITE', true);
+                }
+
+                // Include Freemius SDK.
+                require_once dirname(__FILE__) . '/lib/vendor/freemius/start.php';
+                $gscfff_ff = fs_dynamic_init(array(
+                    'id'                  => '20928',
+                    'slug'                => 'gsheetconnector-for-fluentform',
+                    'type'                => 'plugin',
+                    'public_key'          => 'pk_aec51fceb5febbc08b0a0d651a6de',
+                    'is_premium'          => false,
+                    'has_addons'          => false,
+                    'has_paid_plans'      => false,
+                    'menu'                => array(
+                        'slug'           => 'fluentform-google-sheet-config',
+                        'first-path'     => 'admin.php?page=fluentform-google-sheet-config',
+                        'account'        => false,
+                        'support'        => false,
+                    ),
+                ));
             }
-
-            // Include Freemius SDK.
-            require_once dirname( __FILE__ ) . '/lib/vendor/freemius/start.php';
-             $gscfff_ff = fs_dynamic_init( array(
-                'id'                  => '20928',
-                'slug'                => 'gsheetconnector-for-fluentform',
-                'type'                => 'plugin',
-                'public_key'          => 'pk_aec51fceb5febbc08b0a0d651a6de',
-                'is_premium'          => false,
-                'has_addons'          => false,
-                'has_paid_plans'      => false,
-                'menu'                => array(
-                    'slug'           => 'fluentform-google-sheet-config',
-                    'first-path'     => 'admin.php?page=fluentform-google-sheet-config',
-                    'account'        => false,
-                    'support'        => false,
-                ),
-            ) );
+            return $gscfff_ff;
         }
-
-        return $gscfff_ff;
+        // Init Freemius.
+        gscfff_ff();
+        // Signal that SDK was initiated.
+        do_action('gscfff_ff_loaded');
     }
-
-    // Init Freemius.
-    gscfff_ff();
-    // Signal that SDK was initiated.
-    do_action( 'gscfff_ff_loaded' );
-}
 }
 
 if (!function_exists('is_plugin_active')) {
     require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
-if (is_plugin_active('gsheetconnector-for-fluentform-pro/gsheetsconnector-for-fluentform-pro.php')) {
+
+if (is_plugin_active('gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro.php')) {
     return;
 }
 
 // Declare some global constants
 
-define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.0.8');
-define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.0.8');
+define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.0.9');
+define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.0.9');
 define('GSCFFF_FLUENTFORM_CONNECTOR_ROOT', __DIR__);
 define('GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME', plugin_basename(__FILE__));
 define('GSCFFF_FLUENTFORM_CONNECTOR_PATH', plugin_dir_path(__FILE__));
@@ -132,6 +135,9 @@ class GSCFFF_FluentForm_Connector_Init
 
         // Send form data to Google Sheets on submission
         add_action('fluentform_submission_inserted', array($this, 'send_form_fields_to_google_sheets_feed'), 10, 3);
+
+        // AJAX call to clear debug logs
+        add_action('wp_ajax_gscfff_clear_logs', array($this, 'gscfff_clear_logs'));
     }
 
     /**
@@ -424,9 +430,6 @@ class GSCFFF_FluentForm_Connector_Init
     private function run_for_site()
     {
         try {
-            // if (!get_option('fluentform_token_manual')) {
-            //     update_option('fluentform_token_manual', '');
-            // }
             if (!get_option('gscfff_fluentform_token')) {
                 update_option('gscfff_fluentform_token', '');
             }
@@ -445,7 +448,7 @@ class GSCFFF_FluentForm_Connector_Init
     }
 
     /**
-     * deactivate the plugin
+     * Deactivate the plugin
      *
      * @since 1.0.0
      */
@@ -521,22 +524,6 @@ class GSCFFF_FluentForm_Connector_Init
     {
 
         try {
-            $saved_value = get_option('gscfff_fluentform_uninstall_plugin_settings', 'No'); // Default to 'No' if option is not set
-            if ($saved_value === 'Yes') {
-                // delete_option('fluentform_token_manual');
-                delete_option('gscfff_fluentform_verify');
-                delete_option('gscfff_fluentform_manual_setting');
-                delete_option('gscfff_fluentform_token');
-                delete_option('gscfff_fluentform_access_code');
-                delete_option('gscfff_fluentform_free_api_creds');
-                delete_option('gscfff_fluentform_debug_log_file');
-                delete_option('gscfff_fluentform_service_account_json');
-                delete_option('gscfff_fluentform_auth_method');
-                delete_option('gscfff_is_new_client_secret_fluentform_gscfree');
-                delete_option('gscfff_fluentform_uninstall_plugin_settings');
-                delete_post_meta_by_key('gscfff_fluentform_feeds_sheet_settings');
-                delete_post_meta_by_key('gscfff_fluentform_feeds');
-            }
         } catch (Exception $e) {
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('Something Wrong : - ' . $e->getMessage());
         }
@@ -582,6 +569,16 @@ class GSCFFF_FluentForm_Connector_Init
 
         if (is_admin()) {
             wp_enqueue_script(
+                'gsc-connector-extensions-pro',
+                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/js/gs-connector-extensions.js',
+                array(),
+                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+                true
+            );
+        }
+
+        if (is_admin()) {
+            wp_enqueue_script(
                 'gsc-connector-systeminfo',
                 GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/js/gs-connector-systeminfo.js',
                 array(),
@@ -592,7 +589,7 @@ class GSCFFF_FluentForm_Connector_Init
     }
 
     /**
-     * enqueue css
+     * Enqueue css
      *
      * @since 1.0.0
      */
@@ -636,6 +633,9 @@ class GSCFFF_FluentForm_Connector_Init
         if (!class_exists('GSCFFF_Fluentform_role_settings')) {
             include(GSCFFF_FLUENTFORM_CONNECTOR_PATH . 'includes/pages/gs-fluentform-role-setting.php');
         }
+        if (!class_exists('GSCFFF_FluentForm_Extensions')) {
+            include(GSCFFF_FLUENTFORM_CONNECTOR_PATH . 'includes/pages/extensions/gs-fluentform-extension-service.php');
+        }
     }
 
     /**
@@ -648,7 +648,7 @@ class GSCFFF_FluentForm_Connector_Init
 
     /**
      * 
-     * system information.
+     * System information.
      * @since 1.0.0
      */
 
@@ -674,26 +674,20 @@ class GSCFFF_FluentForm_Connector_Init
 
         // Check plugin version and subscription plan.
         $plugin_version = defined('GSCFFF_FLUENTFORM_CONNECTOR_VERSION') ? GSCFFF_FLUENTFORM_CONNECTOR_VERSION : 'N/A';
+        $plugin_data = get_plugin_data(__FILE__);
+        $plugin_name = $plugin_data['Name'];
         $subscription_plan = 'FREE';
-        $api_token_auto = get_option('gscfff_fluentform_token');
-        $auth_method = get_option('gscfff_fluentform_auth_method');
-        $service_json = get_option('gscfff_fluentform_service_account_json');
 
-        if ($auth_method == "auto") {
+        $api_token_auto = get_option('gscfff_fluentform_token');
+        $auth_method = get_option('gscfff_fluentform_manual_setting');
+
+
+
+
+        if ($auth_method === '0') {
             $gscfff_google_sheet_auto = new GSC_FluentForm_GoogleSheet();
             $email_account_auto = $gscfff_google_sheet_auto->gsheet_print_google_account_email();
             $connected_email = !empty($email_account_auto) ? esc_html($email_account_auto) : 'Not Auth';
-        } elseif (($auth_method == 'service')) {
-            $client_email = '';
-            $json_is_valid = false;
-            if (!empty($service_json)) {
-                $decoded = json_decode($service_json, true);
-                if (json_last_error() === JSON_ERROR_NONE && isset($decoded['client_email'])) {
-                    $client_email = sanitize_email($decoded['client_email']); // sanitize before saving
-                    $json_is_valid = true;
-                }
-            }
-            $connected_email = !empty($client_email) ? esc_html($client_email) : 'Not Auth';
         } else {
             // Auto authentication is the  method available.
             $connected_email = 'Not Auth';
@@ -709,19 +703,20 @@ class GSCFFF_FluentForm_Connector_Init
         $system_info .= '<div id="info-container" class="info-content" style="display:none;">';
         $system_info .= '<h3>GSheetConnector</h3>';
         $system_info .= '<table>';
+        $system_info .= '<tr><td>Plugin Name</td><td>' . esc_html($plugin_name) . '</td></tr>';
         $system_info .= '<tr><td>Plugin Version</td><td>' . esc_html($plugin_version) . '</td></tr>';
         $system_info .= '<tr><td>Plugin Subscription Plan</td><td>' . esc_html($subscription_plan) . '</td></tr>';
         $system_info .= '<tr><td>Connected Email Account</td><td>' . $connected_email . '</td></tr>';
+
         if ($search_permission == "Given") {
             $gscpclass = 'gscpermission-given';
         } else {
             $gscpclass = 'gscpermission-notgiven';
         }
-        if ($auth_method === "auto") {
-            $system_info .= '<tr><td>Google Drive Permission</td><td class="' . $gscpclass . '">' . esc_html($search_permission) . '</td></tr>';
-            $system_info .= '<tr><td>Google Sheet Permission</td><td class="' . $gscpclass . '">' . esc_html($search_permission) . '</td></tr>';
-        } else {
-        }
+
+        $system_info .= '<tr><td>Google Drive Permission</td><td class="' . $gscpclass . '">' . esc_html($search_permission) . '</td></tr>';
+        $system_info .= '<tr><td>Google Sheet Permission</td><td class="' . $gscpclass . '">' . esc_html($search_permission) . '</td></tr>';
+
         //$system_info .= '<tr><td>Google Drive Permission</td><td>' . esc_html( $search_permission ) . '</td></tr>';
         //$system_info .= '<tr><td>Google Sheet Permission</td><td>' . esc_html( $search_permission ) . '</td></tr>';
         $system_info .= '</table>';
@@ -997,6 +992,78 @@ class GSCFFF_FluentForm_Connector_Init
         $system_info .= '</div>';
 
         return $system_info;
+    }
+
+    /**
+     * Display the last 100 lines from the WordPress debug.log file in a textarea.
+     *
+     * @since 1.0.9
+     */
+
+    public function gscfff_display_error_log()
+    {
+        // Define the path to your debug log file in uploads
+        $debug_log_file = WP_CONTENT_DIR . '/debug.log';
+
+        // Check if the debug log file exists.
+        if (file_exists($debug_log_file)) {
+            // Read the contents of the debug log file.
+            $debug_log_contents = file_get_contents($debug_log_file);
+
+            // Split the log content into an array of lines.
+            $log_lines = explode("\n", $debug_log_contents);
+
+            // Get the last 100 lines in reversed order.
+            $last_100_lines = array_slice(array_reverse($log_lines), 0, 100);
+
+            // Join the lines back together with line breaks.
+            $last_100_log = implode("\n", $last_100_lines);
+
+            // Output the last 100 lines in reversed order in a textarea.
+?>
+            <textarea class="errorlog" rows="20" cols="80"><?php echo esc_textarea($last_100_log); ?></textarea>
+<?php
+        } else {
+            echo 'Debug log file not found.';
+        }
+    }
+
+    /**
+     * AJAX function - clear log file for system status tab
+     *
+     * @since 1.0.9
+     */
+
+    public function gscfff_clear_logs()
+    {
+        // nonce check
+        check_ajax_referer('gscfff-ajax-nonce', 'security');
+
+        $ffexistDebugFile = get_option('gscfff_debug_log_file');
+        $clear_file_msg = '';
+        // check if debug unique log file exist or not then exists to clear file
+        if (!empty($ffexistDebugFile) && file_exists($ffexistDebugFile)) {
+
+            // $handle = fopen($ffexistDebugFile, 'w');
+            // fclose($handle);
+
+            global $wp_filesystem;
+            if (empty($wp_filesystem)) {
+                require_once ABSPATH . 'wp-admin/includes/file.php';
+                WP_Filesystem();
+            }
+            // $wp_filesystem->put_contents($ffexistDebugFile, '', FS_CHMOD_FILE);
+            if ($wp_filesystem->exists($ffexistDebugFile)) {
+                $wp_filesystem->delete($ffexistDebugFile);
+            }
+            delete_option('gscfff_debug_log_file');
+
+            $clear_file_msg = 'Logs are cleared.';
+        } else {
+            $clear_file_msg = 'No log file exists as no clear logs.';
+        }
+
+        wp_send_json_success($clear_file_msg);
     }
 }
 // Initialize the google sheet connector class

@@ -207,9 +207,12 @@ class GSCFFF_Fluentform_Connector_Utility
         }
         $upload_dir = wp_upload_dir();
         $log_dir = trailingslashit($upload_dir['basedir']) . 'gsc-fluent-logs/';
-        $log_file = get_option('gscfff_fluentform_debug_log_file');
+        $log_file = get_option('gscfff_debug_log_file');
         $timestamp = gmdate('Y-m-d H:i:s') . "\t PHP " . phpversion() . "\t";
         try {
+            if (!$wp_filesystem->is_dir($log_dir)) {
+                $wp_filesystem->mkdir($log_dir, FS_CHMOD_DIR);
+            }
             // Protect directory with .htaccess
             $wp_filesystem->put_contents($log_dir . '.htaccess', "Deny from all\n", FS_CHMOD_FILE);
             $old_file = $log_dir . 'log.txt';
@@ -226,7 +229,7 @@ class GSCFFF_Fluentform_Connector_Utility
                 $new_log_file = $log_dir . 'log-' . uniqid() . '.txt';
                 $log_content = "Log created at " . gmdate('Y-m-d H:i:s') . "\r\n" . $log_message;
                 if ($wp_filesystem->put_contents($new_log_file, $log_content, FS_CHMOD_FILE)) {
-                    update_option('gscfff_fluentform_debug_log_file', $new_log_file);
+                    update_option('gscfff_debug_log_file', $new_log_file);
                 }
             }
         } catch (Exception $e) {

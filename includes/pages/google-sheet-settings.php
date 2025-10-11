@@ -66,6 +66,7 @@ $tabs = array(
     'integration' => esc_html('Integration', 'gsheetconnector-for-fluentform'),
     'google-sheet' => esc_html('Form Feeds', 'gsheetconnector-for-fluentform'),
     'gsc_fluentform_settings' => esc_html('Settings', 'gsheetconnector-for-fluentform'),
+    'extension' => esc_html('Extensions', 'gsheetconnector-for-fluentform'),
 );
 
 echo '<div id="icon-themes" class="icon32"><br></div>';
@@ -99,6 +100,9 @@ switch ($active_tab) {
         break;
     case 'gsc_fluentform_settings':
         include(GSCFFF_FLUENTFORM_CONNECTOR_PATH . "includes/pages/gs-fluentform-sheet-setting.php");
+        break;
+    case 'extension':
+        include(GSCFFF_FLUENTFORM_CONNECTOR_PATH . "includes/pages/extensions/extensions.php");
         break;
 }
 ?>

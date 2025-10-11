@@ -26,7 +26,7 @@ use Google\Service\Sheets\SearchDeveloperMetadataResponse;
  * Typical usage is:
  *  <code>
  *   $sheetsService = new Google\Service\Sheets(...);
- *   $developerMetadata = $sheetsService->spreadsheets_developerMetadata;
+ *   $developerMetadata = $sheetsService->developerMetadata;
  *  </code>
  */
 class SpreadsheetsDeveloperMetadata extends \Google\Service\Resource
@@ -41,7 +41,6 @@ class SpreadsheetsDeveloperMetadata extends \Google\Service\Resource
    * @param int $metadataId The ID of the developer metadata to retrieve.
    * @param array $optParams Optional parameters.
    * @return DeveloperMetadata
-   * @throws \Google\Service\Exception
    */
   public function get($spreadsheetId, $metadataId, $optParams = [])
   {
@@ -62,7 +61,6 @@ class SpreadsheetsDeveloperMetadata extends \Google\Service\Resource
    * @param SearchDeveloperMetadataRequest $postBody
    * @param array $optParams Optional parameters.
    * @return SearchDeveloperMetadataResponse
-   * @throws \Google\Service\Exception
    */
   public function search($spreadsheetId, SearchDeveloperMetadataRequest $postBody, $optParams = [])
   {

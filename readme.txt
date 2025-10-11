@@ -3,11 +3,12 @@ Contributors: westerndeal, abdullah17, gsheetconnector
 Donate link: https://www.paypal.me/WesternDeal
 Author URL: https://www.gsheetconnector.com/
 Tags: fluent forms google sheet, google sheet, forms, fluent forms, google sheets integration
+Docs: https://www.gsheetconnector.com/docs/fluent-forms-gsheetconnector
 Tested up to: 6.8
 Requires at least: 3.6
-Requires PHP: 8.2
+Requires PHP: 7.4
 Requires Plugins: fluentform
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,13 +53,13 @@ Easily connect your Fluent Forms to Google Sheets without writing code. This plu
 
 == Screenshots ==
 
-1. Google Sheet Integration and Auth Permissions.
-2. Sheet Name and Tab Name input fields.
-3. Column header mapping to Fluent Form fields.
-4. Role Settings configuration.
-5. Fluent Form Database integration.
+1. Google Sheet Integration Shown with Authentication along with Permissions.
+2. How to create feeds and display the Sheet name and Tab name.
+3. Entering the Field Header Names Manually in the Connected Sheet and Submitting the form.
+4. General Settings.
+5. Role Settings.
 6. Beta features view.
-7. System status screen.
+7. System Status.
 
 == Frequently Asked Questions ==
 
@@ -102,17 +103,24 @@ This plugin connects Fluent Forms with Google Sheets using Google APIs.
 
 == Changelog ==
 
+= 1.0.9 (09-10-2025) =
+Updated: Lib folder compatibility changes for PHP 7.4
+Added: Debug log in System Info.
+Added: Extension tab.
+Removed: Service Account.
+Fixed: Warnings and errors reported by Plugin Check.
+
 = 1.0.8 (27-09-2025) =
 Added: Add Freemius Integration.
 
 = 1.0.7 =
-Fix: Removed heredoc in Batch.php to comply with coding standards.
+Fixed: Removed heredoc in Batch.php to comply with coding standards.
 
 = 1.0.6 =
-Fix: Update the library files to the latest google-api-php-client v2.18.3 for PHP 8.3.
+Fixed: Update the library files to the latest google-api-php-client v2.18.3 for PHP 8.3.
 
 = 1.0.5 =
-Fix: update library files to resolve compatibility issue.
+Fixed: update library files to resolve compatibility issue.
 
 = 1.0.4 =
 Fixed: Warnings and errors reported by Plugin Check.

@@ -34,31 +34,6 @@ class GSCFFF_Integration_Service
 
         //Save auth method
         add_action('wp_ajax_gscfff_save_auth_method', array($this, 'gscfff_save_auth_method'));
-
-        //Save service account json
-        add_action('wp_ajax_gscfff_save_service_account_json', array($this, 'gscfff_save_service_account_json'));
-
-        //Deactivate service account
-        add_action('wp_ajax_gscfff_deactivate_service_account', array($this, 'gscfff_deactivate_service_account'));
-
-    }
-
-    /**
-     * Deactivates the service account by deleting related options.
-     *
-     * @access public
-     * @since 1.0.0
-     */
-
-    public function gscfff_deactivate_service_account()
-    {
-        check_ajax_referer('gscfff-ajax-nonce', 'security');
-        if (current_user_can('manage_options')) {
-            delete_option('gscfff_fluentform_service_account_json');
-            delete_option('gscfff_fluentform_verify');
-            wp_send_json_success(['removed' => true]);
-        }
-        wp_send_json_error(['error' => 'Permission denied']);
     }
 
     /**
@@ -72,29 +47,8 @@ class GSCFFF_Integration_Service
     {
         check_ajax_referer('gscfff-ajax-nonce', 'security');
         if (current_user_can('manage_options')) {
-            $method = isset($_POST['auth_method']) ? sanitize_text_field(wp_unslash($_POST['auth_method'])) : 'auto';
-            update_option('gscfff_fluentform_auth_method', $method);
-
-            wp_send_json_success(['saved' => true]);
-        }
-        wp_send_json_error(['error' => 'Permission denied']);
-    }
-
-    /**
-     * Saves and validates the service account JSON for Google Sheets.
-     *
-     * @access public
-     * @since 1.0.0
-     */
-
-    public function gscfff_save_service_account_json()
-    {
-        check_ajax_referer('gscfff-ajax-nonce', 'security');
-        if (current_user_can('manage_options')) {
-            $json = isset($_POST['json']) ? sanitize_text_field(wp_unslash($_POST['json'])) : '';
-            $clean = wp_kses($json, []);
-            update_option('gscfff_fluentform_service_account_json', $clean);
-            update_option('gscfff_fluentform_verify', 'valid');
+            $method = isset($_POST['auth_method']) ? sanitize_text_field(wp_unslash($_POST['auth_method'])) : '0';
+            update_option('gscfff_fluentform_manual_setting', $method);
             wp_send_json_success(['saved' => true]);
         }
         wp_send_json_error(['error' => 'Permission denied']);

@@ -27,7 +27,7 @@ jQuery(document).ready(function () {
         jQuery(".loading-sign").removeClass("loading");
         jQuery("#gsc-validation-message").empty();
         jQuery(
-          "<span class='gsc-valid-message'>Your Google Access Code is Authorized and Saved.</span>"
+          "<span class='ffrm-valid-message'>Your Google Access Code is Authorized and Saved.</span>"
         ).appendTo("#gsc-validation-message");
         setTimeout(function () {
           window.location.href = jQuery("#redirect_auth_fluentform").val();
@@ -63,13 +63,13 @@ jQuery(document).ready(function () {
 
         if (!response.success) {
           jQuery(".loading-sign-deactive").removeClass("loading");
-          jQuery("#gsc-validation-message").empty();
+          jQuery("#gsc-validation-deactivate-message").empty();
         } else {
           jQuery(".loading-sign-deactive").removeClass("loading");
-          jQuery("#gsc-validation-message").empty();
+          jQuery("#gsc-validation-deactivate-message").empty();
           jQuery(
-            "<span class='ffrm-valid-message'>Your account is removed. Reauthenticate again to integrate Contact Form with Google Sheet.</span>"
-          ).appendTo("#gscfrmdform-validation-message");
+            "<span class='ffrm-valid-message'>Your account is removed. Reauthenticate again to integrate Fluent Form with Google Sheet.</span>"
+          ).appendTo("#gsc-validation-deactivate-message");
           setTimeout(function () {
             location.reload();
           }, 1000);
@@ -156,6 +156,8 @@ jQuery(document).ready(function () {
     var feedId = jQuery(this).data("feed-id");
     var confirmDelete = confirm("Are you sure you want to delete this feed?");
     if (confirmDelete) {
+      jQuery(".loading-sign-delete-feed-" + feedId).addClass("loading");
+
       // Submit a POST request to delete the feed
       jQuery.post(
         ajaxurl,
@@ -165,16 +167,10 @@ jQuery(document).ready(function () {
           security: jQuery("#gscfff-ajax-nonce").val(),
         },
         function (response) {
-          jQuery(".loading-sign-delete-feed" + feedId).removeClass("loading");
+          jQuery(".loading-sign-delete-feed-" + feedId).removeClass("loading");
 
           if (response === "success") {
-            // Show success message
-            jQuery(".success-message")
-              .text("Feed deleted successfully!")
-              .fadeIn()
-              .delay(3000)
-              .fadeOut();
-
+            alert("Feed deleted successfully!");
             // Reload the page after successful deletion (optional)
             location.reload();
           } else {
@@ -187,148 +183,9 @@ jQuery(document).ready(function () {
   });
 });
 
-jQuery(document).ready(function ($) {
-
-  /**
-   * Save selected Google Sheet authentication method via AJAX.
-   *
-   * - Sends selected method to server
-   * - Shows loading spinner during request
-   * - Reloads page after saving
-   */
-
-  $("#save-method-api-fluentgs").on("click", function () {
-    var auth_method = $("#gscfff_fluentform_auth_method").val();
-
-    var data = {
-      action: "gscfff_save_auth_method",
-      auth_method: auth_method,
-      security: $("#gscfff-ajax-nonce").val(),
-    };
-
-    $(".loading-sign-auth").addClass("loading");
-
-    $.post(ajaxurl, data, function (res) {
-      $(".loading-sign-auth").removeClass("loading");
-      location.reload();
-    });
-  });
-
-  /**
-   * Save service account JSON credentials via AJAX.
-   *
-   * - Sends JSON data to the server
-   * - Shows loading spinner while saving
-   * - Reloads page on success or shows error message
-   */
-
-  $("#gscfff-save-service-json").on("click", function () {
-    var json = $("#gscfff_service_account_json").val();
-
-    var data = {
-      action: "gscfff_save_service_account_json",
-      json: json,
-      security: $("#gscfff-ajax-nonce").val(),
-    };
-
-    $(".gscfff-loading-sign-service-auth").addClass("loading");
-
-    $.post(ajaxurl, data, function (res) {
-      if (res.success) {
-        $(".gscfff-loading-sign-service-auth").removeClass("loading");
-        location.reload();
-      } else {
-        $(".gscfff-loading-sign-service-auth").text("Error saving JSON");
-      }
-    });
-  });
-
-  /**
-   * Upload and preview service account JSON file.
-   *
-   * - Reads selected file
-   * - Parses and formats JSON content
-   * - Displays it in the textarea for review/edit
-   */
-
-  $("#gscfff_upload_service_json_file").on("change", function (e) {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function (event) {
-      try {
-        const content = JSON.parse(event.target.result);
-        $("#gscfff_service_account_json").val(JSON.stringify(content, null, 2));
-      } catch (err) {
-        alert("Invalid JSON file");
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  /**
-   * Toggle visibility of authentication method fields based on selected method.
-   *
-   * - Hides all sections initially
-   * - Shows relevant fields for manual, service, or auto auth methods
-   */
-
-  function toggleAuthSections(auth) {
-    $(".api_existing_setting").hide();
-    $(".api_manual_setting").hide();
-    $(".gscfff-service-auth-area, .service-auth-area").hide();
-
-    if (auth === "manual") {
-      $(".api_manual_setting").show();
-    } else if (auth === "service") {
-      $(".api_existing_setting").show();
-      $(".gscfff-service-auth-area, .service-auth-area").show();
-    } else {
-      $(".api_existing_setting").show(); // auto
-    }
-  }
-
-  // On page load, set initial section visibility
-  toggleAuthSections($("#gscfff_fluentform_auth_method").val());
-
-  // When user changes auth method
-  $("#gscfff_fluentform_auth_method").on("change", function () {
-    toggleAuthSections($(this).val());
-  });
-
-  /**
-   * Deactivate and remove saved service account credentials via AJAX.
-   *
-   * - Prompts user for confirmation
-   * - Sends request to server to remove credentials
-   * - Shows loading spinner and reloads page on completion
-   */
-
-  $("#gscfff-deactivate-service-auth").on("click", function () {
-    if (
-      !confirm(
-        "Are you sure you want to deactivate and remove the saved service account?"
-      )
-    )
-      return;
-
-    let data = {
-      action: "gscfff_deactivate_service_account",
-      security: $("#gscfff-ajax-nonce").val(),
-    };
-
-    $(".gscfff-loading-sign-service-auth").addClass("loading");
-
-    $.post(ajaxurl, data, function (res) {
-      location.reload();
-    });
-  });
-});
-
 /**
  * Toggle visibility of the add-feed form and buttons on click.
- * 
+ *
  * @since 1.0.0
  */
 
@@ -340,17 +197,59 @@ jQuery(document).ready(function ($) {
   $(".gsc-fluent-feed").hide();
 
   // Show the add-feed form and toggle buttons
-  $(document).on('click', '#add-new-feed', function () {
+  $(document).on("click", "#add-new-feed", function () {
     $(".gsc-fluent-feed").show();
     $("#add-new-feed").hide();
     $("#close-feed").show();
   });
 
   // Hide the add-feed form and toggle buttons
-  $(document).on('click', '#close-feed', function (event) {
+  $(document).on("click", "#close-feed", function (event) {
     event.preventDefault(); // Prevent default link behavior
     $("#add-new-feed").show();
     $("#close-feed").hide();
     $(".gsc-fluent-feed").hide();
   });
+
+  /**
+   * Display Error logs
+   */
+
+  jQuery(document).on("click", ".closefluentformgscView", function () {
+    jQuery("button.closefluentformgscView").addClass("gscfff-logs");
+    jQuery(".gscfff-logs").text("View").removeClass("closefluentformgscView");
+    jQuery(".gscfff-system-error-logs").toggle(); // Close the div
+  });
+
+  jQuery(document).on("click", ".gscfff-logs", function () {
+    jQuery(".gscfff-logs").text("Close").addClass("closefluentformgscView");
+    jQuery("button.gscfff-logs").removeClass("gscfff-logs");
+    jQuery(".gscfff-system-error-logs").toggle(); // Open the div
+  });
+
+  /**
+   * Clear debug
+   */
+
+  jQuery(document).on("click", ".debug-clear", function () {
+    jQuery(".clear-loading-sign").addClass("loading");
+    var data = {
+      action: "gscfff_clear_logs",
+      security: jQuery("#gscfff-ajax-nonce").val(),
+    };
+    jQuery.post(ajaxurl, data, function (response) {
+      if (response.success) {
+        jQuery(".clear-loading-sign").removeClass("loading");
+        jQuery("#gsc-validation-message").empty();
+        jQuery(
+          "<span class='ffrm-valid-message'>Logs are cleared.</span>"
+        ).appendTo("#gsc-validation-message");
+        setTimeout(function () {
+          location.reload();
+        }, 1000);
+      }
+    });
+  });
+
+  document.querySelector(".system-debug-logs").classList.add("disabled");
 });

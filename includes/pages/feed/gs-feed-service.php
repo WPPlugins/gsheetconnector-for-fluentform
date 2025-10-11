@@ -47,7 +47,7 @@ class GSCFFF_Feed_Service
     public function error_message($error)
     {
         if (is_admin() && isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'fluentform-google-sheet-config') {
-            if (isset($_POST['edd-save-btn'])) {
+            if (isset($_POST['gscfff-save-btn'])) {
                 $plugin_error = GSCFFF_Fluentform_Connector_Utility::instance()->admin_notice(array(
                     'type' => 'error',
                     'message' => esc_html($error, 'gsheetconnector-for-fluentform')
@@ -57,21 +57,7 @@ class GSCFFF_Feed_Service
         }
     }
 
-    /**
-     * Displays success notice after uninstall plugin settings are saved.
-     *
-     * @access public
-     * @since 1.0.0
-     */
-
-    public function gscfff_fluentform_uninstall_plugin_notice()
-    {
-        $success_msg = GSCFFF_Fluentform_Connector_Utility::instance()->admin_notice(array(
-            'type' => 'update',
-            'message' => esc_html('Uninstall Plugin Settings saved successfully.', 'gsheetconnector-for-fluentform')
-        ));
-        echo wp_kses_post($success_msg);
-    }
+  
 
     /**
      * Save feed settings in the database.
@@ -82,36 +68,7 @@ class GSCFFF_Feed_Service
     public function execute_post_data()
     {
         try {
-            // Save Uninstall Plugin Settings Start
-            if (isset($_POST['gscfff_fluentform_uninstall_settings'])) {
-
-                // Verify nonce
-                $nonce = isset($_POST['gscfff-fluentform-setting-ajax-nonce'])
-                    ? sanitize_text_field(wp_unslash($_POST['gscfff-fluentform-setting-ajax-nonce']))
-                    : '';
-
-                if (!wp_verify_nonce($nonce, 'gscfff-fluentform-setting-ajax-nonce')) {
-
-                    add_action('admin_notices', array($this, 'error_message'));
-                    return;
-                }
-                $uninstall_settings = isset($_POST['gscfff_fluentform_uninstall_settings'])
-                    ? sanitize_text_field(wp_unslash($_POST['gscfff_fluentform_uninstall_settings']))
-                    : 'No';
-
-                update_option('gscfff_fluentform_uninstall_plugin_settings', $uninstall_settings);
-                // Verify if the option was successfully saved
-                $saved_value = get_option('gscfff_fluentform_uninstall_plugin_settings');
-
-                if ($saved_value === $uninstall_settings) {
-                    // Show success notice
-                    add_action('admin_notices', array($this, 'gscfff_fluentform_uninstall_plugin_notice'));
-                } else {
-                    // Show error notice if saving failed
-
-                    add_action('admin_notices', array($this, 'error_message'));
-                }
-            }
+            
             if (isset($_POST['execute-edit-feed-fluentform'])) {
                 // Nonce check
                 if (! isset($_POST['gscfff-ajax-nonce']) || ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['gscfff-ajax-nonce'])), 'gscfff-ajax-nonce')) {

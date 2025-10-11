@@ -46,11 +46,8 @@ class Resource
         'prettyPrint' => ['type' => 'string', 'location' => 'query'],
     ];
 
-    /** @var string $rootUrlTemplate */
-    private $rootUrlTemplate;
-
-    /** @var string $apiVersion */
-    protected $apiVersion;
+    /** @var string $rootUrl */
+    private $rootUrl;
 
     /** @var \Google\Client $client */
     private $client;
@@ -69,7 +66,7 @@ class Resource
 
     public function __construct($service, $serviceName, $resourceName, $resource)
     {
-        $this->rootUrlTemplate = $service->rootUrlTemplate ?? $service->rootUrl;
+        $this->rootUrl = $service->rootUrl;
         $this->client = $service->getClient();
         $this->servicePath = $service->servicePath;
         $this->serviceName = $serviceName;
@@ -101,12 +98,14 @@ class Resource
                 ]
             );
 
-            throw new GoogleException(sprintf(
-                'Unknown function: %s->%s->%s()',
-                esc_html($this->serviceName),
-                esc_html($this->resourceName),
-                esc_html($name)
-            ));
+            throw new GoogleException(
+                sprintf(
+                    'Unknown function: %s->%s->%s()',
+                    esc_html($this->serviceName),
+                    esc_html($this->resourceName),
+                    esc_html($name)
+                )
+            );
         }
         $method = $this->methods[$name];
         $parameters = $arguments[0];
@@ -158,11 +157,13 @@ class Resource
                         'parameter' => $key
                     ]
                 );
-                throw new GoogleException(sprintf(
-                    '(%s) unknown parameter: %s',
-                    esc_html($name),
-                    esc_html($key)
-                ));
+                throw new GoogleException(
+                    sprintf(
+                        '(%s) unknown parameter: "%s"',
+                        esc_html($name),
+                        esc_html($key)
+                    )
+                );
             }
         }
 
@@ -181,11 +182,13 @@ class Resource
                         'parameter' => $paramName
                     ]
                 );
-                throw new GoogleException(sprintf(
-                    '(%s) missing required param: %s',
-                    esc_html($name),
-                    esc_html($paramName)
-                ));
+                throw new GoogleException(
+                    sprintf(
+                        '(%s) missing required param: "%s"',
+                        esc_html($name),
+                        esc_html($paramName)
+                    )
+                );
             }
             if (isset($parameters[$paramName])) {
                 $value = $parameters[$paramName];
@@ -217,7 +220,7 @@ class Resource
         $request = new Request(
             $method['httpMethod'],
             $url,
-            $postBody ? ['content-type' => 'application/json'] : [],
+            ['content-type' => 'application/json'],
             $postBody ? json_encode($postBody) : ''
         );
 
@@ -237,13 +240,6 @@ class Resource
         // rather than using an expected class
         if (isset($parameters['alt']) && $parameters['alt']['value'] == 'media') {
             $expectedClass = null;
-        }
-
-        // If the class which is extending from this one contains
-        // an Api Version, add it to the header
-        if ($this->apiVersion) {
-            $request = $request
-                ->withHeader('X-Goog-Api-Version', $this->apiVersion);
         }
 
         // if the client is marked for deferring, rather than
@@ -289,14 +285,12 @@ class Resource
             $requestUrl = $this->servicePath . $restPath;
         }
 
-        if ($this->rootUrlTemplate) {
-            // code for universe domain
-            $rootUrl = str_replace('UNIVERSE_DOMAIN', $this->client->getUniverseDomain(), $this->rootUrlTemplate);
-            // code for leading slash
-            if ('/' !== substr($rootUrl, -1) && '/' !== substr($requestUrl, 0, 1)) {
+        // code for leading slash
+        if ($this->rootUrl) {
+            if ('/' !== substr($this->rootUrl, -1) && '/' !== substr($requestUrl, 0, 1)) {
                 $requestUrl = '/' . $requestUrl;
             }
-            $requestUrl = $rootUrl . $requestUrl;
+            $requestUrl = $this->rootUrl . $requestUrl;
         }
         $uriTemplateVars = [];
         $queryVars = [];

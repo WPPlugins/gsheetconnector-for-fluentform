@@ -4,11 +4,6 @@ if (!defined('ABSPATH')) {
     exit();
 }
 
-$gscfff_fluentform_beta_setting = get_option('gscfff_fluentform_beta_setting');
-$beta_checked = '';
-if ($gscfff_fluentform_beta_setting == 1) {
-    $beta_checked = 'checked';
-}
 ?>
 
 
@@ -24,7 +19,7 @@ if ($gscfff_fluentform_beta_setting == 1) {
             </p>
 
             <label class="switch">
-                <input type="checkbox" name="beta-version-setting" value="" class="beta-version-setting" <?php echo esc_html($beta_checked); ?>>
+                <input type="checkbox" name="beta-version-setting" value="" class="beta-version-setting">
                 <span class="slider round"></span>
             </label>
             <label><strong

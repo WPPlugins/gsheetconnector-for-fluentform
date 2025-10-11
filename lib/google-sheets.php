@@ -4,6 +4,7 @@ if (!defined('ABSPATH'))
     exit;
 
 include_once(plugin_dir_path(__FILE__) . 'vendor/autoload.php');
+
 use Google\Service\Oauth2;
 
 class GSC_FluentForm_GoogleSheet
@@ -24,9 +25,7 @@ class GSC_FluentForm_GoogleSheet
      * @since 1.0.0 Initial version
      */
 
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
     /**
      * Set the Google_Client instance.
@@ -58,40 +57,6 @@ class GSC_FluentForm_GoogleSheet
         }
 
         return self::$instance;
-    }
-
-    /**
-     * Check access to a Google Sheet by its ID.
-     *
-     * Tries to fetch the sheet; returns status and message based on result.
-     *
-     * @param string $sheet_id Google Sheet ID
-     * @return array Status and message indicating access result
-     *
-     * @access public
-     * @since 1.0.0 Initial version
-     */
-
-    public function check_sheet_access($sheet_id)
-    {
-        try {
-            $client = self::getInstance();
-            // Check if Spreadsheet is accessible
-            $sheetsService = new Google_Service_Sheets($client);
-            $spreadsheet = $sheetsService->spreadsheets->get($sheet_id);
-
-
-            // If no exception thrown, sheet is accessible
-            return [
-                'status' => true,
-                'message' => 'Sheet is accessible with the given ID.'
-            ];
-        } catch (Exception $e) {
-            return [
-                'status' => false,
-                'message' => 'Error: ' . $e->getMessage()
-            ];
-        }
     }
 
     /**
@@ -182,7 +147,6 @@ class GSC_FluentForm_GoogleSheet
 
     public function auth()
     {
-        $auth_method = get_option('gscfff_fluentform_auth_method', 'auto'); // 'auto', 'manual', or 'service'
         $tokenData = [];
 
         try {
@@ -193,68 +157,44 @@ class GSC_FluentForm_GoogleSheet
                 Google_Service_Oauth2::USERINFO_EMAIL,
             ]);
             $client->setAccessType('offline');
+            $maunal_setting = get_option('gscfff_fluentform_manual_setting') != "" ? get_option('gscfff_fluentform_manual_setting') : '0';
 
-            if ($auth_method === 'service') {
-                // SERVICE ACCOUNT AUTH
-                $json_key = get_option('gscfff_fluentform_service_account_json');
-                if (empty($json_key)) {
-                    throw new LogicException("Service account JSON not found.");
-                }
-
-                $decoded = json_decode($json_key, true);
-                if (json_last_error() !== JSON_ERROR_NONE || empty($decoded['client_email'])) {
-                    throw new LogicException("Invalid service account JSON.");
-                }
-
-                $client->setAuthConfig($decoded);
-                GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('[Auth] Service account auth loaded.');
-
+            if ($maunal_setting == '1') {
+                $tokenData = json_decode(get_option('fluentform_token_manual'), true);
             } else {
-                $maunal_setting = get_option('gscfff_fluentform_manual_setting') != "" ? get_option('gscfff_fluentform_manual_setting') : '0';
-
-                if ($maunal_setting == '1')
-                    // $tokenData = json_decode(get_option('fluentform_token_manual'), true);
-                    // else
-                    $tokenData = json_decode(get_option('gscfff_fluentform_token'), true);
-
-
                 $tokenData = json_decode(get_option('gscfff_fluentform_token'), true);
-                if (!isset($tokenData['refresh_token']) || empty($tokenData['refresh_token'])) {
-                    throw new LogicException("Auth, Invalid OAuth2 access token");
-                    exit();
-                }
-
-                if (is_multisite()) {
-                    // Fetch API creds
-                    $api_creds = get_site_option('gscfff_fluentform_free_api_creds');
-                } else {
-                    // Fetch API creds
-                    $api_creds = get_option('gscfff_fluentform_free_api_creds');
-                }
-
-                $newClientSecret = get_option('gscfff_is_new_client_secret_fluentform_gscfree');
-                $clientId = ($newClientSecret == 1) ? $api_creds['client_id_web'] : $api_creds['client_id_desk'];
-                $clientSecret = ($newClientSecret == 1) ? $api_creds['client_secret_web'] : $api_creds['client_secret_desk'];
-
-                $client = new Google_Client();
-                $client->setClientId($clientId);
-                $client->setClientSecret($clientSecret);
-
-                $client->setScopes(Google_Service_Sheets::SPREADSHEETS);
-                $client->setScopes(Google_Service_Drive::DRIVE_FILE);
-                $client->setScopes(Google_Service_Oauth2::USERINFO_EMAIL);
-                $client->refreshToken($tokenData['refresh_token']);
-                $client->setAccessType('offline');
-                GSC_FluentForm_GoogleSheet::updateToken($tokenData);
-                self::setInstance($client);
-                GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('[Auth] Auto auth loaded.');
-
             }
 
-            self::setInstance($client);
-            GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('[Auth] Google_Client initialized.');
+            // $tokenData = json_decode(get_option('gscfff_fluentform_token'), true);
+            if (!isset($tokenData['refresh_token']) || empty($tokenData['refresh_token'])) {
+                throw new LogicException("Auth, Invalid OAuth2 access token");
+                exit();
+            }
 
-        } catch (Exception $e) {
+            if (is_multisite()) {
+                // Fetch API creds
+                $api_creds = get_site_option('gscfff_fluentform_free_api_creds');
+            } else {
+                // Fetch API creds
+                $api_creds = get_option('gscfff_fluentform_free_api_creds');
+            }
+
+            $newClientSecret = get_option('gscfff_is_new_client_secret_fluentform_gscfree');
+            $clientId = ($newClientSecret == 1) ? $api_creds['client_id_web'] : $api_creds['client_id_desk'];
+            $clientSecret = ($newClientSecret == 1) ? $api_creds['client_secret_web'] : $api_creds['client_secret_desk'];
+
+            $client = new Google_Client();
+            $client->setClientId($clientId);
+            $client->setClientSecret($clientSecret);
+
+            $client->setScopes(Google_Service_Sheets::SPREADSHEETS);
+            $client->setScopes(Google_Service_Drive::DRIVE_FILE);
+            $client->setScopes(Google_Service_Oauth2::USERINFO_EMAIL);
+            $client->refreshToken($tokenData['refresh_token']);
+            $client->setAccessType('offline');
+            GSC_FluentForm_GoogleSheet::updateToken($tokenData);
+            self::setInstance($client);
+            } catch (Exception $e) {
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('[Auth Exception]. ' . $e->getMessage());
             throw new LogicException('Auth error: ' . esc_html($e->getMessage()));
         }
@@ -515,16 +455,6 @@ class GSC_FluentForm_GoogleSheet
      * @since 1.0.0 Initial version
      */
 
-    // public function gsheet_get_google_account_email()
-    // {
-    //     $gscfff_google_account = $this->gsheet_get_google_account();
-
-    //     if ($gscfff_google_account) {
-    //         return $gscfff_google_account->email;
-    //     } else {
-    //         return "";
-    //     }
-    // }
     public function gsheet_get_google_account_email()
     {
 
@@ -547,6 +477,7 @@ class GSC_FluentForm_GoogleSheet
      * @access public
      * @since 1.0.0 Initial version
      */
+
     public function gsheet_get_google_account()
     {
         try {
@@ -568,76 +499,6 @@ class GSC_FluentForm_GoogleSheet
                 __METHOD__ . " Error in fetching user info: \n " . $e->getMessage()
             );
             return false;
-        }
-    }
-
-    // public function gsheet_get_google_account()
-    // {
-
-    //     try {
-    //         $client = $this->getInstance();
-
-    //         if (!$client) {
-    //             return false;
-    //         }
-
-    //         $service = new Google_Service_Oauth2($client);
-    //         $user = $service->userinfo->get();
-    //     } catch (Exception $e) {
-    //         GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log(__METHOD__ . " Error in fetching user info: \n " . $e->getMessage());
-    //         return false;
-    //     }
-
-    //     return $user;
-    // }
-
-    /**
-     * Revoke the access token for the Google Sheets API.
-     *
-     * Uses the Google_Client to revoke the token based on the provided access code.
-     * Logs an error if revocation fails.
-     *
-     * @param string $access_code Access code to revoke
-     *
-     * @access public
-     * @since 1.0.0 Initial version
-     */
-
-    public static function revokeToken_auto($access_code)
-    {
-        try {
-            if (is_multisite()) {
-                $api_creds = get_site_option('gscfff_fluentform_free_api_creds');
-            } else {
-                $api_creds = get_option('gscfff_fluentform_free_api_creds');
-            }
-
-            if (empty($api_creds)) {
-                throw new Exception('API credentials not found.');
-            }
-
-            $newClientSecret = get_option('gscfff_is_new_client_secret_fluentform_gscfree');
-            $clientId = ($newClientSecret == 1) ? $api_creds['client_id_web'] : $api_creds['client_id_desk'];
-            $clientSecret = ($newClientSecret == 1) ? $api_creds['client_secret_web'] : $api_creds['client_secret_desk'];
-
-            if (empty($clientId) || empty($clientSecret)) {
-                throw new Exception('Client ID or Secret missing.');
-            }
-
-            $client = new Google_Client();
-            $client->setClientId($clientId);
-            $client->setClientSecret($clientSecret);
-
-            $tokendecode = json_decode($access_code);
-
-            if (!isset($tokendecode->access_token)) {
-                throw new Exception('Access token not found in access_code.');
-            }
-
-            $token = $tokendecode->access_token;
-            $client->revokeToken($token);
-        } catch (Exception $e) {
-            GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('Token revocation failed: ' . $e->getMessage());
         }
     }
 }

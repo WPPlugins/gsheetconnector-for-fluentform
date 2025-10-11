@@ -583,31 +583,6 @@ input#sync_all_fromdate {
   background: #22af43 !important;
 }
 
-#copy-logs-btn,
-.gsc-fluentform-logs,
-.closefluentformgscView {
-  display: inline-block;
-  padding: 5px 15px;
-  background-color: #fff;
-  color: #666;
-  border: 1px solid #949494;
-  border-radius: 5px;
-  cursor: pointer;
-  margin: 0 10px;
-  transition-property: color;
-  transition-property: background;
-  transition-duration: 0.4s;
-  -webkit-transition-duration: 0.4s;
-  transition-timing-function: ease-in-out, ease-out;
-}
-
-#copy-logs-btn:hover,
-.gsc-fluentform-logs:hover,
-.closefluentformgscView:hover {
-  color: #fff;
-  background: #949494;
-}
-
 .btn-spacer {
   margin-bottom: 30px;
 }
@@ -2039,4 +2014,94 @@ input:checked + .slider:before {
     width: 40%;
     margin-right: 0;
   }
+}
+
+.gscfff-clear-content-logs-msg {
+  font-size: 14px;
+  font-weight: bold;
+  color: green;
+}
+
+/* Style for the "Clear" button */
+.gscfff-clear-content-logs {
+  margin: 1rem 0;
+  display: inline-flex;
+  align-items: center;
+  margin: 0.5rem 0 1rem;
+  font-size: 14px;
+  line-height: 38px;
+  height: auto;
+  min-height: 30px;
+  padding: 0 20px;
+  color: #6b7278;
+  border: 1px solid #7f868d;
+  border-radius: 3px;
+  background: #f8f9fa;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  margin-left: -2px;
+}
+
+.gscfff-clear-content-logs:hover {
+  color: #069de3;
+  border-color: #069de3;
+  background: #f8f9fa;
+}
+.ffrm-valid-message {
+  font-weight: bold;
+  color: green;
+}
+
+#copy-logs-btn,
+.gscfff-logs,
+.closefluentformgscView {
+  display: inline-block;
+  padding: 5px 15px;
+  background-color: #fff;
+  color: #666;
+  border: 1px solid #949494;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 0 10px;
+  transition-property: color;
+  transition-property: background;
+  transition-duration: 0.4s;
+  -webkit-transition-duration: 0.4s;
+  transition-timing-function: ease-in-out, ease-out;
+}
+
+#copy-logs-btn:hover,
+.gscfff-logs:hover,
+.closefluentformgscView:hover {
+  color: #fff;
+  background: #949494;
+}
+
+.card-wp,
+.gscfff-system-error-logs {
+  width: 100%;
+  position: relative;
+  padding: 2rem;
+  box-sizing: border-box;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.gscfff-display-logs {
+  cursor: default;
+  font-family: monospace;
+  border: 1px solid #ccc;
+  padding: 10px;
+  background-color: #32344b;
+  width: 100%;
+  height: 400px;
+  border-color: #32344b;
+  color: azure;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 15px;
+  line-height: 1.42857143;
+  resize: vertical;
+  margin-top: 25px;
 }

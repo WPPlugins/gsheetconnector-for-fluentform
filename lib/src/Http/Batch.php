@@ -62,12 +62,7 @@ class Batch
     ) {
         $this->client = $client;
         $this->boundary = $boundary ?: wp_rand();
-        $rootUrl = rtrim($rootUrl ?: $this->client->getConfig('base_path'), '/');
-        $this->rootUrl = str_replace(
-            'UNIVERSE_DOMAIN',
-            $this->client->getUniverseDomain(),
-            $rootUrl
-        );
+        $this->rootUrl = rtrim($rootUrl ?: $this->client->getConfig('base_path'), '/');
         $this->batchPath = $batchPath ?: self::BATCH_PATH;
     }
 
@@ -89,9 +84,7 @@ class Batch
             "Content-Transfer-Encoding: binary\n" .
             "MIME-Version: 1.0\n" .
             "Content-ID: %s\n\n" .
-            "%s\n" .
-            "%s%s\n\n\n";
-
+            "%s\n%s%s\n\n";
 
         /** @var RequestInterface $request */
         foreach ($this->requests as $key => $request) {

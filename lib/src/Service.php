@@ -23,11 +23,7 @@ use TypeError;
 class Service
 {
     public $batchPath;
-    /**
-     * Only used in getBatch
-     */
     public $rootUrl;
-    public $rootUrlTemplate;
     public $version;
     public $servicePath;
     public $serviceName;
@@ -43,13 +39,12 @@ class Service
             $this->client = new Client($clientOrConfig ?: []);
         } else {
             $errorMessage = 'constructor must be array or instance of Google\Client';
-            if (class_exists('TypeError')) {
-                throw new TypeError(esc_html($errorMessage));
-            }
+            throw new RuntimeException(esc_html($errorMessage));
+
+            // if (class_exists('TypeError')) {
+            //     throw new TypeError(esc_html($errorMessage));
+            // }
             // trigger_error(esc_html($errorMessage), E_USER_ERROR);
-            if (defined('WP_DEBUG') && WP_DEBUG) {
-                // error_log(esc_html($errorMessage));
-            }
         }
     }
 
@@ -72,7 +67,7 @@ class Service
         return new Batch(
             $this->client,
             false,
-            $this->rootUrlTemplate ?? $this->rootUrl,
+            $this->rootUrl,
             $this->batchPath
         );
     }

@@ -5,6 +5,8 @@
  *
  * PHP version 5
  *
+ * @category  File
+ * @package   ASN1
  * @author    Jim Wigginton <terrafrost@php.net>
  * @copyright 2016 Jim Wigginton
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
@@ -18,7 +20,9 @@ use phpseclib3\File\ASN1;
 /**
  * TBSCertList
  *
+ * @package ASN1
  * @author  Jim Wigginton <terrafrost@php.net>
+ * @access  public
  */
 abstract class TBSCertList
 {
@@ -27,9 +31,9 @@ abstract class TBSCertList
         'children' => [
             'version' => [
                 'type' => ASN1::TYPE_INTEGER,
-                'mapping' => ['v1', 'v2'],
+                'mapping' => ['v1', 'v2', 'v3'],
                 'optional' => true,
-                'default' => 'v1'
+                'default' => 'v2'
             ],
             'signature' => AlgorithmIdentifier::MAP,
             'issuer' => Name::MAP,
