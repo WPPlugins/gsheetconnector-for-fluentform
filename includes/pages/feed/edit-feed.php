@@ -191,20 +191,55 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
             $form_config = json_decode($form_row->form_fields, true);
 
             // Start with system fields
-            $field_labels = [
-                'Submission ID' => 'Submission ID',
-            ];
+             $field_labels = ['Submission ID' => 'Submission ID'];
 
-            foreach ($form_config['fields'] as $field) {
-                $name = $field['attributes']['name'] ?? '';
-                $admin_label = $field['settings']['admin_field_label'] ?? '';
-                $label = $field['settings']['label'] ?? '';
+foreach ($form_config['fields'] as $field) {
+    // 🔹 1. Handle direct field
+    $name = $field['attributes']['name'] ?? '';
+    $admin_label = $field['settings']['admin_field_label'] ?? '';
+    $label = $field['settings']['label'] ?? '';
+    $title = $field['editor_options']['title'] ?? '';
+    $final_label = $admin_label ?: ($label ?: $title ?: $name);
 
-                if ($name) {
-                    // Prefer admin_field_label, fallback to label
-                    $field_labels[$name] = !empty($admin_label) ? $admin_label : $label;
+    if ($name) {
+        $field_labels[$name] = $final_label;
+    }
+
+    // 🔹 2. Handle if subfields exist inside "fields"
+    if (!empty($field['fields']) && is_array($field['fields'])) {
+        foreach ($field['fields'] as $sub_field) {
+            $sub_name = $sub_field['attributes']['name'] ?? '';
+             $sub_admin_label = $sub_field['settings']['admin_field_label'] ?? '';
+            $sub_label = $sub_field['settings']['label'] ?? '';
+            $sub_title = $sub_field['editor_options']['title'] ?? '';
+            $final_sub_label = $sub_admin_label ?: ($sub_label ?: $sub_title ?: $sub_name);
+
+            if ($sub_name) {
+                $field_labels[$sub_name] = $final_sub_label;
+            }
+        }
+    }
+
+    // 🔹 3. Handle fields nested inside columns
+    if (!empty($field['columns']) && is_array($field['columns'])) {
+        foreach ($field['columns'] as $column) {
+            if (!empty($column['fields']) && is_array($column['fields'])) {
+                foreach ($column['fields'] as $col_field) {
+                    $col_name = $col_field['attributes']['name'] ?? '';
+                    // $col_admin_label = $col_field['settings']['admin_field_label'] ?? '';
+                    $col_label = $col_field['settings']['label'] ?? '';
+                    // $col_title = $col_field['editor_options']['title'] ?? '';
+                    $final_col_label = $col_label ?: ($col_label ?: $col_name ?: $col_name);
+
+                    if ($col_name) {
+                        $field_labels[$col_name] = $final_col_label;
+                    }
                 }
             }
+        }
+    }
+}
+
             ?>
 
             <div class="form-fields-list gscfff-list-set">

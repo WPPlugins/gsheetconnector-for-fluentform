@@ -32,7 +32,7 @@ $plugin_version = defined('GSCFFF_FLUENTFORM_CONNECTOR_VERSION') ? GSCFFF_FLUENT
     </div>
     <h1 class="gsheet-logo-text">
         <span class="title">
-            <?php echo esc_html(__('Fluent Forms GSheetConnector', 'gsheetconnector-for-fluentform')); ?>
+            <?php echo esc_html(__('GSheetConnector for FluentForm', 'gsheetconnector-for-fluentform')); ?>
         </span>
         <small>
             <?php echo esc_html(__('Version :', 'gsheetconnector-for-fluentform')); ?>

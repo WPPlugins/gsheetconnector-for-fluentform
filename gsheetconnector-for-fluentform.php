@@ -1,10 +1,9 @@
 <?php
-
 /**
  * Plugin Name: GSheetConnector for FluentForm
  * Plugin URI: https://www.gsheetconnector.com/gsheetconnector-for-fluentForms
  * Description: Send your Fluent Forms data to your Google Sheets.
- * Version: 1.0.9
+ * Version: 1.0.10
  * Author: GSheetConnector
  * Author URI: https://www.gsheetconnector.com/
  * License:      GPLv2
@@ -69,8 +68,8 @@ if (is_plugin_active('gsheetconnector-for-fluentform-pro/gsheetconnector-for-flu
 
 // Declare some global constants
 
-define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.0.9');
-define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.0.9');
+define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.0.10');
+define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.0.10');
 define('GSCFFF_FLUENTFORM_CONNECTOR_ROOT', __DIR__);
 define('GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME', plugin_basename(__FILE__));
 define('GSCFFF_FLUENTFORM_CONNECTOR_PATH', plugin_dir_path(__FILE__));
@@ -241,32 +240,57 @@ class GSCFFF_FluentForm_Connector_Init
                 return;
             }
             $form_config = json_decode($form_row->form_fields, true);
-
+          
             // Step 1: Map field labels
-            $field_labels = ['Submission ID' => 'Submission ID'];
-            foreach ($form_config['fields'] as $field) {
-                $name = $field['attributes']['name'] ?? '';
-                $admin_label = $field['settings']['admin_field_label'] ?? '';
-                $label = $field['settings']['label'] ?? '';
-                $title = $field['editor_options']['title'] ?? '';
-                $final_label = $admin_label ?: ($label ?: $title ?: $name);
+           $field_labels = ['Submission ID' => 'Submission ID'];
 
-                if ($name) {
-                    $field_labels[$name] = $final_label;
-                }
+foreach ($form_config['fields'] as $field) {
+    // 🔹 1. Handle direct field
+    $name = $field['attributes']['name'] ?? '';
+    $admin_label = $field['settings']['admin_field_label'] ?? '';
+    $label = $field['settings']['label'] ?? '';
+    $title = $field['editor_options']['title'] ?? '';
+    $final_label = $admin_label ?: ($label ?: $title ?: $name);
 
-                if (!empty($field['fields']) && is_array($field['fields'])) {
-                    foreach ($field['fields'] as $sub_field) {
-                        $sub_name = $sub_field['attributes']['name'] ?? '';
-                        $sub_label = $sub_field['settings']['label'] ?? '';
-                        $sub_title = $sub_field['editor_options']['title'] ?? '';
-                        $final_sub_label = $sub_label ?: ($sub_title ?: $sub_name);
-                        if ($sub_name) {
-                            $field_labels[$sub_name] = $final_sub_label;
-                        }
+    if ($name) {
+        $field_labels[$name] = $final_label;
+    }
+
+    // 🔹 2. Handle if subfields exist inside "fields"
+    if (!empty($field['fields']) && is_array($field['fields'])) {
+        foreach ($field['fields'] as $sub_field) {
+            $sub_name = $sub_field['attributes']['name'] ?? '';
+            $sub_admin_label = $sub_field['settings']['admin_field_label'] ?? '';
+            $sub_label = $sub_field['settings']['label'] ?? '';
+            $sub_title = $sub_field['editor_options']['title'] ?? '';
+            $final_sub_label = $sub_admin_label ?: ($sub_label ?: $sub_title ?: $sub_name);
+
+            if ($sub_name) {
+                $field_labels[$sub_name] = $final_sub_label;
+            }
+        }
+    }
+
+    // 🔹 3. Handle fields nested inside columns
+    if (!empty($field['columns']) && is_array($field['columns'])) {
+        foreach ($field['columns'] as $column) {
+            if (!empty($column['fields']) && is_array($column['fields'])) {
+                foreach ($column['fields'] as $col_field) {
+                    $col_name = $col_field['attributes']['name'] ?? '';
+                    // $col_admin_label = $col_field['settings']['admin_field_label'] ?? '';
+                    $col_label = $col_field['settings']['label'] ?? '';
+                    // $col_title = $col_field['editor_options']['title'] ?? '';
+                    $final_col_label = $col_label ?: ($col_label ?: $col_name ?: $col_name);
+
+                    if ($col_name) {
+                        $field_labels[$col_name] = $final_col_label;
                     }
                 }
             }
+        }
+    }
+}
+          
 
             // Step 2: Flatten form + response data
             $data = array_merge($formData, $responseData);
@@ -278,6 +302,7 @@ class GSCFFF_FluentForm_Connector_Init
                     $flat_data[$key] = trim((string) $value);
                 }
             }
+         
 
             // Add meta fields
             $flat_data['Submission ID'] = $entry_id;
@@ -323,12 +348,14 @@ class GSCFFF_FluentForm_Connector_Init
                 $doc->setSpreadsheetId($spreadsheet_id);
                 $doc->setWorkTabId($tab_id);
                 $doc->add_row_feed($spreadsheet_id, $tab_name, $mapped_data, false);
+                // error_log("mapped_data".print_r($mapped_data,true));
+
+           
             }
         } catch (Exception $e) {
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('FluentForms GSheetConnector Error (Entry ID: ' . $entry_id . '): ' . $e->getMessage());
         }
     }
-
     /**
      * Check if the given array is associative.
      *

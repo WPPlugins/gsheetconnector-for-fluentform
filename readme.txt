@@ -8,7 +8,7 @@ Tested up to: 6.8
 Requires at least: 3.6
 Requires PHP: 7.4
 Requires Plugins: fluentform
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,10 @@ This plugin connects Fluent Forms with Google Sheets using Google APIs.
 
 
 == Changelog ==
+
+
+= 1.0.10 (03-11-2025) =
+Fixed: Resolved an issue where entry data was missing in some cases.
 
 = 1.0.9 (09-10-2025) =
 Updated: Lib folder compatibility changes for PHP 7.4

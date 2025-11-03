@@ -271,75 +271,174 @@ class GSC_FluentForm_GoogleSheet
      * @access public
      * @since 1.0.0 Initial version
      */
+public function add_row_feed($spreadsheet_id, $sheet_title, $data, $append = true)
+{
+    try {
+        $client = self::getInstance();
+        $service = new Google_Service_Sheets($client);
+        $work_sheets = $service->spreadsheets->get($spreadsheet_id)->getSheets();
 
-    public function add_row_feed($spreadsheet_id, $sheet_title, $data, $append = true)
-    {
-        try {
-            $client = self::getInstance();
-            $service = new Google_Service_Sheets($client);
-            $work_sheets = $service->spreadsheets->get($spreadsheet_id)->getSheets();
+        // Normalize function: trim + lowercase + remove non-alphanumerics
+      $normalize_string = function ($str) {
+    return strtolower(preg_replace('/[^a-z0-9]/', '', trim((string)$str)));
+};
 
-            // Normalize: lowercase + remove non-alphanumerics
-            $normalize_string = function ($str) {
-                return strtolower(preg_replace('/[^a-z0-9]/', '', $str));
-            };
 
-            if (!empty($work_sheets) && !empty($data)) {
-                foreach ($work_sheets as $sheet) {
-                    $properties = $sheet->getProperties();
-                    $sheet_id = $properties->getSheetId();
-                    $worksheet_id = $this->getWorkTabId();
+        if (!empty($work_sheets) && !empty($data)) {
+            foreach ($work_sheets as $sheet) {
+                $properties = $sheet->getProperties();
+                $sheet_id = $properties->getSheetId();
+                $worksheet_id = $this->getWorkTabId();
 
-                    if ($sheet_id == $worksheet_id) {
-                        // Get header row (1st row)
-                        $worksheetCell = $service->spreadsheets_values->get($spreadsheet_id, $sheet_title . '!1:1');
-                        if (!isset($worksheetCell->values[0])) {
-                            GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('[GSheet] No headers found in sheet: ' . $sheet_title);
-                            return;
-                        }
-
-                        $headers = $worksheetCell->values[0];
-                        // Normalize input data keys
-                        $normalized_data_keys = [];
-                        foreach ($data as $key => $val) {
-                            $norm_key = $normalize_string($key);
-                            $normalized_data_keys[$norm_key] = is_array($val) ? implode(', ', $val) : $val;
-                        }
-                        // Prepare normalized header map
-                        $header_map = [];
-                        foreach ($headers as $header) {
-                            $header_map[$normalize_string($header)] = $header;
-                        }
-
-                        // Prepare row to insert
-                        $insert_data = [];
-                        foreach ($headers as $header) {
-                            $norm_header = $normalize_string($header);
-                            $insert_data[] = $normalized_data_keys[$norm_header] ?? '';
-                        }
-                        // Append to sheet
-                        $valueRange = new Google_Service_Sheets_ValueRange();
-                        $valueRange->setValues([$insert_data]);
-
-                        $params = [
-                            'valueInputOption' => 'USER_ENTERED',
-                            'insertDataOption' => 'INSERT_ROWS'
-                        ];
-
-                        $service->spreadsheets_values->append(
-                            $spreadsheet_id,
-                            $sheet_title,
-                            $valueRange,
-                            $params
-                        );
+                if ($sheet_id == $worksheet_id) {
+                    // Get header row (1st row)
+                    $worksheetCell = $service->spreadsheets_values->get($spreadsheet_id, $sheet_title . '!1:1');
+                    if (!isset($worksheetCell->values[0])) {
+                        GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('[GSheet] No headers found in sheet: ' . $sheet_title);
+                        return;
                     }
+
+                    $headers = $worksheetCell->values[0];
+
+                    
+                    // Normalize input data keys
+                    $normalized_data_keys = [];
+                    foreach ($data as $key => $val) {
+                        $norm_key = $normalize_string($key);
+                        $normalized_data_keys[$norm_key] = is_array($val) ? implode(', ', $val) : $val;
+                    }
+
+                    // Prepare normalized header map
+                    $header_map = [];
+                    foreach ($headers as $header) {
+                        $header_map[$normalize_string($header)] = $header;
+                    }
+
+                   
+                    // Prepare row to insert with fuzzy matching (handles name vs names)
+                    $insert_data = [];
+                    foreach ($headers as $header) {
+                        $norm_header = $normalize_string($header);
+                        $matched_value = '';
+
+                        // Exact match
+                        if (isset($normalized_data_keys[$norm_header])) {
+                            $matched_value = $normalized_data_keys[$norm_header];
+                        } else {
+                            // Fuzzy match: handles partial matches (e.g. name <-> names)
+                            foreach ($normalized_data_keys as $key => $val) {
+                                if (strpos($key, $norm_header) !== false || strpos($norm_header, $key) !== false) {
+                                    $matched_value = $val;
+                                    break;
+                                }
+                            }
+                        }
+
+                        $insert_data[] = $matched_value;
+                    }
+
+                    
+
+                    // Append to sheet
+                    $valueRange = new Google_Service_Sheets_ValueRange();
+                    $valueRange->setValues([$insert_data]);
+
+                    $params = [
+                        'valueInputOption' => 'USER_ENTERED',
+                        'insertDataOption' => 'INSERT_ROWS'
+                    ];
+
+                    $service->spreadsheets_values->append(
+                        $spreadsheet_id,
+                        $sheet_title,
+                        $valueRange,
+                        $params
+                    );
+
+                    GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('[GSheet] Data inserted successfully in sheet: ' . $sheet_title);
                 }
             }
-        } catch (Exception $e) {
-            GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log("[GSheet] Error appending data: " . $e->getMessage());
-            return null;
         }
+    } catch (Exception $e) {
+        GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log("[GSheet] Error appending data: " . $e->getMessage());
+        return null;
     }
+}
+
+    // public function add_row_feed($spreadsheet_id, $sheet_title, $data, $append = true)
+    // {
+    //     try {
+    //         $client = self::getInstance();
+    //         $service = new Google_Service_Sheets($client);
+    //         $work_sheets = $service->spreadsheets->get($spreadsheet_id)->getSheets();
+
+    //         // Normalize: lowercase + remove non-alphanumerics
+    //         $normalize_string = function ($str) {
+    //             return strtolower(preg_replace('/[^a-z0-9]/', '', $str));
+    //         };
+
+    //         if (!empty($work_sheets) && !empty($data)) {
+    //             foreach ($work_sheets as $sheet) {
+    //                 $properties = $sheet->getProperties();
+    //                 $sheet_id = $properties->getSheetId();
+    //                 $worksheet_id = $this->getWorkTabId();
+
+    //                 if ($sheet_id == $worksheet_id) {
+    //                     // Get header row (1st row)
+    //                     $worksheetCell = $service->spreadsheets_values->get($spreadsheet_id, $sheet_title . '!1:1');
+    //                     if (!isset($worksheetCell->values[0])) {
+    //                         GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('[GSheet] No headers found in sheet: ' . $sheet_title);
+    //                         return;
+    //                     }
+
+    //                     $headers = $worksheetCell->values[0];
+    //                       echo "<pre>";
+    //                     print_r($data);
+    //                     echo "</pre>";
+    //                     // Normalize input data keys
+    //                     $normalized_data_keys = [];
+    //                     foreach ($data as $key => $val) {
+    //                         $norm_key = $normalize_string($key);
+    //                         $normalized_data_keys[$norm_key] = is_array($val) ? implode(', ', $val) : $val;
+    //                     }
+    //                     // Prepare normalized header map
+    //                     $header_map = [];
+    //                     foreach ($headers as $header) {
+    //                         $header_map[$normalize_string($header)] = $header;
+    //                     }
+
+    //                     // Prepare row to insert
+    //                     $insert_data = [];
+    //                     foreach ($headers as $header) {
+    //                         $norm_header = $normalize_string($header);
+    //                         $insert_data[] = $normalized_data_keys[$norm_header] ?? '';
+    //                     }
+    //                     echo "<pre>";
+    //                     print_r($insert_data);
+    //                     echo "</pre>";
+    //                     // Append to sheet
+    //                     $valueRange = new Google_Service_Sheets_ValueRange();
+    //                     $valueRange->setValues([$insert_data]);
+
+    //                     $params = [
+    //                         'valueInputOption' => 'USER_ENTERED',
+    //                         'insertDataOption' => 'INSERT_ROWS'
+    //                     ];
+
+    //                     $service->spreadsheets_values->append(
+    //                         $spreadsheet_id,
+    //                         $sheet_title,
+    //                         $valueRange,
+    //                         $params
+    //                     );
+    //                 }
+    //             }
+    //         }
+    //     } catch (Exception $e) {
+    //         GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log("[GSheet] Error appending data: " . $e->getMessage());
+    //         return null;
+    //     }
+    // }
 
     /**
      * Append a row of data to the selected worksheet in the Google Sheet.
