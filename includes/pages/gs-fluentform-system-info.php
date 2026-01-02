@@ -3,6 +3,11 @@
 if (!defined('ABSPATH')) {
 	exit();
 }
+// 🔒 Prevent Subscribers from seeing sensitive info
+if ( ! current_user_can( 'manage_options' ) ) {
+    wp_die( __( 'You do not have permission to access this page.', 'gsheetconnector-for-fluentform' ) );
+}
+
 $gscfff_free_system_log = new GSCFFF_FluentForm_Connector_Init();
 ?>
 <div class="system-statuswc">

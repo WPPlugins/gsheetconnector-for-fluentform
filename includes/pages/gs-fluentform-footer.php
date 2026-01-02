@@ -14,7 +14,7 @@ function remove_footer_admin()
 {
   ?>
   <p id="footer-left" class="alignleft">
-    <?php echo esc_html("Please rate ", "gsheetconnector-for-fluentform"); ?><strong><?php echo esc_html('Fluent Forms GSheetConnector', 'gsheetconnector-for-fluentform'); ?></strong>
+    <?php echo esc_html("Please rate ", "gsheetconnector-for-fluentform"); ?><strong><?php echo esc_html('GSheetConnector for FluentForm', 'gsheetconnector-for-fluentform'); ?></strong>
     <a href="https://wordpress.org/support/plugin/gsheetconnector-for-fluentform/reviews/" target="_blank" rel="noopener noreferrer">★★★★★</a> on <a href="https://wordpress.org/support/plugin/gsheetconnector-for-fluentform/reviews/" target="_blank"
       rel="noopener"><?php echo esc_html("WordPress.org", 'gsheetconnector-for-fluentform'); ?></a>
     <?php echo esc_html(__('to help us spread the word.', 'gsheetconnector-for-fluentform')); ?>
