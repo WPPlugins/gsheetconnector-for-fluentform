@@ -1,0 +1,2252 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GSheetConnector for FluentForm\n"
+"POT-Creation-Date: 2026-02-27 16:53+0530\n"
+"PO-Revision-Date: 2026-02-27 16:58+0530\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.8\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: gsheetconnector-for-fluentform.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"X-Poedit-SearchPathExcluded-1: lib/vendor\n"
+
+#: gsheetconnector-for-fluentform.php:157
+msgid ""
+"Google Sheet Connector Add-on requires fluent form plugin to be installed "
+"and activated."
+msgstr ""
+"Для работы надстройки Google Sheet Connector необходимо установить и "
+"активировать плагин Fluent Form."
+
+#: gsheetconnector-for-fluentform.php:196
+#: includes/pages/google-sheet-settings.php:258
+msgid "Settings"
+msgstr "Настройки данных EDD"
+
+#: gsheetconnector-for-fluentform.php:403
+#: includes/pages/google-sheet-settings.php:246
+msgid "Google Sheet"
+msgstr "Google Sheet"
+
+#: gsheetconnector-for-fluentform.php:944
+msgid "GSheetConnector Status"
+msgstr "Статус GSheetConnector"
+
+#: gsheetconnector-for-fluentform.php:953
+msgid "Plugin Name"
+msgstr "Название плагина"
+
+#: gsheetconnector-for-fluentform.php:958
+msgid "Plugin Version"
+msgstr "Версия плагина"
+
+#: gsheetconnector-for-fluentform.php:963
+msgid "Plugin Subscription Plan"
+msgstr "Заголовок подписки"
+
+#: gsheetconnector-for-fluentform.php:968
+msgid "Connected Email Account"
+msgstr "Подключенная учетная запись электронной почты"
+
+#: gsheetconnector-for-fluentform.php:973
+msgid "Authentication method for connecting to Google Sheets"
+msgstr "Google Диск и Google Таблицы"
+
+#: gsheetconnector-for-fluentform.php:985
+msgid "Google Drive Permission"
+msgstr "Разрешение Google Drive"
+
+#: gsheetconnector-for-fluentform.php:992
+msgid "Google Sheet Permission"
+msgstr "Разрешение на доступ к таблице Google"
+
+#: gsheetconnector-for-fluentform.php:1008
+msgid "WordPress"
+msgstr "WordPress"
+
+#: gsheetconnector-for-fluentform.php:1016
+#: gsheetconnector-for-fluentform.php:1101
+msgid "Version"
+msgstr "Версия"
+
+#: gsheetconnector-for-fluentform.php:1019
+msgid "Site Language"
+msgstr "Язык сайта"
+
+#: gsheetconnector-for-fluentform.php:1022
+msgid "Debug Mode"
+msgstr "Режим отладки"
+
+#: gsheetconnector-for-fluentform.php:1023
+msgid "Enabled"
+msgstr "Включено"
+
+#: gsheetconnector-for-fluentform.php:1023
+msgid "Disabled"
+msgstr "Отключено"
+
+#: gsheetconnector-for-fluentform.php:1025
+msgid "Home URL"
+msgstr "Домашний URL"
+
+#: gsheetconnector-for-fluentform.php:1028
+msgid "Site URL"
+msgstr "URL сайта"
+
+#: gsheetconnector-for-fluentform.php:1031
+msgid "Permalink structure"
+msgstr "Структура постоянных ссылок"
+
+#: gsheetconnector-for-fluentform.php:1034
+msgid "Is this site using HTTPS?"
+msgstr "Использование сайтом HTTPS?"
+
+#: gsheetconnector-for-fluentform.php:1035
+#: gsheetconnector-for-fluentform.php:1038
+#: gsheetconnector-for-fluentform.php:1041
+#: gsheetconnector-for-fluentform.php:1044
+#: gsheetconnector-for-fluentform.php:1074
+#: gsheetconnector-for-fluentform.php:1288
+#: gsheetconnector-for-fluentform.php:1295
+#: gsheetconnector-for-fluentform.php:1302
+#: gsheetconnector-for-fluentform.php:1451
+#: gsheetconnector-for-fluentform.php:1455
+#: gsheetconnector-for-fluentform.php:1459
+#: gsheetconnector-for-fluentform.php:1463
+#: gsheetconnector-for-fluentform.php:1467
+#: gsheetconnector-for-fluentform.php:1471
+#: gsheetconnector-for-fluentform.php:1475
+#: gsheetconnector-for-fluentform.php:1488
+msgid "Yes"
+msgstr ""
+"<a id=\"gs-edd-fetch\" data-init=\"yes\">Нажмите здесь </a>, чтобы получить "
+"сведения о листе, которые следует указать в настройках Easy Digital "
+"Downloads."
+
+#: gsheetconnector-for-fluentform.php:1035
+#: gsheetconnector-for-fluentform.php:1038
+#: gsheetconnector-for-fluentform.php:1041
+#: gsheetconnector-for-fluentform.php:1044
+#: gsheetconnector-for-fluentform.php:1074
+#: gsheetconnector-for-fluentform.php:1288
+#: gsheetconnector-for-fluentform.php:1295
+#: gsheetconnector-for-fluentform.php:1302
+#: gsheetconnector-for-fluentform.php:1451
+#: gsheetconnector-for-fluentform.php:1455
+#: gsheetconnector-for-fluentform.php:1459
+#: gsheetconnector-for-fluentform.php:1463
+#: gsheetconnector-for-fluentform.php:1467
+#: gsheetconnector-for-fluentform.php:1471
+#: gsheetconnector-for-fluentform.php:1475
+#: gsheetconnector-for-fluentform.php:1488
+msgid "No"
+msgstr "Нет"
+
+#: gsheetconnector-for-fluentform.php:1037
+msgid "Is this a multisite?"
+msgstr "Использование режима сети?"
+
+#: gsheetconnector-for-fluentform.php:1040
+msgid "Can anyone register on this site?"
+msgstr "Может ли любой желающий зарегистрироваться на этом сайте?"
+
+#: gsheetconnector-for-fluentform.php:1043
+msgid "Is this site discouraging search engines?"
+msgstr "Данный сайт не способствует поисковым системам?"
+
+#: gsheetconnector-for-fluentform.php:1046
+msgid "Default comment status"
+msgstr "Статус комментария по умолчанию"
+
+#: gsheetconnector-for-fluentform.php:1052
+msgid "Unknown"
+msgstr "Неизвестно"
+
+#: gsheetconnector-for-fluentform.php:1057
+msgid "Localhost"
+msgstr "Локальный хостинг"
+
+#: gsheetconnector-for-fluentform.php:1058
+msgid "Production"
+msgstr "Производство"
+
+#: gsheetconnector-for-fluentform.php:1062
+msgid "Environment type"
+msgstr "Тип окружающей среды"
+
+#: gsheetconnector-for-fluentform.php:1069
+msgid "User Count"
+msgstr "Количество пользователей"
+
+#: gsheetconnector-for-fluentform.php:1073
+msgid "Communication with WordPress.org"
+msgstr "Связь с WordPress.org"
+
+#: gsheetconnector-for-fluentform.php:1090
+msgid "Active Theme"
+msgstr "Активная тема"
+
+#: gsheetconnector-for-fluentform.php:1098
+msgid "Name"
+msgstr "Имя"
+
+#: gsheetconnector-for-fluentform.php:1104
+msgid "Author"
+msgstr "Автор"
+
+#: gsheetconnector-for-fluentform.php:1107
+msgid "Author website"
+msgstr "Сайт автора"
+
+#: gsheetconnector-for-fluentform.php:1110
+msgid "Theme directory location"
+msgstr "Расположение каталога тем"
+
+#: gsheetconnector-for-fluentform.php:1144
+msgid "Active Plugins"
+msgstr "Активные плагины"
+
+#: gsheetconnector-for-fluentform.php:1206
+msgid "Server"
+msgstr "Сервер"
+
+#: gsheetconnector-for-fluentform.php:1215
+msgid ""
+"The options shown below relate to your server setup. If changes are "
+"required, you may need your web host’s assistance."
+msgstr ""
+"Приведенные ниже параметры относятся к настройкам вашего сервера. Если "
+"требуются изменения, вам может потребоваться помощь вашего веб-хостинга."
+
+#: gsheetconnector-for-fluentform.php:1223
+msgid "Server Architecture"
+msgstr "Архитектура сервера"
+
+#: gsheetconnector-for-fluentform.php:1232
+msgid "Web Server"
+msgstr "Веб-сервер"
+
+#: gsheetconnector-for-fluentform.php:1237
+msgid "PHP Version"
+msgstr "Версия PHP"
+
+#: gsheetconnector-for-fluentform.php:1242
+msgid "PHP SAPI"
+msgstr "PHP САПИ"
+
+#: gsheetconnector-for-fluentform.php:1247
+msgid "PHP Max Input Variables"
+msgstr "Максимальное количество входных переменных PHP"
+
+#: gsheetconnector-for-fluentform.php:1252
+msgid "PHP Time Limit"
+msgstr "Лимит времени PHP"
+
+#: gsheetconnector-for-fluentform.php:1253
+#: gsheetconnector-for-fluentform.php:1263
+msgid "seconds"
+msgstr "секунд"
+
+#: gsheetconnector-for-fluentform.php:1257
+msgid "PHP Memory Limit"
+msgstr "Ограничение памяти PHP"
+
+#: gsheetconnector-for-fluentform.php:1262
+msgid "Max Input Time"
+msgstr "Максимальное время ввода"
+
+#: gsheetconnector-for-fluentform.php:1267
+msgid "Upload Max Filesize"
+msgstr "Макc. размер файла"
+
+#: gsheetconnector-for-fluentform.php:1272
+msgid "PHP Post Max Size"
+msgstr "Максимальный размер PHP-сообщения"
+
+#: gsheetconnector-for-fluentform.php:1278
+msgid "Not Installed"
+msgstr "Не установлен"
+
+#: gsheetconnector-for-fluentform.php:1281
+msgid "cURL Version"
+msgstr "cURL версии"
+
+#: gsheetconnector-for-fluentform.php:1286
+msgid "Is SUHOSIN Installed?"
+msgstr "Уже установлено и активировано"
+
+#: gsheetconnector-for-fluentform.php:1293
+msgid "Is the Imagick Library Available?"
+msgstr "Доступна ли библиотека Imagick?"
+
+#: gsheetconnector-for-fluentform.php:1300
+msgid "Are Pretty Permalinks Supported?"
+msgstr "Поддерживаются ли красивые постоянные ссылки?"
+
+#: gsheetconnector-for-fluentform.php:1318
+msgid ".htaccess Rules"
+msgstr "Правила .htaccess"
+
+#: gsheetconnector-for-fluentform.php:1320
+#: gsheetconnector-for-fluentform.php:1553
+msgid "Writable"
+msgstr "Записи"
+
+#: gsheetconnector-for-fluentform.php:1320
+#: gsheetconnector-for-fluentform.php:1554
+msgid "Not Writable"
+msgstr "Не для записи"
+
+#: gsheetconnector-for-fluentform.php:1325
+msgid "Current Time"
+msgstr "Текущее время"
+
+#: gsheetconnector-for-fluentform.php:1330
+msgid "Current UTC Time"
+msgstr "Текущее время UTC"
+
+#: gsheetconnector-for-fluentform.php:1335
+msgid "Current Server Time"
+msgstr "Текущее время сервера"
+
+#: gsheetconnector-for-fluentform.php:1349
+msgid "Database"
+msgstr "База данных"
+
+#: gsheetconnector-for-fluentform.php:1369
+msgid "Extension"
+msgstr "Расширение"
+
+#: gsheetconnector-for-fluentform.php:1374
+msgid "Server Version"
+msgstr "Версия сервера"
+
+#: gsheetconnector-for-fluentform.php:1379
+msgid "Client Version"
+msgstr "Версия для клиента"
+
+#: gsheetconnector-for-fluentform.php:1384
+msgid "Database Username"
+msgstr "Имя пользователя базы данных"
+
+#: gsheetconnector-for-fluentform.php:1389
+msgid "Database Host"
+msgstr "Хост Базы Данных"
+
+#: gsheetconnector-for-fluentform.php:1394
+msgid "Database Name"
+msgstr "Название базы"
+
+#: gsheetconnector-for-fluentform.php:1399
+msgid "Table Prefix"
+msgstr "Префикс таблицы"
+
+#: gsheetconnector-for-fluentform.php:1404
+msgid "Database Charset"
+msgstr "База данных Divi Form"
+
+#: gsheetconnector-for-fluentform.php:1409
+msgid "Database Collation"
+msgstr "Свертка баз данных"
+
+#: gsheetconnector-for-fluentform.php:1414
+msgid "Max Allowed Packet Size"
+msgstr "Максимальный допустимый размер пакета"
+
+#: gsheetconnector-for-fluentform.php:1419
+msgid "Max Connections Number"
+msgstr "Максимальное количество подключений"
+
+#: gsheetconnector-for-fluentform.php:1428
+msgid "WordPress Constants"
+msgstr "Константы WordPress"
+
+#: gsheetconnector-for-fluentform.php:1504
+msgid "Filesystem Permission"
+msgstr "Права доступа к файловой системе"
+
+#: gsheetconnector-for-fluentform.php:1513
+msgid ""
+"Shows whether WordPress is able to write to the directories it needs access "
+"to."
+msgstr ""
+"Показывает, может ли WordPress записывать в каталоги, к которым ему "
+"необходим доступ."
+
+#: gsheetconnector-for-fluentform.php:1532
+msgid "The main WordPress directory"
+msgstr "Основной каталог WordPress"
+
+#: gsheetconnector-for-fluentform.php:1533
+msgid "The wp-content directory"
+msgstr "Каталог wp-content"
+
+#: gsheetconnector-for-fluentform.php:1534
+msgid "The uploads directory"
+msgstr "Каталог загрузок"
+
+#: gsheetconnector-for-fluentform.php:1535
+msgid "The plugins directory"
+msgstr "Каталог плагинов"
+
+#: gsheetconnector-for-fluentform.php:1536
+msgid "The themes directory"
+msgstr "Каталог тем"
+
+#: includes/class-gs-utility.php:98
+msgid "There's something wrong with your code..."
+msgstr "Что-то не так с вашим кодом..."
+
+#: includes/class-gs-utility.php:354
+msgid "Allowed Roles"
+msgstr "Разрешенные роли"
+
+#: includes/class-gs-utility.php:360
+msgid "Administrator"
+msgstr "Администратор"
+
+#: includes/class-gsc-error-logs.php:166
+msgid "Debug Log"
+msgstr "Журнал отладки"
+
+#: includes/class-gsc-error-logs.php:176
+#: includes/pages/gs-fluentform-system-info.php:43
+msgid "Clear Logs"
+msgstr "Удалить журнал"
+
+#: includes/class-gsc-error-logs.php:183
+#: includes/pages/gs-fluentform-system-info.php:45
+msgid "Download CSV"
+msgstr "Скачать CSV"
+
+#: includes/class-gsc-error-logs.php:185
+#: includes/pages/gs-fluentform-system-info.php:47
+msgid "Copy Logs"
+msgstr "Копировать журналы"
+
+#: includes/class-gsc-error-logs.php:196
+msgid "Date"
+msgstr "Дата"
+
+#: includes/class-gsc-error-logs.php:197
+msgid "Error ID"
+msgstr "Идентификатор ошибки"
+
+#: includes/class-gsc-error-logs.php:198
+msgid "Code"
+msgstr "Код"
+
+#: includes/class-gsc-error-logs.php:199
+msgid "Message"
+msgstr "Сообщение"
+
+#: includes/class-gsc-error-logs.php:200
+msgid "Details"
+msgstr "Детали"
+
+#: includes/class-gsc-error-logs.php:264
+msgid "No logs found"
+msgstr "Логи не найдены"
+
+#: includes/class-gsc-error-logs.php:410
+msgid "Permission denied."
+msgstr "Доступ запрещен."
+
+#: includes/pages/extensions/extensions.php:17
+msgid "About GSheetConnector"
+msgstr "GSheetConnector"
+
+#: includes/pages/extensions/extensions.php:20
+msgid "Built by Experts. Trusted by Thousands."
+msgstr "Создано экспертами. Доверие тысяч пользователей."
+
+#: includes/pages/extensions/extensions.php:32
+msgid ""
+"Led by experienced developers and powered by a passionate team, "
+"GSheetConnector helps WordPress users automate their workflows with "
+"confidence."
+msgstr ""
+"Под руководством опытных разработчиков и при поддержке увлеченной команды "
+"GSheetConnector помогает пользователям WordPress уверенно автоматизировать "
+"свои рабочие процессы."
+
+#: includes/pages/extensions/extensions.php:39
+msgid ""
+"We focus on building tools that are fast, secure, and easy to use - so you "
+"can spend less time managing data."
+msgstr ""
+"Мы уделяем особое внимание разработке инструментов, которые являются "
+"быстрыми, безопасными и простыми в использовании, чтобы вы могли тратить "
+"меньше времени на управление данными."
+
+#: includes/pages/extensions/extensions.php:60
+msgid "Meet Our Core Team"
+msgstr "Познакомьтесь с нашей основной командой"
+
+#: includes/pages/extensions/extensions.php:84
+msgid "Our Mission"
+msgstr "Наша миссия"
+
+#: includes/pages/extensions/extensions.php:89
+msgid ""
+"Our mission is to make form automation simple, secure, and reliable for "
+"every WordPress user - from beginners to enterprise teams."
+msgstr ""
+"Наша миссия состоит в том, чтобы сделать автоматизацию форм простой, "
+"безопасной и надежной для каждого пользователя WordPress — от начинающих до "
+"корпоративных команд."
+
+#: includes/pages/extensions/extensions.php:97
+msgid "Fast & Reliable Data Sync"
+msgstr "Быстрая и надежная синхронизация данных"
+
+#: includes/pages/extensions/extensions.php:99
+msgid "100% Secure Authentication"
+msgstr "100% безопасная аутентификация"
+
+#: includes/pages/extensions/extensions.php:101
+msgid "Real-Time Google Sheets Updates"
+msgstr "Обновления Google Sheets в режиме реального времени"
+
+#: includes/pages/extensions/extensions.php:103
+msgid "Easy Setup & Configuration"
+msgstr "Простая настройка и конфигурация"
+
+#: includes/pages/extensions/extensions.php:105
+msgid "Dedicated Support Team"
+msgstr "Специальная группа поддержки"
+
+#: includes/pages/extensions/extensions.php:118
+msgid "Forms Successfully Synced"
+msgstr "Формы успешно синхронизированы"
+
+#: includes/pages/extensions/extensions.php:123
+msgid "Trusted by Active Users"
+msgstr "Доверие активных пользователей"
+
+#: includes/pages/extensions/extensions.php:128
+msgid "Reliable Uptime"
+msgstr "Надежное время безотказной работы"
+
+#: includes/pages/extensions/extensions.php:133
+msgid "Dedicated Support"
+msgstr "Специальная поддержка"
+
+#: includes/pages/extensions/extensions.php:141
+msgid "Add-ons & Extensions"
+msgstr "Дополнения и расширения"
+
+#: includes/pages/extensions/extensions.php:142
+msgid ""
+"Extend your Google Sheets integration with powerful add-ons. Install, "
+"manage, and activate extensions to unlock advanced features."
+msgstr ""
+"Расширьте возможности Google Sheets с помощью эффективных дополнений. "
+"Установите, управляйте и активируйте расширения, чтобы получить доступ к "
+"расширенным функциям."
+
+#: includes/pages/extensions/extensions.php:152
+msgid "Google Sheet Connector For CF7"
+msgstr "CF7 Google Sheets Connector"
+
+#: includes/pages/extensions/extensions.php:157
+msgid ""
+"Easily connect Contact Form 7 to Google Sheets and automatically sync form "
+"submissions in real-time. Every entry is instantly added to your selected "
+"spreadsheet, helping you manage leads, inquiries, and customer data "
+"efficiently without manual export."
+msgstr ""
+"Легко подключите Contact Form 7 к Google Sheets и автоматически "
+"синхронизируйте отправленные формы в режиме реального времени. Каждая запись "
+"мгновенно добавляется в выбранную вами таблицу, что позволяет эффективно "
+"управлять лидами, запросами и данными клиентов без ручного экспорта."
+
+#: includes/pages/extensions/extensions.php:162
+#: includes/pages/extensions/extensions.php:181
+#: includes/pages/extensions/extensions.php:200
+#: includes/pages/extensions/extensions.php:219
+#: includes/pages/extensions/extensions.php:238
+#: includes/pages/extensions/extensions.php:256
+#: includes/pages/extensions/extensions.php:275
+#: includes/pages/extensions/extensions.php:294
+#: includes/pages/extensions/extensions.php:312
+#: includes/pages/extensions/extensions.php:331
+#: includes/pages/extensions/extensions.php:350
+#: includes/pages/extensions/extensions.php:369
+#: includes/pages/extensions/extensions.php:388
+msgid "Install"
+msgstr "Установить"
+
+#: includes/pages/extensions/extensions.php:163
+#: includes/pages/extensions/extensions.php:182
+#: includes/pages/extensions/extensions.php:201
+#: includes/pages/extensions/extensions.php:220
+#: includes/pages/extensions/extensions.php:295
+#: includes/pages/extensions/extensions.php:351
+#: includes/pages/extensions/extensions.php:370
+#: includes/pages/extensions/extensions.php:389
+#: includes/pages/integration/class-fluentform-integration-settings.php:329
+#: includes/pages/integration/class-fluentform-integration-settings.php:336
+#: includes/pages/integration/class-fluentform-integration-settings.php:343
+msgid "PRO"
+msgstr "PRO"
+
+#: includes/pages/extensions/extensions.php:175
+msgid "Google Sheet Connector For WPForms"
+msgstr "Коннектор Google Sheet для WPForms"
+
+#: includes/pages/extensions/extensions.php:178
+msgid ""
+"Integrate WPForms with Google Sheets and send form entries directly to your "
+"spreadsheet automatically. Track leads, manage customer data, and streamline "
+"reporting with seamless Google Sheets integration and real-time sync."
+msgstr ""
+"Интегрируйте WPForms с Google Sheets и автоматически отправляйте записи из "
+"форм непосредственно в вашу таблицу. Отслеживайте потенциальных клиентов, "
+"управляйте данными клиентов и оптимизируйте отчетность благодаря бесшовной "
+"интеграции с Google Sheets и синхронизации в режиме реального времени."
+
+#: includes/pages/extensions/extensions.php:194
+msgid "Google Sheet Connector For Gravity Forms"
+msgstr "Коннектор Google Sheet для Gravity Forms"
+
+#: includes/pages/extensions/extensions.php:197
+msgid ""
+"Connect Gravity Forms to Google Sheets and automatically push form "
+"submissions to your spreadsheet. Simplify data management, improve workflow "
+"automation, and keep all entries organized in one secure location."
+msgstr ""
+"Подключите Gravity Forms к Google Sheets и автоматически отправляйте "
+"заполненные формы в свою таблицу. Упростите управление данными, улучшите "
+"автоматизацию рабочего процесса и храните все записи в одном безопасном "
+"месте."
+
+#: includes/pages/extensions/extensions.php:213
+msgid "Google Sheet Connector For Ninja Forms"
+msgstr "Коннектор Google Sheet для Ninja Forms"
+
+#: includes/pages/extensions/extensions.php:216
+msgid ""
+"Automatically sync Ninja Forms submissions to Google Sheets with one-click "
+"integration. Capture leads, monitor responses, and manage data efficiently "
+"with instant spreadsheet updates and easy reporting."
+msgstr ""
+"Автоматически синхронизируйте отправленные формы Ninja Forms с Google Sheets "
+"с помощью интеграции в один клик. Эффективно собирайте лиды, отслеживайте "
+"ответы и управляйте данными с помощью мгновенных обновлений таблиц и удобных "
+"отчетов."
+
+#: includes/pages/extensions/extensions.php:232
+msgid "Google Sheet Connector For Forminator Forms"
+msgstr "Коннектор Google Sheet для форм Forminator"
+
+#: includes/pages/extensions/extensions.php:235
+msgid ""
+"Integrate Forminator Forms with Google Sheets to automatically store form "
+"entries in your spreadsheet. Eliminate manual data entry and ensure "
+"accurate, real-time syncing for better data tracking and analysis."
+msgstr ""
+"Интегрируйте формы Forminator с Google Sheets для автоматического сохранения "
+"данных из форм в вашей таблице. Исключите ручной ввод данных и обеспечьте "
+"точную синхронизацию в режиме реального времени для более эффективного "
+"отслеживания и анализа данных."
+
+#: includes/pages/extensions/extensions.php:239
+#: includes/pages/extensions/extensions.php:257
+#: includes/pages/extensions/extensions.php:276
+#: includes/pages/extensions/extensions.php:480
+#: includes/pages/extensions/extensions.php:577
+#: includes/pages/extensions/extensions.php:747
+msgid "Free"
+msgstr "Бесплатно"
+
+#: includes/pages/extensions/extensions.php:250
+msgid "Google Sheet Connector For Formidable Forms"
+msgstr "Коннектор Google Sheet для Formidable Forms"
+
+#: includes/pages/extensions/extensions.php:253
+msgid ""
+"Automatically sync Formidable Forms entries to Google Sheets. Manage leads, "
+"track submissions, and simplify data reporting with real-time integration."
+msgstr ""
+"Автоматически синхронизируйте записи Formidable Forms с Google Sheets. "
+"Управляйте потенциальными клиентами, отслеживайте отправленные заявки и "
+"упрощайте отчетность по данным с помощью интеграции в режиме реального "
+"времени."
+
+#: includes/pages/extensions/extensions.php:269
+msgid "Google Sheet Connector For Fluent Forms"
+msgstr "Коннектор Google Sheet для Fluent Forms"
+
+#: includes/pages/extensions/extensions.php:272
+msgid ""
+"Automatically sync Fluent Forms submissions to Google Sheets in real-time. "
+"Every form entry is instantly added to your selected spreadsheet, helping "
+"you manage leads, customer inquiries, and business data without manual "
+"export. Streamline your workflow, improve reporting accuracy, and keep all "
+"submissions organized with seamless Google Sheets integration."
+msgstr ""
+"Автоматически синхронизируйте отправленные формы Fluent Forms с Google "
+"Sheets в режиме реального времени. Каждая запись формы мгновенно добавляется "
+"в выбранную вами таблицу, что помогает вам управлять потенциальными "
+"клиентами, запросами клиентов и бизнес-данными без ручного экспорта. "
+"Оптимизируйте свой рабочий процесс, повысьте точность отчетности и "
+"организуйте все отправленные формы с помощью бесшовной интеграции с Google "
+"Sheets."
+
+#: includes/pages/extensions/extensions.php:288
+msgid "Google Sheet Connector For Elementor Forms"
+msgstr "Коннектор Google Sheet для форм Elementor"
+
+#: includes/pages/extensions/extensions.php:291
+msgid ""
+"Sync Elementor Forms with Google Sheets instantly. Automatically add new "
+"form submissions to your spreadsheet, manage leads efficiently, and simplify "
+"reporting with real-time data synchronization."
+msgstr ""
+"Мгновенно синхронизируйте формы Elementor с Google Sheets. Автоматически "
+"добавляйте новые формы в вашу таблицу, эффективно управляйте лидами и "
+"упрощайте отчетность с помощью синхронизации данных в режиме реального "
+"времени."
+
+#: includes/pages/extensions/extensions.php:306
+msgid "Google Sheet Connector For Avada Forms"
+msgstr "Коннектор Google Sheet для форм Avada"
+
+#: includes/pages/extensions/extensions.php:309
+msgid ""
+"Connect Avada Forms to Google Sheets and automatically transfer form entries "
+"to your spreadsheet. Streamline lead management, automate data collection, "
+"and improve business reporting with seamless integration."
+msgstr ""
+"Подключите Avada Forms к Google Sheets и автоматически переносите записи из "
+"форм в вашу таблицу. Оптимизируйте управление лидами, автоматизируйте сбор "
+"данных и улучшите бизнес-отчетность благодаря бесшовной интеграции."
+
+#: includes/pages/extensions/extensions.php:313
+#: includes/pages/extensions/extensions.php:332
+msgid "Available PRO Version"
+msgstr "Доступна PRO-версия"
+
+#: includes/pages/extensions/extensions.php:325
+msgid "Google Sheet Connector For Divi Forms"
+msgstr "Коннектор Google Sheet для форм Divi"
+
+#: includes/pages/extensions/extensions.php:328
+msgid ""
+"Integrate Divi Forms with Google Sheets and automatically sync submissions "
+"in real-time. Store customer data securely, track inquiries efficiently, and "
+"eliminate manual spreadsheet updates."
+msgstr ""
+"Интегрируйте Divi Forms с Google Sheets и автоматически синхронизируйте "
+"отправленные данные в режиме реального времени. Безопасно храните данные "
+"клиентов, эффективно отслеживайте запросы и исключите необходимость ручного "
+"обновления таблиц."
+
+#: includes/pages/extensions/extensions.php:344
+msgid "GSheetConnector for WP Core"
+msgstr "GSheetConnector для WP Core"
+
+#: includes/pages/extensions/extensions.php:347
+msgid ""
+"Automatically send WordPress core data (like comments or custom submissions) "
+"to Google Sheets. Simplify website data tracking, automate record keeping, "
+"and centralize important information in one organized spreadsheet."
+msgstr ""
+"Автоматически отправляйте основные данные WordPress (такие как комментарии "
+"или пользовательские отправления) в Google Sheets. Упростите отслеживание "
+"данных веб-сайта, автоматизируйте ведение учета и централизуйте важную "
+"информацию в одной организованной таблице."
+
+#: includes/pages/extensions/extensions.php:363
+msgid "Google Sheet Connector For WooCommerce"
+msgstr "Коннектор Google Sheet для WooCommerce"
+
+#: includes/pages/extensions/extensions.php:366
+msgid ""
+"Sync WooCommerce orders with Google Sheets automatically. Store order "
+"details, customer information, and transaction data in real-time for easy "
+"reporting, accounting, and business analysis."
+msgstr ""
+"Автоматически синхронизируйте заказы WooCommerce с Google Sheets. Храните "
+"детали заказов, информацию о клиентах и данные о транзакциях в режиме "
+"реального времени для удобства составления отчетов, ведения бухгалтерского "
+"учета и анализа бизнеса."
+
+#: includes/pages/extensions/extensions.php:382
+msgid "Google Sheet Connector For Easy Digital Downloads"
+msgstr "Коннектор Google Sheet для удобного скачивания цифровых файлов"
+
+#: includes/pages/extensions/extensions.php:385
+msgid ""
+"Automatically send Easy Digital Downloads (EDD) order details to Google "
+"Sheets. Track digital product sales, monitor transactions, and manage "
+"customer data effortlessly with real-time spreadsheet integration."
+msgstr ""
+"Автоматически отправляйте детали заказов Easy Digital Downloads (EDD) в "
+"Google Sheets. Отслеживайте продажи цифровых продуктов, контролируйте "
+"транзакции и легко управляйте данными клиентов с помощью интеграции с "
+"таблицами в режиме реального времени."
+
+#: includes/pages/extensions/extensions.php:400
+msgid "Installed & Active Plugins"
+msgstr "Установленные и активные плагины"
+
+#: includes/pages/extensions/extensions.php:402
+msgid ""
+"View and manage all currently installed and active connectors on your site. "
+"You can activate, deactivate, or upgrade plugins from here."
+msgstr ""
+"Просмотрите и управляйте всеми установленными и активными коннекторами на "
+"вашем сайте. Здесь вы можете активировать, деактивировать или обновить "
+"плагины."
+
+#: includes/pages/extensions/extensions.php:441
+#: includes/pages/extensions/extensions.php:514
+#: includes/pages/extensions/extensions.php:636
+#: includes/pages/extensions/extensions.php:749
+msgid "Pro"
+msgstr "Pro"
+
+#: includes/pages/extensions/extensions.php:462
+#: includes/pages/extensions/extensions.php:495
+#: includes/pages/extensions/extensions.php:598
+#: includes/pages/extensions/extensions.php:615
+#: includes/pages/extensions/extensions.php:782
+msgid "Explore Pro Features"
+msgstr "Изучите профессиональные функции"
+
+#: includes/pages/extensions/extensions.php:466
+#: includes/pages/extensions/extensions.php:602
+#: includes/pages/extensions/extensions.php:619
+msgid "Activate"
+msgstr "Активировать"
+
+#: includes/pages/extensions/extensions.php:499
+#: includes/pages/extensions/extensions.php:530
+#: includes/pages/extensions/extensions.php:819
+#: includes/pages/integration/class-fluentform-integration-settings.php:258
+#: includes/pages/integration/class-fluentform-integration-settings.php:671
+msgid "Deactivate"
+msgstr "Деактивировать"
+
+#: includes/pages/extensions/extensions.php:541
+msgid "Recommended Plugins"
+msgstr "Рекомендуемые плагины"
+
+#: includes/pages/extensions/extensions.php:543
+msgid ""
+"Discover recommended plugins that enhance your workflow and help you get "
+"more value from your Google Sheets integration."
+msgstr ""
+"Откройте для себя рекомендуемые плагины, которые улучшают ваш рабочий "
+"процесс и помогают получить больше преимуществ от интеграции с Google Sheets."
+
+#: includes/pages/extensions/extensions.php:594
+msgid "Activated"
+msgstr "Активировано"
+
+#: includes/pages/extensions/extensions.php:669
+msgid "Explore More Plugins"
+msgstr "Узнайте больше о плагинах"
+
+#: includes/pages/extensions/extensions.php:671
+msgid ""
+"Discover the right connector for your workflow and automate data syncing."
+msgstr ""
+"Найдите подходящий коннектор для вашего рабочего процесса и автоматизируйте "
+"синхронизацию данных."
+
+#: includes/pages/extensions/extensions.php:678
+msgid "All"
+msgstr "Все"
+
+#: includes/pages/extensions/extensions.php:679
+msgid "Forms"
+msgstr "Формы"
+
+#: includes/pages/extensions/extensions.php:680
+msgid "Page Builders"
+msgstr "Конструктор Страниц"
+
+#: includes/pages/extensions/extensions.php:681
+msgid "eCommerce"
+msgstr "eCommerce"
+
+#: includes/pages/extensions/extensions.php:773
+msgid "View Docs"
+msgstr "Просмотр документов"
+
+#: includes/pages/extensions/extensions.php:811
+msgid "Deactivate plugin"
+msgstr "Деактивировать плагин"
+
+#: includes/pages/extensions/extensions.php:812
+msgid " Are you sure you want to deactivate this plugin?"
+msgstr "Вы уверены, что хотите удалить эту таблицу Google?"
+
+#: includes/pages/extensions/extensions.php:816
+#: includes/pages/extensions/extensions.php:841
+#: includes/pages/feed/gs-fluentform-feed.php:368
+#: includes/pages/integration/class-fluentform-integration-settings.php:668
+msgid "Cancel"
+msgstr "Отмена"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:91
+#: includes/pages/extensions/gs-fluentform-extension-service.php:194
+msgid "Invalid security token"
+msgstr "Недействительный токен безопасности"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:98
+msgid "You do not have permission to install plugin"
+msgstr "У вас нет разрешения на установку плагина"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:104
+msgid "Missing required parameters"
+msgstr "Не хватает обязательных параметров"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:113
+msgid "Invalid plugin data"
+msgstr "Неверные данные плагина"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:150
+msgid "Upgrade failed: "
+msgstr "Обновление не удалось: "
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:155
+msgid "Plugin upgraded successfully"
+msgstr "Плагин успешно обновлен"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:160
+msgid "Plugin already installed and up to date"
+msgstr "Плагин уже установлен и обновлен"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:172
+msgid "Installation failed: "
+msgstr "Установка не удалась: "
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:177
+msgid "Plugin installed successfully"
+msgstr "Плагин успешно установлен"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:201
+msgid "You do not have permission to activate plugin"
+msgstr "У вас нет разрешения на активацию плагина"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:208
+msgid "Plugin slug is missing"
+msgstr "Ярдык плагина отсутствует"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:222
+msgid "Plugin is already activated"
+msgstr "Плагин уже активирован"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:236
+msgid "Plugin activated successfully"
+msgstr "Плагин успешно активирован"
+
+#: includes/pages/feed/edit-feed.php:84
+msgid "Feed Details"
+msgstr "Введите детали"
+
+#: includes/pages/feed/edit-feed.php:85
+msgid ""
+"Displays the form and feed information used for Google Sheets "
+"synchronization."
+msgstr ""
+"Отображает форму и информацию о фиде, используемую для синхронизации с "
+"Google Sheets."
+
+#: includes/pages/feed/edit-feed.php:89
+#: includes/pages/feed/gs-fluentform-feed.php:212
+msgid "Form ID"
+msgstr "ID формы"
+
+#: includes/pages/feed/edit-feed.php:93
+#: includes/pages/feed/gs-fluentform-feed.php:213
+msgid "Feed Name"
+msgstr "Название канала"
+
+#: includes/pages/feed/edit-feed.php:115
+#: includes/pages/feed/gs-fluentform-feed.php:214
+msgid "Form Name"
+msgstr "Имя формы"
+
+#: includes/pages/feed/edit-feed.php:161
+#: includes/pages/feed/gs-fluentform-feed.php:215
+msgid "Timestamp"
+msgstr "Отметка"
+
+#: includes/pages/feed/edit-feed.php:171
+msgid "Manually Google Sheets Configuration"
+msgstr "Google Диск и Google Таблицы"
+
+#: includes/pages/feed/edit-feed.php:173
+msgid "Connect your Google Sheet by entering the required sheet information."
+msgstr "Подключите свой Google Sheet, введя необходимую информацию о листе."
+
+#: includes/pages/feed/edit-feed.php:178 includes/pages/feed/edit-feed.php:365
+msgid "Sheet Name"
+msgstr "Имя Листа"
+
+#: includes/pages/feed/edit-feed.php:180
+msgid ""
+"Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
+msgstr ""
+"Введите точное название вашей таблицы Google (как указано в Google Sheets)."
+
+#: includes/pages/feed/edit-feed.php:192
+msgid "Sheet ID"
+msgstr "ID листа"
+
+#: includes/pages/feed/edit-feed.php:194
+msgid "Paste the Spreadsheet ID from your Google Sheet URL. (Example: "
+msgstr ""
+"Вставьте идентификатор таблицы из URL-адреса вашей таблицы Google. (Пример: "
+
+#: includes/pages/feed/edit-feed.php:206
+msgid "Tab Name"
+msgstr "Название вкладки"
+
+#: includes/pages/feed/edit-feed.php:208
+msgid ""
+"Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
+"Spreadsheet."
+msgstr ""
+"Введите точное название вкладки листа (например, Sheet1) в нижней части "
+"вашей таблицы Google Spreadsheet."
+
+#: includes/pages/feed/edit-feed.php:220
+msgid "Tab ID"
+msgstr "ID вкладки"
+
+#: includes/pages/feed/edit-feed.php:222
+msgid "Get the Tab ID from your sheet URL after gid=."
+msgstr "Получите идентификатор вкладки из URL-адреса вашего листа после gid=."
+
+#: includes/pages/feed/edit-feed.php:286
+msgid "Unlock Advanced Features with Form Feeds"
+msgstr "Разблокируйте расширенные функции с помощью подачи форм"
+
+#: includes/pages/feed/edit-feed.php:287
+#: includes/pages/gs-fluentform-role-setting.php:119
+msgid "FREE users get special upgrade pricing"
+msgstr ""
+"Пользователи БЕСПЛАТНОЙ версии получают специальные цены на обновление."
+
+#: includes/pages/feed/edit-feed.php:294 includes/pages/feed/edit-feed.php:360
+msgid "Automatically Google Sheet Configuration"
+msgstr "в таблицу Google, если"
+
+#: includes/pages/feed/edit-feed.php:297
+msgid "Auto fetch Google Sheets list"
+msgstr "Нажмите здесь, чтобы загрузить Google Таблицы"
+
+#: includes/pages/feed/edit-feed.php:298
+msgid "Auto detect sheet tabs"
+msgstr "Автоматическое обнаружение вкладок листа"
+
+#: includes/pages/feed/edit-feed.php:299
+msgid "One-click configuration"
+msgstr "Настройка одним щелчком мыши"
+
+#: includes/pages/feed/edit-feed.php:300
+msgid "Real-time entry sync"
+msgstr "Синхронизация записей в режиме реального времени"
+
+#: includes/pages/feed/edit-feed.php:306
+msgid "Select Fields to Sync"
+msgstr "Выберите поля для синхронизации"
+
+#: includes/pages/feed/edit-feed.php:309
+msgid "Drag & drop field reordering"
+msgstr "Перетаскивание полей для изменения их порядка"
+
+#: includes/pages/feed/edit-feed.php:310
+msgid "Rename column headers"
+msgstr "Переименовать канал"
+
+#: includes/pages/feed/edit-feed.php:311
+msgid "Select specific fields to sync"
+msgstr "Выберите конкретные поля для синхронизации"
+
+#: includes/pages/feed/edit-feed.php:317
+msgid "Header Settings & Sheet Sorting"
+msgstr "Сортировка листов"
+
+#: includes/pages/feed/edit-feed.php:320
+msgid "Freeze header row"
+msgstr "Закрепить строку заголовка"
+
+#: includes/pages/feed/edit-feed.php:321
+msgid "Custom font styling"
+msgstr "Настройка стиля шрифта"
+
+#: includes/pages/feed/edit-feed.php:322
+msgid "Header & row color control"
+msgstr "Управление цветом заголовков и строк"
+
+#: includes/pages/feed/edit-feed.php:323
+msgid "Sort by any column"
+msgstr "Сортировка по любому столбцу"
+
+#: includes/pages/feed/edit-feed.php:329
+msgid "Spreadsheet Download & Google Sheets Sync"
+msgstr "Скачивание таблиц и синхронизация с Google Sheets"
+
+#: includes/pages/feed/edit-feed.php:332
+msgid "Download spreadsheet as file"
+msgstr "Скачать таблицу в виде файла"
+
+#: includes/pages/feed/edit-feed.php:333
+msgid "Bulk sync past entries"
+msgstr "Массовая синхронизация прошлых записей"
+
+#: includes/pages/feed/edit-feed.php:334
+msgid "Date range sync"
+msgstr "Синхронизация диапазона дат"
+
+#: includes/pages/feed/edit-feed.php:335
+msgid "Real-time entry updates"
+msgstr "Обновления записей в режиме реального времени"
+
+#: includes/pages/feed/edit-feed.php:346
+#: includes/pages/gs-fluentform-beta-version.php:87
+#: includes/pages/gs-fluentform-role-setting.php:179
+msgid "Upgrade to Unlock"
+msgstr "Обновите до разблокировки"
+
+#: includes/pages/feed/edit-feed.php:361
+msgid ""
+"Automatically configure your Google Sheet and start syncing form submissions "
+"in real time."
+msgstr ""
+"Автоматически настройте Google Sheet и начните синхронизировать отправленные "
+"формы в режиме реального времени."
+
+#: includes/pages/feed/edit-feed.php:368 includes/pages/feed/edit-feed.php:383
+msgid "Select"
+msgstr "Выбрать"
+
+#: includes/pages/feed/edit-feed.php:371
+msgid "Create New"
+msgstr "Создать новый"
+
+#: includes/pages/feed/edit-feed.php:380
+msgid "Sheet Tab Name"
+msgstr "Имя вкладки листа"
+
+#: includes/pages/feed/edit-feed.php:451
+msgid ""
+"Enable the fields you want to send to Google Sheets and rename columns if "
+"needed."
+msgstr ""
+"Активируйте поля, которые необходимо отправить в Google Sheets, и при "
+"необходимости переименуйте столбцы."
+
+#: includes/pages/feed/edit-feed.php:456
+msgid "Field List"
+msgstr "Список полей"
+
+#: includes/pages/feed/edit-feed.php:460
+msgid "Submission Info"
+msgstr "Информация о подаче заявки"
+
+#: includes/pages/feed/edit-feed.php:584
+msgid "Header Settings"
+msgstr "Настройки заголовка"
+
+#: includes/pages/feed/edit-feed.php:585
+msgid ""
+"Customize the appearance and behavior of your sheet headers and rows for "
+"better readability and organization."
+msgstr ""
+"Настройте внешний вид и поведение заголовков и строк листа для лучшей "
+"читаемости и организации."
+
+#: includes/pages/feed/edit-feed.php:592
+msgid "Freeze Header"
+msgstr "Закрепить заголовок"
+
+#: includes/pages/feed/edit-feed.php:603
+msgid "Sheet Sorting"
+msgstr "Сортировка листов"
+
+#: includes/pages/feed/edit-feed.php:615
+msgid "Sort Column"
+msgstr "Сортировать Столбец"
+
+#: includes/pages/feed/edit-feed.php:621
+msgid "Sort Order"
+msgstr "Порядок сортировки"
+
+#: includes/pages/feed/edit-feed.php:623
+msgid "Ascending"
+msgstr "По возрастанию"
+
+#: includes/pages/feed/edit-feed.php:624
+msgid "Descending"
+msgstr "По убыванию"
+
+#: includes/pages/feed/edit-feed.php:638
+msgid "Header Appearance"
+msgstr "Внешний вид заголовока"
+
+#: includes/pages/feed/edit-feed.php:651 includes/pages/feed/edit-feed.php:702
+msgid "Font Style"
+msgstr "Стиль шрифта"
+
+#: includes/pages/feed/edit-feed.php:654 includes/pages/feed/edit-feed.php:705
+msgid "Normal"
+msgstr "Нормальный"
+
+#: includes/pages/feed/edit-feed.php:656 includes/pages/feed/edit-feed.php:707
+msgid "Italic"
+msgstr "Курсив"
+
+#: includes/pages/feed/edit-feed.php:657 includes/pages/feed/edit-feed.php:708
+msgid "Bold"
+msgstr "Жирный"
+
+#: includes/pages/feed/edit-feed.php:663 includes/pages/feed/edit-feed.php:714
+msgid "Font Size"
+msgstr "Размер шрифта"
+
+#: includes/pages/feed/edit-feed.php:669 includes/pages/feed/edit-feed.php:720
+msgid "Font Color"
+msgstr "Цвет шрифта"
+
+#: includes/pages/feed/edit-feed.php:677
+msgid "Header Background"
+msgstr "Фон заголовка"
+
+#: includes/pages/feed/edit-feed.php:690
+msgid "Row Appearance"
+msgstr "Внешний вид строки"
+
+#: includes/pages/feed/edit-feed.php:728
+msgid "Odd Row Color"
+msgstr "Цвет нечетной строки"
+
+#: includes/pages/feed/edit-feed.php:736
+msgid "Even Row Color"
+msgstr "Равномерный Цветовой фон Строки"
+
+#: includes/pages/feed/edit-feed.php:751
+msgid "Spreadsheet Download"
+msgstr "Скачать таблицу"
+
+#: includes/pages/feed/edit-feed.php:771
+msgid "Google Sheets Data Sync"
+msgstr "Синхронизация данных Google Sheets"
+
+#: includes/pages/feed/edit-feed.php:772
+msgid ""
+"Easily sync past form submissions to your connected Google Sheet. Choose a "
+"date range and ensure your spreadsheet stays complete and up to date."
+msgstr ""
+"Легко синхронизируйте ранее отправленные формы с подключенной таблицей "
+"Google. Выберите диапазон дат и убедитесь, что ваша таблица остается полной "
+"и актуальной."
+
+#: includes/pages/feed/edit-feed.php:777
+msgid "From Date"
+msgstr "С даты"
+
+#: includes/pages/feed/edit-feed.php:782
+msgid "To Date"
+msgstr "На сегодняшний день"
+
+#: includes/pages/feed/edit-feed.php:788
+msgid "Sync Entries"
+msgstr "Синхронизация записей"
+
+#: includes/pages/feed/edit-feed.php:797
+msgid "Close"
+msgstr "Закрыть"
+
+#: includes/pages/feed/gs-fluentform-feed.php:69
+#: includes/pages/integration/class-fluentform-integration-settings.php:52
+msgid "Existing Client / Secret Key (Auto Setup)"
+msgstr "Существующий клиентский/секретный ключ (автоматическая настройка)"
+
+#: includes/pages/feed/gs-fluentform-feed.php:79
+#: includes/pages/gs-fluentform-sheet-setting.php:21
+msgid "Existing Client / Secret Key (Auto Setup)."
+msgstr "Существующий клиентский/секретный ключ (автоматическая настройка)."
+
+#: includes/pages/feed/gs-fluentform-feed.php:90
+#: includes/pages/gs-fluentform-sheet-setting.php:32
+msgid "Google Sheets Setup Required"
+msgstr "Требуется настройка Google Sheets"
+
+#: includes/pages/feed/gs-fluentform-feed.php:91
+#: includes/pages/gs-fluentform-sheet-setting.php:33
+msgid "your selected Method is : "
+msgstr "Выбранный вами метод: "
+
+#: includes/pages/feed/gs-fluentform-feed.php:92
+#: includes/pages/gs-fluentform-sheet-setting.php:34
+msgid ""
+"To start sending form entries to Google Sheets, please connect your Google "
+"account first."
+msgstr ""
+"Для начала отправки данных из форм в Google Sheets, пожалуйста, подключите "
+"свой аккаунт Google."
+
+#: includes/pages/feed/gs-fluentform-feed.php:94
+#: includes/pages/gs-fluentform-sheet-setting.php:36
+msgid "✔ Click on the Sign in with Google button"
+msgstr "Пожалуйста, нажмите на кнопку «Войти с помощью Google»."
+
+#: includes/pages/feed/gs-fluentform-feed.php:95
+#: includes/pages/gs-fluentform-sheet-setting.php:37
+msgid "✔ Log in using your Google account"
+msgstr "Пожалуйста, войдите в систему, используя свою учетную запись Google."
+
+#: includes/pages/feed/gs-fluentform-feed.php:96
+#: includes/pages/gs-fluentform-sheet-setting.php:38
+msgid "✔ Select the Google account where your Sheets are stored"
+msgstr "✔ Выберите учетную запись Google, в которой хранятся ваши таблицы."
+
+#: includes/pages/feed/gs-fluentform-feed.php:97
+#: includes/pages/gs-fluentform-sheet-setting.php:39
+msgid "✔ Grant access to: Google Drive & Google Sheets"
+msgstr "✔ Предоставить доступ к: Google Диск и Google Таблицы"
+
+#: includes/pages/feed/gs-fluentform-feed.php:98
+#: includes/pages/gs-fluentform-sheet-setting.php:40
+msgid "✔ Save the authentication code if prompted"
+msgstr "✔ Сохраните код аутентификации, если будет предложено"
+
+#: includes/pages/feed/gs-fluentform-feed.php:101
+#: includes/pages/gs-fluentform-sheet-setting.php:43
+msgid "Go to Integration Setup"
+msgstr "Перейдите в раздел «Настройка интеграции»"
+
+#: includes/pages/feed/gs-fluentform-feed.php:121
+msgid "Sheet Sync Feeds"
+msgstr "Синхронизация листов"
+
+#: includes/pages/feed/gs-fluentform-feed.php:122
+msgid ""
+"Create, connect, manage, and monitor how your form submissions are "
+"automatically synced to Google Sheets in real time."
+msgstr ""
+"Создавайте, подключайте, управляйте и отслеживайте, как ваши формы "
+"отправляются и автоматически синхронизируются с Google Sheets в режиме "
+"реального времени."
+
+#: includes/pages/feed/gs-fluentform-feed.php:133
+msgid "Create Sheet Sync Feeds"
+msgstr "Создание каналов синхронизации листов"
+
+#: includes/pages/feed/gs-fluentform-feed.php:134
+msgid ""
+"Select a form and give your feed a name to start syncing form submissions "
+"with Google Sheets in real time."
+msgstr ""
+"Выберите форму и присвойте своему фиду имя, чтобы начать синхронизацию "
+"отправленных форм с Google Sheets в режиме реального времени."
+
+#: includes/pages/feed/gs-fluentform-feed.php:216
+msgid "Actions"
+msgstr "Действия"
+
+#: includes/pages/feed/gs-fluentform-feed.php:217
+msgid "Status"
+msgstr "Статус"
+
+#: includes/pages/feed/gs-fluentform-feed.php:334
+msgid "« Prev"
+msgstr "« Назад"
+
+#: includes/pages/feed/gs-fluentform-feed.php:335
+msgid "Next »"
+msgstr "Следующий »"
+
+#: includes/pages/feed/gs-fluentform-feed.php:364
+msgid "Delete Feed"
+msgstr "Вы уверены, что хотите удалить канал?"
+
+#: includes/pages/feed/gs-fluentform-feed.php:365
+msgid ""
+"Are you sure you want to delete this feed? This action cannot be undone."
+msgstr ""
+"Вы уверены, что хотите удалить этот канал? Это действие нельзя отменить."
+
+#: includes/pages/feed/gs-fluentform-feed.php:371
+msgid "Delete"
+msgstr "Удалить"
+
+#: includes/pages/google-sheet-settings.php:35
+msgid "Existing"
+msgstr "Существующий"
+
+#: includes/pages/google-sheet-settings.php:48
+msgid ""
+"You`re using GSheetConnector for FluentForm Lite. To unlock more features "
+"consider "
+msgstr ""
+"Вы используете GSheetConnector для FluentForm Lite. Для доступа к "
+"дополнительным функциям рекомендуем рассмотреть возможность приобретения "
+
+#: includes/pages/google-sheet-settings.php:48
+msgid "upgrading to Pro"
+msgstr "переход на версию Pro"
+
+#. Plugin Name of the plugin/theme
+#: includes/pages/google-sheet-settings.php:204
+#: includes/pages/gs-fluentform-footer.php:34
+msgid "GSheetConnector for FluentForm"
+msgstr "GSheetConnector для FluentForm"
+
+#: includes/pages/google-sheet-settings.php:207
+msgid "v"
+msgstr "v"
+
+#: includes/pages/google-sheet-settings.php:256
+msgid "Integration"
+msgstr "Интеграция"
+
+#: includes/pages/google-sheet-settings.php:257
+msgid "Form Feeds"
+msgstr "Подачи форм"
+
+#: includes/pages/google-sheet-settings.php:259
+msgid "Extensions"
+msgstr "Расширения"
+
+#: includes/pages/google-sheet-settings.php:349
+msgid "Upgrade to GSheetConnector Pro"
+msgstr "DIVIDB FORMS GSheetConnector Pro "
+
+#: includes/pages/google-sheet-settings.php:350
+msgid ""
+"Unlock advanced automation, better control, and powerful syncing tools to "
+"manage your Google Sheets integration more efficiently."
+msgstr ""
+"Воспользуйтесь расширенными возможностями автоматизации, улучшенным "
+"контролем и мощными инструментами синхронизации для более эффективного "
+"управления интеграцией с Google Sheets."
+
+#: includes/pages/gs-fluentform-beta-version.php:26
+msgid "Unlock Beta Version Control"
+msgstr "Разблокировать бета-версию контроля версий"
+
+#: includes/pages/gs-fluentform-beta-version.php:27
+msgid "Test upcoming features before official release"
+msgstr "Протестируйте новые функции до их официального выпуска"
+
+#: includes/pages/gs-fluentform-beta-version.php:34
+msgid "Early Access"
+msgstr "Ранний доступ"
+
+#: includes/pages/gs-fluentform-beta-version.php:37
+msgid "Get updates before public release"
+msgstr "Получайте обновления до их публичного выпуска"
+
+#: includes/pages/gs-fluentform-beta-version.php:38
+msgid "Test new features in advance"
+msgstr "Новые записи внизу (по умолчанию)"
+
+#: includes/pages/gs-fluentform-beta-version.php:39
+msgid "Try improvements early"
+msgstr "Постарайтесь внести улучшения на раннем этапе"
+
+#: includes/pages/gs-fluentform-beta-version.php:40
+msgid "Stay ahead with new changes"
+msgstr "Будьте в курсе последних изменений"
+
+#: includes/pages/gs-fluentform-beta-version.php:46
+msgid "Testing Purpose"
+msgstr "Цель тестирования"
+
+#: includes/pages/gs-fluentform-beta-version.php:49
+msgid "Features may still be under testing"
+msgstr "Функции могут находиться в процессе тестирования."
+
+#: includes/pages/gs-fluentform-beta-version.php:50
+msgid "Some options may change later"
+msgstr "Некоторые параметры могут быть изменены в дальнейшем."
+
+#: includes/pages/gs-fluentform-beta-version.php:51
+msgid "Minor issues may occur"
+msgstr "Возможны незначительные проблемы"
+
+#: includes/pages/gs-fluentform-beta-version.php:52
+msgid "Used for feedback and improvements"
+msgstr "Используется для обратной связи и улучшений"
+
+#: includes/pages/gs-fluentform-beta-version.php:58
+msgid "Safety Notice"
+msgstr "Уведомление о безопасности"
+
+#: includes/pages/gs-fluentform-beta-version.php:61
+msgid "Recommended for staging sites"
+msgstr "Рекомендуется для тестовых сайтов"
+
+#: includes/pages/gs-fluentform-beta-version.php:62
+msgid "Avoid enabling on live websites"
+msgstr "Пожалуйста, избегайте включения на действующих веб-сайтах"
+
+#: includes/pages/gs-fluentform-beta-version.php:63
+msgid "Take backup before testing"
+msgstr "Перед тестированием рекомендуется создать резервную копию."
+
+#: includes/pages/gs-fluentform-beta-version.php:64
+msgid "Disable anytime if needed"
+msgstr "Отключить в любое время при необходимости"
+
+#: includes/pages/gs-fluentform-beta-version.php:70
+msgid "Update Control"
+msgstr "Управление обновлениями"
+
+#: includes/pages/gs-fluentform-beta-version.php:73
+msgid "Receive beta notifications"
+msgstr "Получать уведомления о бета-версии"
+
+#: includes/pages/gs-fluentform-beta-version.php:74
+msgid "Updates are not installed automatically"
+msgstr "Обновления не устанавливаются автоматически"
+
+#: includes/pages/gs-fluentform-beta-version.php:75
+msgid "You control when to update"
+msgstr "Вы контролируете, когда выполнять обновление"
+
+#: includes/pages/gs-fluentform-beta-version.php:76
+msgid "Switch on/off anytime"
+msgstr "Включение/выключение в любое время"
+
+#: includes/pages/gs-fluentform-beta-version.php:101
+msgid "Beta Program Access"
+msgstr "Доступ к бета-программе"
+
+#: includes/pages/gs-fluentform-beta-version.php:103
+msgid ""
+"Get early access to upcoming features and improvements before they are "
+"officially released. Beta versions may include experimental updates and "
+"should be used for testing purposes only."
+msgstr ""
+"Получите ранний доступ к будущим функциям и улучшениям до их официального "
+"выпуска. Бета-версии могут содержать экспериментальные обновления и должны "
+"использоваться исключительно в тестовых целях."
+
+#: includes/pages/gs-fluentform-beta-version.php:107
+msgid "Enable Beta Updates"
+msgstr "Включить бета-обновления"
+
+#: includes/pages/gs-fluentform-beta-version.php:110
+msgid ""
+"Receive notifications and access to beta releases. Updates will not be "
+"installed automatically."
+msgstr ""
+"Получайте уведомления и доступ к бета-версиям. Обновления не будут "
+"устанавливаться автоматически."
+
+#: includes/pages/gs-fluentform-beta-version.php:127
+msgid "Beta Usage Notice"
+msgstr "Уведомление об использовании бета-версии"
+
+#: includes/pages/gs-fluentform-beta-version.php:130
+msgid "Beta versions may include unfinished or experimental features"
+msgstr ""
+"Бета-версии могут содержать незавершенные или экспериментальные функции."
+
+#: includes/pages/gs-fluentform-beta-version.php:133
+msgid "Some features may change or be removed in future updates"
+msgstr ""
+"Некоторые функции могут быть изменены или удалены в будущих обновлениях."
+
+#: includes/pages/gs-fluentform-beta-version.php:136
+msgid "Minor bugs or performance issues may occur"
+msgstr "Возможны незначительные ошибки или проблемы с производительностью."
+
+#: includes/pages/gs-fluentform-beta-version.php:139
+msgid "We recommend enabling beta only on test or staging sites"
+msgstr ""
+"Мы рекомендуем включать бета-версию только на тестовых или промежуточных "
+"сайтах."
+
+#: includes/pages/gs-fluentform-beta-version.php:142
+msgid ""
+"Beta versions are intended for testing purposes. Do not enable on live "
+"production websites without proper backups."
+msgstr ""
+"Бета-версии предназначены для тестирования. Не рекомендуется использовать их "
+"на действующих веб-сайтах без надлежащих резервных копий."
+
+#: includes/pages/gs-fluentform-beta-version.php:151
+msgid "Save Settings"
+msgstr "Сохранить настройки"
+
+#: includes/pages/gs-fluentform-footer.php:31
+msgid "Please rate"
+msgstr "Пожалуйста, оцените"
+
+#: includes/pages/gs-fluentform-footer.php:39
+msgid "on"
+msgstr "вкл"
+
+#: includes/pages/gs-fluentform-footer.php:42
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+#: includes/pages/gs-fluentform-footer.php:45
+msgid "to help us spread the word."
+msgstr "чтобы помочь нам распространить информацию."
+
+#: includes/pages/gs-fluentform-footer.php:113
+msgid "Version:"
+msgstr "Версия:"
+
+#: includes/pages/gs-fluentform-footer.php:142
+msgid "Docs"
+msgstr "Документы"
+
+#: includes/pages/gs-fluentform-footer.php:152
+msgid "Plugins"
+msgstr "Плагины"
+
+#: includes/pages/gs-fluentform-footer.php:162
+msgid "Support"
+msgstr "Поддержка"
+
+#: includes/pages/gs-fluentform-general-setting.php:15
+msgid "Plugin Preferences"
+msgstr "Настройки плагина"
+
+#: includes/pages/gs-fluentform-general-setting.php:17
+msgid ""
+"Manage how plugin settings and data are handled when the plugin is "
+"uninstalled."
+msgstr "Управляйте обработкой настроек и данных плагина при его удалении."
+
+#: includes/pages/gs-fluentform-general-setting.php:21
+msgid "Delete Plugin Data on Uninstall"
+msgstr "Удаление данных плагина при деинсталляции"
+
+#: includes/pages/gs-fluentform-general-setting.php:24
+msgid "Removes all plugin data (options, metadata) when the plugin is deleted."
+msgstr "Удаляет все данные плагина (опции, метаданные) при удалении плагина."
+
+#: includes/pages/gs-fluentform-general-setting.php:44
+msgid "Uninstall Data Notice"
+msgstr "Уведомление об удалении данных"
+
+#: includes/pages/gs-fluentform-general-setting.php:47
+msgid "Enable this option only if you want a complete cleanup"
+msgstr "Включите эту опцию только в случае необходимости полной очистки."
+
+#: includes/pages/gs-fluentform-general-setting.php:48
+msgid "All plugin settings and data will be permanently removed"
+msgstr "Все настройки и данные плагина будут окончательно удалены."
+
+#: includes/pages/gs-fluentform-general-setting.php:49
+msgid "Incorrect settings can delete all sensitive form and user data"
+msgstr ""
+"Неправильные настройки могут привести к удалению всех конфиденциальных "
+"данных из форм и пользовательских данных."
+
+#: includes/pages/gs-fluentform-role-setting.php:88
+msgid "Permission Not Allowed"
+msgstr "Разрешение не разрешено"
+
+#: includes/pages/gs-fluentform-role-setting.php:118
+msgid "Unlock Role-Based Access Control"
+msgstr "Разблокируйте контроль доступа на основе ролей"
+
+#: includes/pages/gs-fluentform-role-setting.php:126
+#: includes/pages/gs-fluentform-sheet-setting.php:75
+msgid "Role Permissions"
+msgstr "Права ролей"
+
+#: includes/pages/gs-fluentform-role-setting.php:129
+msgid "Allow specific WordPress roles"
+msgstr "Разрешить определенные роли WordPress"
+
+#: includes/pages/gs-fluentform-role-setting.php:130
+msgid "Enable/disable integration access"
+msgstr "Включение/отключение доступа к интеграции"
+
+#: includes/pages/gs-fluentform-role-setting.php:131
+msgid "Control form feed visibility"
+msgstr "Управление видимостью подачи формы"
+
+#: includes/pages/gs-fluentform-role-setting.php:132
+msgid "Restrict settings management"
+msgstr "Управление настройками ограничений"
+
+#: includes/pages/gs-fluentform-role-setting.php:138
+msgid "Security Control"
+msgstr "Контроль безопасности"
+
+#: includes/pages/gs-fluentform-role-setting.php:141
+msgid "Prevent unauthorized changes"
+msgstr "Предотвращение несанкционированных изменений"
+
+#: includes/pages/gs-fluentform-role-setting.php:142
+msgid "Secure Google Sheet credentials"
+msgstr "Безопасные учетные данные Google Sheet"
+
+#: includes/pages/gs-fluentform-role-setting.php:143
+msgid "Role-based configuration control"
+msgstr "Контроль конфигурации на основе ролей"
+
+#: includes/pages/gs-fluentform-role-setting.php:144
+msgid "Protect integration settings"
+msgstr "Защита настроек интеграции"
+
+#: includes/pages/gs-fluentform-role-setting.php:150
+msgid "Management Benefits"
+msgstr "Управление заголовками"
+
+#: includes/pages/gs-fluentform-role-setting.php:153
+msgid "Grant access to trusted editors"
+msgstr "Предоставление доступа доверенным редакторам"
+
+#: includes/pages/gs-fluentform-role-setting.php:154
+msgid "Hide settings from subscribers"
+msgstr "С даты"
+
+#: includes/pages/gs-fluentform-role-setting.php:155
+msgid "Team-based permission structure"
+msgstr "Структура разрешений на основе команд"
+
+#: includes/pages/gs-fluentform-role-setting.php:156
+msgid "Improved dashboard security"
+msgstr "Панель управления API и сервисами"
+
+#: includes/pages/gs-fluentform-role-setting.php:162
+msgid "Audit & Monitoring"
+msgstr "Аудит и мониторинг"
+
+#: includes/pages/gs-fluentform-role-setting.php:165
+msgid "Track role-based changes"
+msgstr "Отслеживание изменений на основе ролей"
+
+#: includes/pages/gs-fluentform-role-setting.php:166
+msgid "Monitor integration access"
+msgstr "Контроль доступа к интеграции"
+
+#: includes/pages/gs-fluentform-role-setting.php:167
+msgid "Review permission updates"
+msgstr "Обновления разрешений на просмотр"
+
+#: includes/pages/gs-fluentform-role-setting.php:168
+msgid "Maintain admin accountability"
+msgstr "Обеспечить подотчетность администрации"
+
+#: includes/pages/gs-fluentform-role-setting.php:189
+msgid "Access Control"
+msgstr "Контроль доступа"
+
+#: includes/pages/gs-fluentform-role-setting.php:190
+msgid ""
+"Control which user roles are allowed to access and manage the Google Sheets "
+"integration for your forms."
+msgstr ""
+"Управляйте тем, какие роли пользователей имеют доступ к интеграции Google "
+"Sheets для ваших форм и могут управлять ею."
+
+#: includes/pages/gs-fluentform-sheet-setting.php:74
+msgid "General Settings"
+msgstr "Основные настройки"
+
+#: includes/pages/gs-fluentform-sheet-setting.php:76
+msgid "Version Control"
+msgstr "Управление версиями"
+
+#: includes/pages/gs-fluentform-sheet-setting.php:77
+msgid "System Status"
+msgstr "Статус системы"
+
+#: includes/pages/gs-fluentform-sheet-setting.php:115
+msgid "Need more support? We’re here to help."
+msgstr "Требуется дополнительная поддержка? Мы готовы оказать содействие."
+
+#: includes/pages/gs-fluentform-sheet-setting.php:118
+msgid ""
+"Our support team is ready to assist you with setup, troubleshooting, and "
+"advanced configuration."
+msgstr ""
+"Наша служба поддержки готова оказать вам содействие в настройке, устранении "
+"неполадок и выполнении сложных конфигураций."
+
+#: includes/pages/gs-fluentform-sheet-setting.php:130
+msgid "Submit Support Ticket"
+msgstr "Отправить запрос на поддержку"
+
+#: includes/pages/gs-fluentform-system-info.php:9
+msgid "You do not have permission to access this page."
+msgstr "У вас нет разрешения для доступа к этой странице."
+
+#: includes/pages/gs-fluentform-system-info.php:17
+msgid "System Information"
+msgstr "Информация о системе"
+
+#: includes/pages/gs-fluentform-system-info.php:18
+msgid ""
+"View detailed information about your plugin, server, and WordPress setup for "
+"troubleshooting and support.\n"
+msgstr ""
+"Просмотрите подробную информацию о вашем плагине, сервере и настройках "
+"WordPress для устранения неполадок и получения поддержки. \n"
+
+#: includes/pages/gs-fluentform-system-info.php:25
+msgid "Copy System Info"
+msgstr "Копировать информацию о системе"
+
+#: includes/pages/gs-fluentform-system-info.php:37
+msgid "Error Log"
+msgstr "Журнал ошибок"
+
+#: includes/pages/gs-fluentform-system-info.php:58
+msgid "copied successfully"
+msgstr "Скопировано"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:39
+msgid "Google Sheets Integration for Fluent Forms"
+msgstr "Интеграция Google Sheets с Fluent Forms"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:48
+msgid "Choose Google API Setting"
+msgstr "Выберите настройку API Google"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:55
+msgid "Manual Client/Secret Key (Use Your Google API Configuration)"
+msgstr "Ручной клиентский/секретный ключ (используйте конфигурацию API Google)"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:58
+msgid "Service Account (Recommended)"
+msgstr "Учетная запись службы (рекомендуется)"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:62
+msgid "Select how Fluent Forms should authenticate with Google Sheets."
+msgstr ""
+"Выберите, как Fluent Forms должен осуществлять аутентификацию в Google "
+"Sheets."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:84
+msgid "Automatic Google Sheets Integration"
+msgstr "Автоматическая интеграция с Google Sheets"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:85
+msgid "Auto Setup"
+msgstr "Автонастройка"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:88
+msgid ""
+"Automatically connect Fluent Forms with Google Sheets using built-in API "
+"setup. By authorizing your Google account, the plugin will handle API setup "
+"and authentication automatically, enabling seamless form data sync. Learn "
+"more in the documentation"
+msgstr ""
+"Автоматически подключите Fluent Forms к Google Sheets с помощью встроенной "
+"настройки API. После авторизации вашей учетной записи Google плагин "
+"автоматически выполнит настройку API и аутентификацию, обеспечив "
+"бесперебойную синхронизацию данных форм. Более подробную информацию можно "
+"найти в документации."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:90
+msgid "click here"
+msgstr "кликните сюда"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:97
+msgid "Authenticate with Your Google Account"
+msgstr "Пройдите аутентификацию с помощью вашей учетной записи Google"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:104
+msgid "Click on the <strong>Sign in with Google</strong> button."
+msgstr ""
+"Пожалуйста, нажмите на кнопку <strong>«Войти с помощью Google</strong> »."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:110
+msgid "Log in using your Google account."
+msgstr "Пожалуйста, войдите в систему, используя свою учетную запись Google."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:114
+msgid "Select the Google account where your Sheets are stored."
+msgstr "Выберите учетную запись Google, в которой хранятся ваши таблицы."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:118
+msgid "Grant access to:"
+msgstr "Предоставить доступ к:"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:121
+msgid "Google Drive"
+msgstr "Google Диск"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:124
+msgid "Google Sheets"
+msgstr "Google Таблицы"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:132
+msgid "Click <strong>Allow</strong> to finish authorization."
+msgstr "Нажмите <strong>«Разрешить»</strong>, чтобы завершить авторизацию."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:138
+msgid "Save the authentication code if prompted."
+msgstr "Сохраните код аутентификации, если будет предложено."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:143
+msgid ""
+"This allows the plugin to securely sync your form data with Google Sheets."
+msgstr ""
+"Это позволяет плагину безопасно синхронизировать данные вашей формы с Google "
+"Sheets."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:153
+msgid ""
+"Google Drive and Google Sheets permissions are not granted. Please "
+"deactivate and re-authorize with full permissions."
+msgstr ""
+"Разрешения для Google Drive и Google Sheets не предоставлены. Пожалуйста, "
+"отключите и повторно авторизуйтесь с полными разрешениями."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:173
+msgid "Connected Google Account"
+msgstr "Подключенная учетная запись Google"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:181
+msgid "Connected"
+msgstr "Подключено"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:190
+msgid "Connect Your Google Account"
+msgstr "Подключите свой аккаунт Google"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:191
+msgid ""
+"Securely link your Google account to start syncing form entries "
+"automatically."
+msgstr ""
+"Пожалуйста, свяжите свой аккаунт Google, чтобы начать автоматическую "
+"синхронизацию данных из форм."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:199
+#: includes/pages/integration/class-fluentform-integration-settings.php:201
+#: includes/pages/integration/class-fluentform-integration-settings.php:378
+msgid "Sign in with Google"
+msgstr "Войти через Google"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:210
+msgid "Client Token"
+msgstr "Клиентский токен"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:238
+msgid ""
+"Something went wrong! It looks you have not given the permission of Google "
+"Drive and Google Sheets from your google account.Please Deactivate Auth and "
+"Re-Authenticate again with the permissions."
+msgstr ""
+"Что-то пошло не так! Похоже, вы не предоставили разрешения Google Диску и "
+"Google Таблицам из своего аккаунта Google. Отключите аутентификацию и "
+"повторите аутентификацию с этими разрешениями."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:248
+msgid "Save"
+msgstr "Сохранить"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:275
+msgid ""
+"We do not store any of the data from your Google account on our servers, "
+"everything is processed & stored on your server. We take your privacy "
+"extremely seriously and ensure it is never misused. Learn more in the "
+"documentation"
+msgstr ""
+"Мы не храним никаких данных из вашей учетной записи Google на наших "
+"серверах, все данные обрабатываются и хранятся на вашем сервере. Мы очень "
+"серьезно относимся к вопросу конфиденциальности и гарантируем, что она "
+"никогда не будет нарушена. Более подробную информацию можно найти в "
+"документации."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:277
+msgid "click here."
+msgstr "нажмите здесь."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:290
+msgid "Connection Status & Next Steps"
+msgstr "Состояние подключения и дальнейшие действия"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:296
+msgid ""
+"Your Google account has been successfully connected. You are now ready to "
+"sync your form submissions with Google Sheets securely and automatically."
+msgstr ""
+"Ваша учетная запись Google успешно подключена. Теперь вы можете безопасно и "
+"автоматически синхронизировать отправленные формы с Google Sheets."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:308
+msgid "Create New Feed"
+msgstr "Создать новый канал"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:315
+msgid "Select Google Spreadsheet"
+msgstr "Выберите Google Таблицу"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:322
+msgid "Add Labels in Sheet Headers Manually"
+msgstr "Добавление меток в заголовки листов вручную"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:329
+msgid "Enable Fields to Sync"
+msgstr "Включить синхронизацию полей"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:336
+msgid "Customize the Headers Appearance"
+msgstr "Заголовки запроса"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:343
+msgid "Use Sync Settings (Past Entries)"
+msgstr "Используйте настройки синхронизации (предыдущие записи)"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:361
+msgid "Connection Guide"
+msgstr "Руководство по подключению"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:362
+msgid "Step-by-Step"
+msgstr "Пошаговая инструкция"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:364
+msgid ""
+"Follow these steps to connect your Google account and start syncing your "
+"form data with Google Sheets."
+msgstr ""
+"Выполните следующие шаги, чтобы подключить свою учетную запись Google и "
+"начать синхронизировать данные форм с Google Sheets."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:371
+msgid "Step-1 Connect Your Google Account"
+msgstr "Шаг 1. Подключите свою учетную запись Google"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:372
+msgid ""
+"Sign in with your Google account to start the automatic Google Sheets "
+"integration."
+msgstr ""
+"Войдите в свою учетную запись Google, чтобы начать автоматическую интеграцию "
+"с Google Sheets."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:386
+msgid "Step-2 Choose Google Account"
+msgstr "Шаг 2. Выберите учетную запись Google"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:386
+msgid "Choose the Google account where your Sheets are stored."
+msgstr "Выберите аккаунт Google, в котором хранятся ваши таблицы."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:392
+#: includes/pages/integration/class-fluentform-integration-settings.php:403
+#: includes/pages/integration/class-fluentform-integration-settings.php:416
+#: includes/pages/integration/class-fluentform-integration-settings.php:429
+#: includes/pages/integration/class-fluentform-integration-settings.php:443
+msgid "check our detailed guideline"
+msgstr "Ознакомьтесь с нашими подробными рекомендациями."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:397
+msgid "Step-3 Review Access Information"
+msgstr "Шаг 3. Проверьте информацию о доступе"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:397
+msgid "Google will show what information the plugin can access."
+msgstr "Google проинформирует, к какой информации имеет доступ плагин."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:410
+msgid "Step-4 Grant Required Permissions"
+msgstr "Шаг 4. Предоставление необходимых разрешений"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:410
+msgid "Allow required permissions for Google Sheets and Drive access."
+msgstr ""
+"Пожалуйста, предоставьте необходимые разрешения для доступа к Google Sheets "
+"и Drive."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:423
+msgid "Step-5 Save Authentication Code"
+msgstr "Шаг 5. Сохраните код аутентификации."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:423
+msgid "Save the authentication code to complete the Google account connection."
+msgstr ""
+"Сохраните код аутентификации, чтобы завершить подключение учетной записи "
+"Google."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:437
+msgid "Step-6 Integration Completed"
+msgstr "Шаг 6. Интеграция завершена"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:437
+msgid "Your Google account is now successfully connected."
+msgstr "Ваша учетная запись Google успешно подключена."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:473
+msgid "Manual Google Sheets Integration"
+msgstr "Ручная интеграция с Google Sheets"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:474
+msgid ""
+"Connect Fluent Forms to Google Sheets using your own Google Cloud project.\n"
+"                        Ideal for advanced users who need full API control, "
+"custom OAuth setup,\n"
+"                        and independent credential management."
+msgstr ""
+"Подключите Fluent Forms к Google Sheets с помощью вашего собственного "
+"проекта Google Cloud. Идеально подходит для опытных пользователей, которым "
+"требуется полный контроль над API, настройка OAuth и независимое управление "
+"учетными данными."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:491
+msgid "Custom API Credentials"
+msgstr "Пользовательские учетные данные API"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:492
+msgid ""
+"Connect using your own Google Cloud Client ID and Client Secret for full "
+"authentication control."
+msgstr ""
+"Подключитесь, используя свой собственный идентификатор клиента Google Cloud "
+"и секретный ключ клиента для полного контроля аутентификации."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:505
+msgid "Secure Authentication"
+msgstr "Безопасная Аутентификация"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:506
+msgid ""
+"Authenticate directly with Google using a secure Authentication flow without "
+"third-party dependency."
+msgstr ""
+"Пройдите аутентификацию напрямую в Google с помощью безопасного процесса "
+"аутентификации без привлечения третьих лиц."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:521
+msgid "Advanced Configuration"
+msgstr "Расширенные настройки"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:522
+msgid ""
+"Set custom Redirect URIs, manage scopes, and configure API settings based on "
+"your project needs."
+msgstr ""
+"Установите пользовательские URI перенаправления, управляйте областями "
+"действия и настройте параметры API в соответствии с требованиями вашего "
+"проекта."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:536
+msgid "Priority Technical Support"
+msgstr "Приоритетная техническая поддержка"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:537
+msgid ""
+"Get fast assistance from our expert team for setup, troubleshooting, and "
+"optimization."
+msgstr ""
+"Получите оперативную помощь от нашей команды экспертов по настройке, "
+"устранению неполадок и оптимизации."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:562
+msgid "Service Account Google Sheets Integration"
+msgstr "Интеграция сервисного аккаунта с Google Sheets"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:563
+msgid ""
+"Securely connect Fluent Forms to Google Sheets using a Google Cloud Service "
+"Account JSON key. Ideal for automated server-to-server syncing without "
+"requiring manual Google login."
+msgstr ""
+"Надежно подключите Fluent Forms к Google Sheets с помощью ключа JSON учетной "
+"записи Google Cloud Service. Идеально подходит для автоматической "
+"синхронизации между серверами без необходимости ручного входа в Google."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:581
+msgid "Secure JSON Authentication"
+msgstr "Authentication Required:"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:582
+msgid ""
+"Authenticate using a secure Google Cloud JSON key file for direct and "
+"encrypted communication with Google Sheets."
+msgstr ""
+"Пройдите аутентификацию с помощью безопасного файла ключа JSON Google Cloud "
+"для прямой и зашифрованной связи с Google Sheets."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:598
+msgid "No Authentication Login Required"
+msgstr "Не требуется аутентификация для входа"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:599
+msgid ""
+"Enable automatic background syncing without requiring Google account sign-in "
+"during setup."
+msgstr ""
+"Включите автоматическую фоновую синхронизацию без необходимости входа в "
+"учетную запись Google во время настройки."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:616
+msgid "Direct Spreadsheet Access"
+msgstr "Прямой доступ к электронной таблице"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:617
+msgid ""
+"Share your Google Sheet with the service account email to enable automatic "
+"data transfer."
+msgstr ""
+"Пожалуйста, поделитесь своим Google Sheet с электронной почтой учетной "
+"записи службы, чтобы включить автоматическую передачу данных."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:634
+msgid "Production-Ready & Reliable"
+msgstr "Готовность к производству и надежность"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:635
+msgid ""
+"Built for stable, uninterrupted syncing in professional and high-traffic "
+"environments."
+msgstr ""
+"Создан для стабильной и бесперебойной синхронизации в профессиональных "
+"средах с высокой нагрузкой."
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:661
+msgid "Deactivate Integration"
+msgstr "Отключить интеграцию"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:662
+msgid ""
+"Are you sure you want to deactivate Google Sheets integration?\n"
+"            This will stop syncing your form entries."
+msgstr ""
+"Вы уверены, что хотите отключить интеграцию с Google Sheets? Это приведет к "
+"прекращению синхронизации записей вашей формы."
+
+#: lib/vendor/freemius/assets/js/pricing/freemius-pricing.js:2
+msgid "display"
+msgstr "показать"
+
+#. Plugin URI of the plugin/theme
+msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+msgstr ""
+"https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+
+#. Description of the plugin/theme
+msgid "Send your Fluent Forms data to your Google Sheets."
+msgstr "Передавайте данные из Fluent Forms в Google Sheets."
+
+#. Author of the plugin/theme
+msgid "GSheetConnector"
+msgstr "GSheetConnector"
+
+#. Author URI of the plugin/theme
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

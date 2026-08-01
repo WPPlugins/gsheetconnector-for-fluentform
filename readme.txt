@@ -1,14 +1,14 @@
-=== GSheetConnector for FluentForm ===
+=== GSheetConnector – Fluent Forms Google Sheets Connector, Export Fluent Form Entries ===
 Contributors: westerndeal, abdullah17, gsheetconnector
 Donate link: https://www.paypal.me/WesternDeal
 Author URL: https://www.gsheetconnector.com/
 Tags: fluent forms google sheet, google sheet, forms, fluent forms, google sheets integration
 Docs: https://www.gsheetconnector.com/docs/fluent-forms-gsheetconnector
-Tested up to: 6.9
+Tested up to: 7.0
 Requires at least: 3.6
 Requires PHP: 7.4
 Requires Plugins: fluentform
-Stable tag: 1.0.11
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,11 @@ This plugin connects Fluent Forms with Google Sheets using Google APIs.
 
 
 == Changelog ==
+
+= 1.1.0 (03-03-2026) =
+Improved: Major UI redesign for better usability and cleaner interface.
+Added: Custom database table for storing feed settings.
+Added: Migration process from post meta to the custom database table.
 
 = 1.0.11 (22-11-2025) =
 Fixed: Responsive CSS.

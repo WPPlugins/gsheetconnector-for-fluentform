@@ -84,9 +84,9 @@ class GSCFFF_Fluentform_role_settings
    public function add_role_setting_page()
    {
       if (!current_user_can('administrator')) {
-         ?>
-         <span class="per_not_allo">Permission Not Allowed </span>
-         <?php
+?>
+         <span class="per_not_allo"><?php echo esc_html__("Permission Not Allowed", 'gsheetconnector-for-fluentform'); ?></span>
+      <?php
          return;
       }
       $gscfff_fluentform_page_roles = get_option($this->gsc_fluentform_page_roles_setting_option_name);
@@ -99,29 +99,125 @@ class GSCFFF_Fluentform_role_settings
          settings_errors();
          ?>
 
-         <div class="gscfff-role-settings" id="gsc-googlesheet">
-            <a href="https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro" class="pro-link" target="_blank"
-               style="text-decoration: none;"></a>
-            <h2><?php echo esc_html('Roles Settings', 'gsheetconnector-for-fluentform'); ?></h2>
-            <div class="gscfff_fluentform-card">
-               <div style="margin-bottom: 20px;">
-                  <label><strong><?php echo esc_html('Roles that can access Google Sheet Page', 'gsheetconnector-for-fluentform'); ?></strong></label>
+         <!--Start Pro Setting(Roll Permissions)-->
+         <div class="gsc-pro-promo ml-15 mr-pro-15">
+
+            <div class="gsc-pro-header">
+               <div class="gsc-pro-icon">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                     <path d="M5 19c-1 1-2 1-3 1 0-1 0-2 1-3l4-4"></path>
+                     <path d="M14 3l7 7"></path>
+                     <path d="M9 18l-4 4"></path>
+                     <path d="M15 3c2 0 6 4 6 6-2 2-6 6-8 8l-6-6c2-2 6-8 8-8z"></path>
+                     <circle cx="15" cy="9" r="1.5"></circle>
+                  </svg>
+
                </div>
-               <?php
-               GSCFFF_Fluentform_Connector_Utility::instance()->gscfff_fluentform_checkbox_roles_multi(
-                  $this->gsc_fluentform_page_roles_setting_option_name,
-                  $gscfff_fluentform_page_roles
-               );
-               ?>
-               <div class="select-info">
-                  <input type="submit" class="button button-primary button-large" name="gscfff_fluentform_settings"
-                     value="<?php echo esc_html("Save", 'gsheetconnector-for-fluentform'); ?>" />
+
+               <div>
+                  <div class="unlock-header"><?php echo esc_html(__('Unlock Role-Based Access Control', 'gsheetconnector-for-fluentform')); ?></div>
+                  <span class="gsc-pro-badge"><?php echo esc_html(__('FREE users get special upgrade pricing', 'gsheetconnector-for-fluentform')); ?></span>
+               </div>
+            </div>
+
+            <!-- Feature Tabs -->
+            <div class="gsc-pro-tabs pt-20 pb-20 pl-20 pr-20">
+               <div>
+                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header"><?php echo esc_html(__('Role Permissions', 'gsheetconnector-for-fluentform')); ?></div>
+                  <div class="gsc-pro-grid">
+                     <ul>
+                        <li><?php esc_html_e('Allow specific WordPress roles', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Enable/disable integration access', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Control form feed visibility', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Restrict settings management', 'gsheetconnector-for-fluentform'); ?></li>
+                     </ul>
+                  </div>
+               </div>
+
+               <div>
+                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header"><?php echo esc_html(__('Security Control', 'gsheetconnector-for-fluentform')); ?></div>
+                  <div class="gsc-pro-grid">
+                     <ul>
+                        <li><?php esc_html_e('Prevent unauthorized changes', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Secure Google Sheet credentials', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Role-based configuration control', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Protect integration settings', 'gsheetconnector-for-fluentform'); ?></li>
+                     </ul>
+                  </div>
+               </div>
+
+               <div>
+                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header"><?php echo esc_html(__('Management Benefits', 'gsheetconnector-for-fluentform')); ?></div>
+                  <div class="gsc-pro-grid">
+                     <ul>
+                        <li><?php esc_html_e('Grant access to trusted editors', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Hide settings from subscribers', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Team-based permission structure', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Improved dashboard security', 'gsheetconnector-for-fluentform'); ?></li>
+                     </ul>
+                  </div>
+               </div>
+
+               <div>
+                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header"><?php echo esc_html(__('Audit & Monitoring', 'gsheetconnector-for-fluentform')); ?></div>
+                  <div class="gsc-pro-grid">
+                     <ul>
+                        <li><?php esc_html_e('Track role-based changes', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Monitor integration access', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Review permission updates', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php esc_html_e('Maintain admin accountability', 'gsheetconnector-for-fluentform'); ?></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="gsc-pro-footer text-center">
+               <a href="https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+                  target="_blank"
+                  class="btn btn-primary text-decoration-none link-hover-white">
+                  <?php echo esc_html(__('Upgrade to Unlock', 'gsheetconnector-for-fluentform')); ?>
+               </a>
+            </div>
+
+         </div>
+         <!--End Pro Setting(Roll Permissions)-->
+
+         <div class="gscfff-role-settings" id="gsc-googlesheet">
+            <div class="wrap w-100 m-0">
+               <div class="inner-wrap w-100 bg-white p-40 blur-pro-feature">
+                  <div class="heading mt-0"><?php echo esc_html__('Access Control', 'gsheetconnector-for-fluentform'); ?></div>
+                  <p><?php echo esc_html__('Control which user roles are allowed to access and manage the Google Sheets integration for your forms.', 'gsheetconnector-for-fluentform'); ?></p>
+                  <div class="gscfff_fluentform-card">
+                     <?php
+                     GSCFFF_Fluentform_Connector_Utility::instance()->gscfff_fluentform_checkbox_roles_multi(
+                        $this->gsc_fluentform_page_roles_setting_option_name,
+                        $gscfff_fluentform_page_roles
+                     );
+                     ?>
+                  </div>
+                  <div class="gsc-access-info">
+                     <div class="para-heading fw-600 mb-20"><?php echo esc_html__('Permission Guidelines', 'gsheetconnector-for-fluentform'); ?></div>
+                     <ul>
+                        <li><?php echo esc_html__('Grant access only to users you trust', 'gsheetconnector-for-fluentform'); ?>Grant access only to users you trust</li>
+                        <li><?php echo esc_html__('Editors can manage and modify integrations', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php echo esc_html__('Review role permissions on a regular basis', 'gsheetconnector-for-fluentform'); ?></li>
+                        <li><?php echo esc_html__('Do not allow access to subscribers', 'gsheetconnector-for-fluentform'); ?></li>
+                     </ul>
+                  </div>
+               </div>
+               <div class="">
+                  <div class="select-info text-right mt-30">
+                     <input type="submit" class="btn btn-primary button-large" name="gscfff_fluentform_settings"
+                        value="<?php echo esc_html__("Save Settings", 'gsheetconnector-for-fluentform'); ?>" />
+                  </div>
                </div>
             </div>
          </div>
-
       </form>
-      <?php
+      </div>
+      </div>
+<?php
    }
 }
 

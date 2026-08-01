@@ -196,47 +196,112 @@ class GSCFFF_Fluentform_Connector_Utility
      * @since 1.0.0 Initial version
      */
 
+    // public static function gscfff_debug_log($error)
+    // {
+    //     if (!function_exists('WP_Filesystem')) {
+    //         require_once ABSPATH . 'wp-admin/includes/file.php';
+    //     }
+    //     global $wp_filesystem;
+    //     if (!WP_Filesystem()) {
+    //         return;
+    //     }
+    //     $upload_dir = wp_upload_dir();
+    //     $log_dir = trailingslashit($upload_dir['basedir']) . 'gsc-fluent-logs/';
+    //     $log_file = get_option('gscfff_debug_log_file');
+    //     $timestamp = gmdate('Y-m-d H:i:s') . "\t PHP " . phpversion() . "\t";
+    //     try {
+    //         if (!$wp_filesystem->is_dir($log_dir)) {
+    //             $wp_filesystem->mkdir($log_dir, FS_CHMOD_DIR);
+    //         }
+    //         // Protect directory with .htaccess
+    //         $wp_filesystem->put_contents($log_dir . '.htaccess', "Deny from all\n", FS_CHMOD_FILE);
+    //         $old_file = $log_dir . 'log.txt';
+    //         if ($wp_filesystem->exists($old_file)) {
+    //             $wp_filesystem->delete($old_file);
+    //         }
+    //         $log_message = is_array($error) || is_object($error)
+    //             ? $timestamp . wp_json_encode($error) . "\r\n"
+    //             : $timestamp . $error . "\r\n";
+    //         if (!empty($log_file) && $wp_filesystem->exists($log_file)) {
+    //             $existing = $wp_filesystem->get_contents($log_file);
+    //             $wp_filesystem->put_contents($log_file, $existing . $log_message, FS_CHMOD_FILE);
+    //         } else {
+    //             $new_log_file = $log_dir . 'log-' . uniqid() . '.txt';
+    //             $log_content = "Log created at " . gmdate('Y-m-d H:i:s') . "\r\n" . $log_message;
+    //             if ($wp_filesystem->put_contents($new_log_file, $log_content, FS_CHMOD_FILE)) {
+    //                 update_option('gscfff_debug_log_file', $new_log_file);
+    //             }
+    //         }
+    //     } catch (Exception $e) {
+    //         GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log(" Exception in gscfff_debug_log: " . $e);
+    //     }
+    // }
     public static function gscfff_debug_log($error)
     {
+        // ===============================
+        // FILE LOG (ORIGINAL CODE)
+        // ===============================
         if (!function_exists('WP_Filesystem')) {
             require_once ABSPATH . 'wp-admin/includes/file.php';
         }
+
         global $wp_filesystem;
         if (!WP_Filesystem()) {
             return;
         }
+
         $upload_dir = wp_upload_dir();
         $log_dir = trailingslashit($upload_dir['basedir']) . 'gsc-fluent-logs/';
         $log_file = get_option('gscfff_debug_log_file');
         $timestamp = gmdate('Y-m-d H:i:s') . "\t PHP " . phpversion() . "\t";
+
+
         try {
             if (!$wp_filesystem->is_dir($log_dir)) {
                 $wp_filesystem->mkdir($log_dir, FS_CHMOD_DIR);
             }
-            // Protect directory with .htaccess
-            $wp_filesystem->put_contents($log_dir . '.htaccess', "Deny from all\n", FS_CHMOD_FILE);
+
+            $wp_filesystem->put_contents(
+                $log_dir . '.htaccess',
+                "Deny from all\n",
+                FS_CHMOD_FILE
+            );
+
             $old_file = $log_dir . 'log.txt';
             if ($wp_filesystem->exists($old_file)) {
                 $wp_filesystem->delete($old_file);
             }
-            $log_message = is_array($error) || is_object($error)
+
+            $log_message = (is_array($error) || is_object($error))
                 ? $timestamp . wp_json_encode($error) . "\r\n"
-                : $timestamp . $error . "\r\n";
+                : $timestamp . (string) $error . "\r\n";
+
             if (!empty($log_file) && $wp_filesystem->exists($log_file)) {
                 $existing = $wp_filesystem->get_contents($log_file);
-                $wp_filesystem->put_contents($log_file, $existing . $log_message, FS_CHMOD_FILE);
+                $wp_filesystem->put_contents(
+                    $log_file,
+                    $existing . $log_message,
+                    FS_CHMOD_FILE
+                );
             } else {
                 $new_log_file = $log_dir . 'log-' . uniqid() . '.txt';
-                $log_content = "Log created at " . gmdate('Y-m-d H:i:s') . "\r\n" . $log_message;
+                $log_content  = "Log created at " . gmdate('Y-m-d H:i:s') . "\r\n" . $log_message;
+
                 if ($wp_filesystem->put_contents($new_log_file, $log_content, FS_CHMOD_FILE)) {
                     update_option('gscfff_debug_log_file', $new_log_file);
                 }
             }
         } catch (Exception $e) {
-            GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log(" Exception in gscfff_debug_log: " . $e);
+            error_log('Exception in gscfff_debug_log: ' . $e->getMessage());
+        }
+
+        // ===============================
+        // 🔥 DATABASE LOG (ADD ONLY THIS)
+        // ===============================
+        if (class_exists('gsff_error_logs')) {
+            gsff_error_logs::log_from_debug($error);
         }
     }
-
     /**
      * Get all editable system roles.
      *
@@ -282,12 +347,20 @@ class GSCFFF_Fluentform_Connector_Utility
                 array_push($roles, $role);
             }
         }
-        $selected_row .= "<div class='role-row'><label class='toggle-role'> <input type='checkbox' class='woforms-gs-checkbox' disabled='disabled' checked='checked'/>";
-        $selected_row .= "<span class='slider-role'></span>";
-        $selected_row .= "</label>";
-        $selected_row .= "<label>";
+
+        $selected_row = '';
+        $selected_row  .= "<div class='gsc-access-wrapper mt-30'>";
+        $selected_row .= "<div class='gsc-access-box bg-white pt-15 pb-15 pl-15 pr-15'> 
+        <div class='para-heading fw-600 mb-20'>" . esc_html__('Allowed Roles', 'gsheetconnector-for-fluentform') . "</div>";
+
+
+        $selected_row .= "<div class='gsc-role-card mb-10'>
+        <div class='custom-check d-flex justify-between alien-center'>
+        <label class='role-label gsc-switch'> ";
         $selected_row .= __("Administrator", 'gsheetconnector-for-fluentform');
         $selected_row .= "</label>";
+        $selected_row .= "<input type='checkbox' class='check-toggle' disabled='disabled' checked='checked'/><label class='button-toggle'></label>";
+        $selected_row .= "</div>";
         $selected_row .= "</div>";
         foreach ($system_roles as $role => $display_name) {
             if ($role === "administrator") {
@@ -299,16 +372,16 @@ class GSCFFF_Fluentform_Connector_Utility
                 $checked = '';
             }
 
-            $selected_row .= "<div class='role-row'><label class='toggle-role'> 
-            <input type='checkbox' class='gsc-checkbox'
-            name='" . esc_attr($setting_name) . "[]' value='" . esc_attr($role) . "'" . $checked . "/>";
-            $selected_row .= "<span class='slider-role'></span>";
-            $selected_row .= "</label>";
-            $selected_row .= "<label>";
+            $selected_row .= "<div class='gsc-role-card mb-10'><div class='custom-check d-flex justify-between alien-center'><label class='role-label gsc-switch'>";
             $selected_row .= esc_html($display_name, 'gsheetconnector-for-fluentform');
-            $selected_row .= "</label>";
-            $selected_row .= "</div>";
+            $selected_row .= "</label><input type='checkbox' class=''check-toggle'
+            name='" . esc_attr($setting_name) . "[]' value='" . esc_attr($role) . "'" . $checked . "/>";
+            $selected_row .= "<label class='button-toggle'></label>";
+            $selected_row .= "</div></div>";
         }
+
+
+
         echo wp_kses($selected_row, array(
             'div' => array('class' => array()),
             'label' => array('class' => array(), 'for' => array()),

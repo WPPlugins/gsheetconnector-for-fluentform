@@ -6,7 +6,7 @@ jQuery(document).ready(function (jQuery) {
   jQuery(".gsheetconnector-addons-list").each(function () {
     if (jQuery(this).html().trim().length === 0) {
       jQuery(this).addClass("blank_div");
-      jQuery(this).prev("h2").hide();
+      jQuery(this).prev("div").hide();
     }
   });
 
@@ -28,31 +28,53 @@ jQuery(document).ready(function (jQuery) {
       .find(".loading-sign-install");
 
     loaderSpan.addClass("loading");
+    button.prop("disabled", true);
 
     jQuery.ajax({
       url: ajaxurl,
       type: "POST",
+      dataType: "json",
       data: {
         action: "gscfff_install_plugin",
         plugin_slug: pluginSlug,
         download_url: downloadUrl,
         security: jQuery("#gscfff-ajax-nonce").val(),
       },
+
       success: function (response) {
         loaderSpan.removeClass("loading");
+
         if (response.success) {
+          // ✅ Install success
           button.hide();
+
           button
             .closest(".button-bar")
             .find(".gscfff-activate-plugin-btn")
             .show();
         } else {
-          button.html("Install").prop("disabled", false);
+          // ❌ Permission or other error → open popup
+          jQuery(".popup-actions-active-msg-free").text(
+            response.data.message ||
+              "You do not have permission to install this plugin.",
+          );
+
+          jQuery("#gscfff-confirm-active-popup-free").removeClass("d-none");
+
+          button.prop("disabled", false);
         }
       },
+
       error: function () {
         loaderSpan.removeClass("loading");
-        button.html("Install").prop("disabled", false);
+
+        jQuery(".popup-actions-active-msg-free").text(
+          "Something went wrong. Please try again.",
+        );
+
+        jQuery("#gscfff-confirm-active-popup-free").removeClass("d-none");
+
+        button.prop("disabled", false);
       },
     });
   });
@@ -70,28 +92,48 @@ jQuery(document).ready(function (jQuery) {
     var button = jQuery(this);
     var pluginSlug = button.data("plugin");
     var loaderSpan = button.siblings(".loading-sign-active");
+
     loaderSpan.addClass("loading");
-    // button.prop("disabled", true);
+    button.prop("disabled", true);
+
     jQuery.ajax({
       url: ajaxurl,
       type: "POST",
+      dataType: "json",
       data: {
         action: "gscfff_activate_plugin",
         plugin_slug: pluginSlug,
         security: jQuery("#gscfff-ajax-nonce").val(),
       },
+
       success: function (response) {
+        loaderSpan.removeClass("loading");
+
         if (response.success) {
-          button.text("Activated"); // Show "Activated"
-          button.prop("disabled", true);
+          // ✅ Success → reload only
           location.reload();
         } else {
-          loaderSpan.removeClass("loading"); // Clear loader
+          // ❌ Permission denied → open popup
+          jQuery(".popup-actions-active-msg-free").text(
+            response.data.message ||
+              "You do not have permission to activate this plugin.",
+          );
+
+          jQuery("#gscfff-confirm-active-popup-free").removeClass("d-none");
+
           button.prop("disabled", false);
         }
       },
+
       error: function () {
-        loaderSpan.removeClass("loading").text(""); // Clear loader
+        loaderSpan.removeClass("loading");
+
+        jQuery(".popup-actions-active-msg-free").text(
+          "Something went wrong. Please try again.",
+        );
+
+        jQuery("#gscfff-confirm-active-popup-free").removeClass("d-none");
+
         button.prop("disabled", false);
       },
     });
@@ -105,26 +147,57 @@ jQuery(document).ready(function (jQuery) {
    * - On error, shows AJAX error alert
    */
 
-  jQuery(".gscfff-deactivate-plugin").on("click", function () {
-    var pluginSlug = jQuery(this).data("plugin");
+  let selectedPluginSlug = "";
+  // Open popup on deactivate click
+  jQuery(".gscfff-deactivate-plugin").on("click", function (e) {
+    selectedPluginSlug = jQuery(this).data("plugin");
+    jQuery("#gscfff-confirm-dective-popup-free").removeClass("d-none");
+  });
+  // Cancel button
+  jQuery("#gscfff-dective-popup-cancel-free").on("click", function () {
+    jQuery("#gscfff-confirm-dective-popup-free").addClass("d-none");
+    selectedPluginSlug = "";
+  });
+  // Confirm deactivate
+  jQuery("#gscfff-deactive-popup-confirm-free").on("click", function () {
+    if (!selectedPluginSlug) return;
     jQuery.ajax({
       url: ajaxurl,
       type: "POST",
-      dataType: "json", // Ensure JSON response
+      dataType: "json",
       data: {
         action: "gscfff_deactivate_plugin",
-        plugin_slug: pluginSlug,
+        plugin_slug: selectedPluginSlug,
         security: jQuery("#gscfff-ajax-nonce").val(),
       },
       success: function (response) {
         if (response.success) {
-          alert(response.data); // Display success message
+          jQuery("#gscfff-confirm-dective-popup-free").addClass("d-none");
           location.reload();
         }
       },
-      error: function (xhr, status, error) {
-        alert("AJAX error: " + error);
-      },
+    });
+  });
+  // filter
+  document.querySelectorAll(".market-tab").forEach((tab) => {
+    tab.addEventListener("click", function () {
+      let filter = this.dataset.filter;
+
+      document
+        .querySelectorAll(".market-tab")
+        .forEach((t) => t.classList.remove("active"));
+
+      this.classList.add("active");
+
+      document.querySelectorAll(".gsc-market-item").forEach((card) => {
+        if (filter === "all") {
+          card.style.display = "block";
+        } else {
+          card.style.display = card.classList.contains(filter)
+            ? "block"
+            : "none";
+        }
+      });
     });
   });
 });

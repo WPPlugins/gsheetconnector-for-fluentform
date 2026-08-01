@@ -35,6 +35,19 @@ class GSCFFF_Integration_Service
         //Save auth method
         add_action('wp_ajax_gscfff_save_auth_method', array($this, 'gscfff_save_auth_method'));
     }
+    /* =========================
+     * LOGGER
+     * ========================= */
+    public function logger($message)
+    {
+        if (defined('WP_DEBUG') && WP_DEBUG === true) {
+            if (is_object($message) && method_exists($message, 'getMessage')) {
+                gsff_error_logs::log_from_debug($message->getMessage());
+            } else {
+                gsff_error_logs::log_from_debug($message);
+            }
+        }
+    }
 
     /**
      * Saves the selected authentication method for Google Sheets.

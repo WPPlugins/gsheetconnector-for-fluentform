@@ -1,0 +1,2210 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GSheetConnector for FluentForm\n"
+"POT-Creation-Date: 2026-03-02 16:14+0530\n"
+"PO-Revision-Date: 2026-03-02 16:15+0530\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.8\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: gsheetconnector-for-fluentform.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"X-Poedit-SearchPathExcluded-1: lib/vendor\n"
+
+#: gsheetconnector-for-fluentform.php:157
+msgid ""
+"Google Sheet Connector Add-on requires fluent form plugin to be installed "
+"and activated."
+msgstr "Google Sheet Connector Add-on 需要安装并激活 Fluent Form 插件。"
+
+#: gsheetconnector-for-fluentform.php:196
+#: includes/pages/google-sheet-settings.php:258
+msgid "Settings"
+msgstr "设置"
+
+#: gsheetconnector-for-fluentform.php:403
+#: includes/pages/google-sheet-settings.php:246
+msgid "Google Sheet"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: gsheetconnector-for-fluentform.php:944
+msgid "GSheetConnector Status"
+msgstr "GSheetConnector 状态"
+
+#: gsheetconnector-for-fluentform.php:953
+msgid "Plugin Name"
+msgstr "插件名称"
+
+#: gsheetconnector-for-fluentform.php:958
+msgid "Plugin Version"
+msgstr "插件版本"
+
+#: gsheetconnector-for-fluentform.php:963
+msgid "Plugin Subscription Plan"
+msgstr "插件订阅方案"
+
+#: gsheetconnector-for-fluentform.php:968
+msgid "Connected Email Account"
+msgstr "已连接的电子邮件帐户"
+
+#: gsheetconnector-for-fluentform.php:973
+msgid "Authentication method for connecting to Google Sheets"
+msgstr "连接 Google 表格的身份验证方法"
+
+#: gsheetconnector-for-fluentform.php:985
+msgid "Google Drive Permission"
+msgstr "Google云端硬盘权限"
+
+#: gsheetconnector-for-fluentform.php:992
+msgid "Google Sheet Permission"
+msgstr "Google 表格权限"
+
+#: gsheetconnector-for-fluentform.php:1008
+msgid "WordPress"
+msgstr "WordPress"
+
+#: gsheetconnector-for-fluentform.php:1016
+#: gsheetconnector-for-fluentform.php:1101
+msgid "Version"
+msgstr "版本"
+
+#: gsheetconnector-for-fluentform.php:1019
+msgid "Site Language"
+msgstr "网站语言"
+
+#: gsheetconnector-for-fluentform.php:1022
+msgid "Debug Mode"
+msgstr "调试模式"
+
+#: gsheetconnector-for-fluentform.php:1023
+msgid "Enabled"
+msgstr "已启用"
+
+#: gsheetconnector-for-fluentform.php:1023
+msgid "Disabled"
+msgstr "禁用"
+
+#: gsheetconnector-for-fluentform.php:1025
+msgid "Home URL"
+msgstr "主页URL"
+
+#: gsheetconnector-for-fluentform.php:1028
+msgid "Site URL"
+msgstr "网站网址"
+
+#: gsheetconnector-for-fluentform.php:1031
+msgid "Permalink structure"
+msgstr "固定链接"
+
+#: gsheetconnector-for-fluentform.php:1034
+msgid "Is this site using HTTPS?"
+msgstr "这个网站是否使用HTTPS？"
+
+#: gsheetconnector-for-fluentform.php:1035
+#: gsheetconnector-for-fluentform.php:1038
+#: gsheetconnector-for-fluentform.php:1041
+#: gsheetconnector-for-fluentform.php:1044
+#: gsheetconnector-for-fluentform.php:1074
+#: gsheetconnector-for-fluentform.php:1288
+#: gsheetconnector-for-fluentform.php:1295
+#: gsheetconnector-for-fluentform.php:1302
+#: gsheetconnector-for-fluentform.php:1451
+#: gsheetconnector-for-fluentform.php:1455
+#: gsheetconnector-for-fluentform.php:1459
+#: gsheetconnector-for-fluentform.php:1463
+#: gsheetconnector-for-fluentform.php:1467
+#: gsheetconnector-for-fluentform.php:1471
+#: gsheetconnector-for-fluentform.php:1475
+#: gsheetconnector-for-fluentform.php:1488
+msgid "Yes"
+msgstr "是"
+
+#: gsheetconnector-for-fluentform.php:1035
+#: gsheetconnector-for-fluentform.php:1038
+#: gsheetconnector-for-fluentform.php:1041
+#: gsheetconnector-for-fluentform.php:1044
+#: gsheetconnector-for-fluentform.php:1074
+#: gsheetconnector-for-fluentform.php:1288
+#: gsheetconnector-for-fluentform.php:1295
+#: gsheetconnector-for-fluentform.php:1302
+#: gsheetconnector-for-fluentform.php:1451
+#: gsheetconnector-for-fluentform.php:1455
+#: gsheetconnector-for-fluentform.php:1459
+#: gsheetconnector-for-fluentform.php:1463
+#: gsheetconnector-for-fluentform.php:1467
+#: gsheetconnector-for-fluentform.php:1471
+#: gsheetconnector-for-fluentform.php:1475
+#: gsheetconnector-for-fluentform.php:1488
+msgid "No"
+msgstr "不"
+
+#: gsheetconnector-for-fluentform.php:1037
+msgid "Is this a multisite?"
+msgstr "这是WP多站点吗"
+
+#: gsheetconnector-for-fluentform.php:1040
+msgid "Can anyone register on this site?"
+msgstr "任何人都可以在此站点上注册吗？"
+
+#: gsheetconnector-for-fluentform.php:1043
+msgid "Is this site discouraging search engines?"
+msgstr "这个网站是否在阻止搜索引擎？"
+
+#: gsheetconnector-for-fluentform.php:1046
+msgid "Default comment status"
+msgstr "默认评论状态"
+
+#: gsheetconnector-for-fluentform.php:1052
+msgid "Unknown"
+msgstr "未知"
+
+#: gsheetconnector-for-fluentform.php:1057
+msgid "Localhost"
+msgstr "本地主机"
+
+#: gsheetconnector-for-fluentform.php:1058
+msgid "Production"
+msgstr "生产"
+
+#: gsheetconnector-for-fluentform.php:1062
+msgid "Environment type"
+msgstr "环境类型"
+
+#: gsheetconnector-for-fluentform.php:1069
+msgid "User Count"
+msgstr "用户数"
+
+#: gsheetconnector-for-fluentform.php:1073
+msgid "Communication with WordPress.org"
+msgstr "与 WordPress.org 的通信"
+
+#: gsheetconnector-for-fluentform.php:1090
+msgid "Active Theme"
+msgstr "激活主题"
+
+#: gsheetconnector-for-fluentform.php:1098
+msgid "Name"
+msgstr "姓名"
+
+#: gsheetconnector-for-fluentform.php:1104
+msgid "Author"
+msgstr "作者"
+
+#: gsheetconnector-for-fluentform.php:1107
+msgid "Author website"
+msgstr "作者网站"
+
+#: gsheetconnector-for-fluentform.php:1110
+msgid "Theme directory location"
+msgstr "主题目录位置"
+
+#: gsheetconnector-for-fluentform.php:1144
+msgid "Active Plugins"
+msgstr "活动插件"
+
+#: gsheetconnector-for-fluentform.php:1206
+msgid "Server"
+msgstr "服务器"
+
+#: gsheetconnector-for-fluentform.php:1215
+msgid ""
+"The options shown below relate to your server setup. If changes are "
+"required, you may need your web host’s assistance."
+msgstr ""
+"以下选项与您的服务器设置相关。如果需要更改，您可能需要网站托管商的帮助。"
+
+#: gsheetconnector-for-fluentform.php:1223
+msgid "Server Architecture"
+msgstr "服务器架构"
+
+#: gsheetconnector-for-fluentform.php:1232
+msgid "Web Server"
+msgstr "网络服务器"
+
+#: gsheetconnector-for-fluentform.php:1237
+msgid "PHP Version"
+msgstr "PHP版本本"
+
+#: gsheetconnector-for-fluentform.php:1242
+msgid "PHP SAPI"
+msgstr "PHP SAPI"
+
+#: gsheetconnector-for-fluentform.php:1247
+msgid "PHP Max Input Variables"
+msgstr "PHP最大输入变量数"
+
+#: gsheetconnector-for-fluentform.php:1252
+msgid "PHP Time Limit"
+msgstr "PHP时间限制"
+
+#: gsheetconnector-for-fluentform.php:1253
+#: gsheetconnector-for-fluentform.php:1263
+msgid "seconds"
+msgstr "秒"
+
+#: gsheetconnector-for-fluentform.php:1257
+msgid "PHP Memory Limit"
+msgstr "PHP 内存限制"
+
+#: gsheetconnector-for-fluentform.php:1262
+msgid "Max Input Time"
+msgstr "最大输入时间"
+
+#: gsheetconnector-for-fluentform.php:1267
+msgid "Upload Max Filesize"
+msgstr "上传最大文件大小"
+
+#: gsheetconnector-for-fluentform.php:1272
+msgid "PHP Post Max Size"
+msgstr "PHP POST 最大大小"
+
+#: gsheetconnector-for-fluentform.php:1278
+msgid "Not Installed"
+msgstr "未安装装"
+
+#: gsheetconnector-for-fluentform.php:1281
+msgid "cURL Version"
+msgstr "卷曲版本本"
+
+#: gsheetconnector-for-fluentform.php:1286
+msgid "Is SUHOSIN Installed?"
+msgstr "SUHOSIN 是否已安装？"
+
+#: gsheetconnector-for-fluentform.php:1293
+msgid "Is the Imagick Library Available?"
+msgstr "Imagick Library 是否可用？"
+
+#: gsheetconnector-for-fluentform.php:1300
+msgid "Are Pretty Permalinks Supported?"
+msgstr "是否支持美化永久链接？"
+
+#: gsheetconnector-for-fluentform.php:1318
+msgid ".htaccess Rules"
+msgstr ".htaccess 规则"
+
+#: gsheetconnector-for-fluentform.php:1320
+#: gsheetconnector-for-fluentform.php:1553
+msgid "Writable"
+msgstr "可写用"
+
+#: gsheetconnector-for-fluentform.php:1320
+#: gsheetconnector-for-fluentform.php:1554
+msgid "Not Writable"
+msgstr "不可写"
+
+#: gsheetconnector-for-fluentform.php:1325
+msgid "Current Time"
+msgstr "当前时间"
+
+#: gsheetconnector-for-fluentform.php:1330
+msgid "Current UTC Time"
+msgstr "当前世界标准时间"
+
+#: gsheetconnector-for-fluentform.php:1335
+msgid "Current Server Time"
+msgstr "当前服务器时间"
+
+#: gsheetconnector-for-fluentform.php:1349
+msgid "Database"
+msgstr "Database"
+
+#: gsheetconnector-for-fluentform.php:1369
+msgid "Extension"
+msgstr "扩大展"
+
+#: gsheetconnector-for-fluentform.php:1374
+msgid "Server Version"
+msgstr "服务器版本本"
+
+#: gsheetconnector-for-fluentform.php:1379
+msgid "Client Version"
+msgstr "客户端版本件版本"
+
+#: gsheetconnector-for-fluentform.php:1384
+msgid "Database Username"
+msgstr "数据库用户名"
+
+#: gsheetconnector-for-fluentform.php:1389
+msgid "Database Host"
+msgstr "数据库主机"
+
+#: gsheetconnector-for-fluentform.php:1394
+msgid "Database Name"
+msgstr "数据库名称"
+
+#: gsheetconnector-for-fluentform.php:1399
+msgid "Table Prefix"
+msgstr "表前缀"
+
+#: gsheetconnector-for-fluentform.php:1404
+msgid "Database Charset"
+msgstr "数据库字符集"
+
+#: gsheetconnector-for-fluentform.php:1409
+msgid "Database Collation"
+msgstr "数据库整理"
+
+#: gsheetconnector-for-fluentform.php:1414
+msgid "Max Allowed Packet Size"
+msgstr "最大允许数据包大小"
+
+#: gsheetconnector-for-fluentform.php:1419
+msgid "Max Connections Number"
+msgstr "最大连接数接指南"
+
+#: gsheetconnector-for-fluentform.php:1428
+msgid "WordPress Constants"
+msgstr "WordPress 常量"
+
+#: gsheetconnector-for-fluentform.php:1504
+msgid "Filesystem Permission"
+msgstr "文件系统权限色权限"
+
+#: gsheetconnector-for-fluentform.php:1513
+msgid ""
+"Shows whether WordPress is able to write to the directories it needs access "
+"to."
+msgstr "显示 WordPress 是否能够写入它需要访问的目录。"
+
+#: gsheetconnector-for-fluentform.php:1532
+msgid "The main WordPress directory"
+msgstr "WordPress 主目录"
+
+#: gsheetconnector-for-fluentform.php:1533
+msgid "The wp-content directory"
+msgstr "wp-content 目录"
+
+#: gsheetconnector-for-fluentform.php:1534
+msgid "The uploads directory"
+msgstr "上传目录"
+
+#: gsheetconnector-for-fluentform.php:1535
+msgid "The plugins directory"
+msgstr "插件目录"
+
+#: gsheetconnector-for-fluentform.php:1536
+msgid "The themes directory"
+msgstr "主题目录题目录位置"
+
+#: includes/class-gs-utility.php:98
+msgid "There's something wrong with your code..."
+msgstr "代码有误."
+
+#: includes/class-gs-utility.php:354
+msgid "Allowed Roles"
+msgstr "允许的角色"
+
+#: includes/class-gs-utility.php:360
+msgid "Administrator"
+msgstr "管理员"
+
+#: includes/class-gsc-error-logs.php:166
+msgid "Debug Log"
+msgstr "调试日志"
+
+#: includes/class-gsc-error-logs.php:176
+#: includes/pages/gs-fluentform-system-info.php:43
+msgid "Clear Logs"
+msgstr "清除日志"
+
+#: includes/class-gsc-error-logs.php:183
+#: includes/pages/gs-fluentform-system-info.php:45
+msgid "Download CSV"
+msgstr "下载CSV"
+
+#: includes/class-gsc-error-logs.php:185
+#: includes/pages/gs-fluentform-system-info.php:47
+msgid "Copy Logs"
+msgstr "复制日志"
+
+#: includes/class-gsc-error-logs.php:196
+msgid "Date"
+msgstr "日期"
+
+#: includes/class-gsc-error-logs.php:197
+msgid "Error ID"
+msgstr "错误ID"
+
+#: includes/class-gsc-error-logs.php:198
+msgid "Code"
+msgstr "代码"
+
+#: includes/class-gsc-error-logs.php:199
+msgid "Message"
+msgstr "信息"
+
+#: includes/class-gsc-error-logs.php:200
+msgid "Details"
+msgstr "详情"
+
+#: includes/class-gsc-error-logs.php:264
+msgid "No logs found"
+msgstr "没有找到日志"
+
+#: includes/class-gsc-error-logs.php:410
+msgid "Permission denied."
+msgstr "没有权限。"
+
+#: includes/pages/extensions/extensions.php:17
+msgid "About GSheetConnector"
+msgstr "关于GSheetConnector"
+
+#: includes/pages/extensions/extensions.php:20
+msgid "Built by Experts. Trusted by Thousands."
+msgstr "由专家打造。受万千用户信赖。"
+
+#: includes/pages/extensions/extensions.php:32
+msgid ""
+"Led by experienced developers and powered by a passionate team, "
+"GSheetConnector helps WordPress users automate their workflows with "
+"confidence."
+msgstr ""
+"由经验丰富的开发者领衔，凭借充满激情的团队驱动，GSheetConnector助力WordPress"
+"用户自信地实现工作流自动化。"
+
+#: includes/pages/extensions/extensions.php:39
+msgid ""
+"We focus on building tools that are fast, secure, and easy to use - so you "
+"can spend less time managing data."
+msgstr "我们专注于打造快速、安全且易于使用的工具——让您能减少管理数据的时间。"
+
+#: includes/pages/extensions/extensions.php:60
+msgid "Meet Our Core Team"
+msgstr "认识我们的核心团队"
+
+#: includes/pages/extensions/extensions.php:84
+msgid "Our Mission"
+msgstr "我们的使命"
+
+#: includes/pages/extensions/extensions.php:89
+msgid ""
+"Our mission is to make form automation simple, secure, and reliable for "
+"every WordPress user - from beginners to enterprise teams."
+msgstr ""
+"我们的使命是让表单自动化变得简单、安全且可靠，服务于每位WordPress用户——从初学"
+"者到企业团队。"
+
+#: includes/pages/extensions/extensions.php:97
+msgid "Fast & Reliable Data Sync"
+msgstr "快速可靠的数据同步"
+
+#: includes/pages/extensions/extensions.php:99
+msgid "100% Secure Authentication"
+msgstr "100%安全认证"
+
+#: includes/pages/extensions/extensions.php:101
+msgid "Real-Time Google Sheets Updates"
+msgstr "实时更新的谷歌表格"
+
+#: includes/pages/extensions/extensions.php:103
+msgid "Easy Setup & Configuration"
+msgstr "轻松设置与配置"
+
+#: includes/pages/extensions/extensions.php:105
+msgid "Dedicated Support Team"
+msgstr "专属支持团队"
+
+#: includes/pages/extensions/extensions.php:118
+msgid "Forms Successfully Synced"
+msgstr "表单已成功同步"
+
+#: includes/pages/extensions/extensions.php:123
+msgid "Trusted by Active Users"
+msgstr "活跃用户信赖"
+
+#: includes/pages/extensions/extensions.php:128
+msgid "Reliable Uptime"
+msgstr "可靠的正常运行时间"
+
+#: includes/pages/extensions/extensions.php:133
+msgid "Dedicated Support"
+msgstr "专属团队支持计划"
+
+#: includes/pages/extensions/extensions.php:141
+msgid "Add-ons & Extensions"
+msgstr "附加组件与扩展程序"
+
+#: includes/pages/extensions/extensions.php:142
+msgid ""
+"Extend your Google Sheets integration with powerful add-ons. Install, "
+"manage, and activate extensions to unlock advanced features."
+msgstr ""
+"通过强大的附加组件扩展您的 Google 表格集成。安装、管理并激活扩展程序，解锁高"
+"级功能。"
+
+#: includes/pages/extensions/extensions.php:152
+msgid "Google Sheet Connector For CF7"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: includes/pages/extensions/extensions.php:157
+msgid ""
+"Easily connect Contact Form 7 to Google Sheets and automatically sync form "
+"submissions in real-time. Every entry is instantly added to your selected "
+"spreadsheet, helping you manage leads, inquiries, and customer data "
+"efficiently without manual export."
+msgstr ""
+"轻松将Contact Form 7连接至Google表格，实时自动同步表单提交内容。每条记录都会"
+"即时添加至您选定的电子表格中，助您高效管理潜在客户、咨询信息及客户数据，无需"
+"手动导出。"
+
+#: includes/pages/extensions/extensions.php:162
+#: includes/pages/extensions/extensions.php:182
+#: includes/pages/extensions/extensions.php:202
+#: includes/pages/extensions/extensions.php:222
+#: includes/pages/extensions/extensions.php:242
+#: includes/pages/extensions/extensions.php:261
+#: includes/pages/extensions/extensions.php:281
+#: includes/pages/extensions/extensions.php:301
+#: includes/pages/extensions/extensions.php:320
+#: includes/pages/extensions/extensions.php:340
+#: includes/pages/extensions/extensions.php:360
+#: includes/pages/extensions/extensions.php:380
+#: includes/pages/extensions/extensions.php:400
+msgid "Install"
+msgstr "安装"
+
+#: includes/pages/extensions/extensions.php:163
+#: includes/pages/extensions/extensions.php:183
+#: includes/pages/extensions/extensions.php:203
+#: includes/pages/extensions/extensions.php:223
+#: includes/pages/extensions/extensions.php:302
+#: includes/pages/extensions/extensions.php:361
+#: includes/pages/extensions/extensions.php:381
+#: includes/pages/extensions/extensions.php:401
+#: includes/pages/integration/class-fluentform-integration-settings.php:331
+#: includes/pages/integration/class-fluentform-integration-settings.php:338
+#: includes/pages/integration/class-fluentform-integration-settings.php:345
+msgid "PRO"
+msgstr "专业版"
+
+#: includes/pages/extensions/extensions.php:176
+msgid "Google Sheet Connector For WPForms"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: includes/pages/extensions/extensions.php:179
+msgid ""
+"Integrate WPForms with Google Sheets and send form entries directly to your "
+"spreadsheet automatically. Track leads, manage customer data, and streamline "
+"reporting with seamless Google Sheets integration and real-time sync."
+msgstr ""
+"将WPForms与Google表格集成，自动将表单提交内容直接发送到电子表格。通过无缝的"
+"Google表格集成和实时同步功能，轻松追踪潜在客户、管理客户数据并优化报告流程。"
+
+#: includes/pages/extensions/extensions.php:196
+msgid "Google Sheet Connector For Gravity Forms"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: includes/pages/extensions/extensions.php:199
+msgid ""
+"Connect Gravity Forms to Google Sheets and automatically push form "
+"submissions to your spreadsheet. Simplify data management, improve workflow "
+"automation, and keep all entries organized in one secure location."
+msgstr ""
+"将Gravity Forms连接至Google表格，自动将表单提交内容推送至电子表格。简化数据管"
+"理流程，提升工作流自动化水平，并将所有条目集中存储于安全可靠的统一位置。"
+
+#: includes/pages/extensions/extensions.php:216
+msgid "Google Sheet Connector For Ninja Forms"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: includes/pages/extensions/extensions.php:219
+msgid ""
+"Automatically sync Ninja Forms submissions to Google Sheets with one-click "
+"integration. Capture leads, monitor responses, and manage data efficiently "
+"with instant spreadsheet updates and easy reporting."
+msgstr ""
+"一键集成即可自动将Ninja Forms表单提交内容同步至Google表格。通过即时更新电子表"
+"格和便捷的报告功能，高效捕获潜在客户、监控响应并管理数据。"
+
+#: includes/pages/extensions/extensions.php:236
+msgid "Google Sheet Connector For Forminator Forms"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: includes/pages/extensions/extensions.php:239
+msgid ""
+"Integrate Forminator Forms with Google Sheets to automatically store form "
+"entries in your spreadsheet. Eliminate manual data entry and ensure "
+"accurate, real-time syncing for better data tracking and analysis."
+msgstr ""
+"将Forminator表单与Google表格集成，自动将表单提交内容存储至电子表格。消除手动"
+"数据录入，确保精准实时同步，实现更高效的数据追踪与分析。"
+
+#: includes/pages/extensions/extensions.php:243
+#: includes/pages/extensions/extensions.php:262
+#: includes/pages/extensions/extensions.php:282
+#: includes/pages/extensions/extensions.php:493
+#: includes/pages/extensions/extensions.php:590
+#: includes/pages/extensions/extensions.php:760
+msgid "Free"
+msgstr "免费"
+
+#: includes/pages/extensions/extensions.php:255
+msgid "Google Sheet Connector For Formidable Forms"
+msgstr "同步 - 将 Formidable Forms 条目同步到 Google Sheet"
+
+#: includes/pages/extensions/extensions.php:258
+msgid ""
+"Automatically sync Formidable Forms entries to Google Sheets. Manage leads, "
+"track submissions, and simplify data reporting with real-time integration."
+msgstr ""
+"自动将Formidable Forms表单条目同步至Google表格。通过实时集成管理潜在客户、追"
+"踪提交记录并简化数据报告流程。"
+
+#: includes/pages/extensions/extensions.php:275
+msgid "Google Sheet Connector For Fluent Forms"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: includes/pages/extensions/extensions.php:278
+msgid ""
+"Automatically sync Fluent Forms submissions to Google Sheets in real-time. "
+"Every form entry is instantly added to your selected spreadsheet, helping "
+"you manage leads, customer inquiries, and business data without manual "
+"export. Streamline your workflow, improve reporting accuracy, and keep all "
+"submissions organized with seamless Google Sheets integration."
+msgstr ""
+"自动将Fluent Forms表单提交内容实时同步至Google表格。每条表单记录都会即时添加"
+"到您选定的电子表格中，助您无需手动导出即可管理潜在客户、客户咨询及业务数据。"
+"通过无缝集成Google表格，简化工作流程、提升报告准确性，并让所有提交内容井然有"
+"序。"
+
+#: includes/pages/extensions/extensions.php:295
+msgid "Google Sheet Connector For Elementor Forms"
+msgstr "Elementor表单的Google表格连接器"
+
+#: includes/pages/extensions/extensions.php:298
+msgid ""
+"Sync Elementor Forms with Google Sheets instantly. Automatically add new "
+"form submissions to your spreadsheet, manage leads efficiently, and simplify "
+"reporting with real-time data synchronization."
+msgstr ""
+"即时同步Elementor表单与Google表格。自动将新表单提交内容添加至电子表格，高效管"
+"理潜在客户，并通过实时数据同步简化报告流程。"
+
+#: includes/pages/extensions/extensions.php:314
+msgid "Google Sheet Connector For Avada Forms"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: includes/pages/extensions/extensions.php:317
+msgid ""
+"Connect Avada Forms to Google Sheets and automatically transfer form entries "
+"to your spreadsheet. Streamline lead management, automate data collection, "
+"and improve business reporting with seamless integration."
+msgstr ""
+"将Avada表单连接至Google表格，自动将表单提交内容导入电子表格。通过无缝集成实现"
+"潜在客户管理流程优化、数据收集自动化，并提升业务报告效率。"
+
+#: includes/pages/extensions/extensions.php:321
+#: includes/pages/extensions/extensions.php:341
+msgid "Available PRO Version"
+msgstr "已使用 PRO 版本"
+
+#: includes/pages/extensions/extensions.php:334
+msgid "Google Sheet Connector For Divi Forms"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: includes/pages/extensions/extensions.php:337
+msgid ""
+"Integrate Divi Forms with Google Sheets and automatically sync submissions "
+"in real-time. Store customer data securely, track inquiries efficiently, and "
+"eliminate manual spreadsheet updates."
+msgstr ""
+"将Divi表单与Google表格集成，实时自动同步提交内容。安全存储客户数据，高效追踪"
+"咨询信息，彻底告别手动更新电子表格。"
+
+#: includes/pages/extensions/extensions.php:354
+msgid "GSheetConnector for WP Core"
+msgstr "WP Core"
+
+#: includes/pages/extensions/extensions.php:357
+msgid ""
+"Automatically send WordPress core data (like comments or custom submissions) "
+"to Google Sheets. Simplify website data tracking, automate record keeping, "
+"and centralize important information in one organized spreadsheet."
+msgstr ""
+"自动将WordPress核心数据（如评论或用户提交内容）发送到Google表格。简化网站数据"
+"追踪流程，实现记录自动保存，并将重要信息集中管理于统一的电子表格中。"
+
+#: includes/pages/extensions/extensions.php:374
+msgid "Google Sheet Connector For WooCommerce"
+msgstr "适用于 CF7 的 Google 表格连接器"
+
+#: includes/pages/extensions/extensions.php:377
+msgid ""
+"Sync WooCommerce orders with Google Sheets automatically. Store order "
+"details, customer information, and transaction data in real-time for easy "
+"reporting, accounting, and business analysis."
+msgstr ""
+"自动同步WooCommerce订单至Google表格。实时存储订单详情、客户信息及交易数据，便"
+"于轻松生成报告、处理账务及开展业务分析。"
+
+#: includes/pages/extensions/extensions.php:394
+msgid "Google Sheet Connector For Easy Digital Downloads"
+msgstr "适用于Easy Digital Downloads的Google表格连接器"
+
+#: includes/pages/extensions/extensions.php:397
+msgid ""
+"Automatically send Easy Digital Downloads (EDD) order details to Google "
+"Sheets. Track digital product sales, monitor transactions, and manage "
+"customer data effortlessly with real-time spreadsheet integration."
+msgstr ""
+"自动将Easy Digital Downloads（EDD）订单详情发送到Google表格。通过实时电子表格"
+"集成，轻松追踪数字产品销售、监控交易并管理客户数据。"
+
+#: includes/pages/extensions/extensions.php:413
+msgid "Installed & Active Plugins"
+msgstr "已安装且处于活动状态的插件"
+
+#: includes/pages/extensions/extensions.php:415
+msgid ""
+"View and manage all currently installed and active connectors on your site. "
+"You can activate, deactivate, or upgrade plugins from here."
+msgstr ""
+"查看并管理您站点上当前已安装且处于活动状态的所有连接器。您可在此处激活、停用"
+"或升级插件。"
+
+#: includes/pages/extensions/extensions.php:454
+#: includes/pages/extensions/extensions.php:527
+#: includes/pages/extensions/extensions.php:649
+#: includes/pages/extensions/extensions.php:762
+msgid "Pro"
+msgstr "专业版"
+
+#: includes/pages/extensions/extensions.php:475
+#: includes/pages/extensions/extensions.php:508
+#: includes/pages/extensions/extensions.php:611
+#: includes/pages/extensions/extensions.php:628
+#: includes/pages/extensions/extensions.php:795
+msgid "View Demo"
+msgstr "查看演示"
+
+#: includes/pages/extensions/extensions.php:479
+#: includes/pages/extensions/extensions.php:615
+#: includes/pages/extensions/extensions.php:632
+msgid "Activate"
+msgstr "激活步骤："
+
+#: includes/pages/extensions/extensions.php:512
+#: includes/pages/extensions/extensions.php:543
+#: includes/pages/extensions/extensions.php:832
+#: includes/pages/integration/class-fluentform-integration-settings.php:259
+#: includes/pages/integration/class-fluentform-integration-settings.php:673
+msgid "Deactivate"
+msgstr "停用"
+
+#: includes/pages/extensions/extensions.php:554
+msgid "Recommended Plugins"
+msgstr "服务帐户（推荐）"
+
+#: includes/pages/extensions/extensions.php:556
+msgid ""
+"Discover recommended plugins that enhance your workflow and help you get "
+"more value from your Google Sheets integration."
+msgstr "探索推荐插件，提升工作流程效率，助您充分挖掘Google表格集成的价值。"
+
+#: includes/pages/extensions/extensions.php:607
+msgid "Activated"
+msgstr "GSheetConnector EDD 插件需要安装并激活 EDD 插件。"
+
+#: includes/pages/extensions/extensions.php:682
+msgid "Explore More Plugins"
+msgstr "探索更多插件"
+
+#: includes/pages/extensions/extensions.php:684
+msgid ""
+"Discover the right connector for your workflow and automate data syncing."
+msgstr "为您的工作流程发现合适的连接器，实现数据同步自动化。"
+
+#: includes/pages/extensions/extensions.php:691
+msgid "All"
+msgstr "所有"
+
+#: includes/pages/extensions/extensions.php:692
+msgid "Forms"
+msgstr "表单"
+
+#: includes/pages/extensions/extensions.php:693
+msgid "Page Builders"
+msgstr "页面构建器"
+
+#: includes/pages/extensions/extensions.php:694
+msgid "eCommerce"
+msgstr "电子商务"
+
+#: includes/pages/extensions/extensions.php:786
+msgid "View Docs"
+msgstr "查看文档"
+
+#: includes/pages/extensions/extensions.php:824
+msgid "Deactivate plugin"
+msgstr "卸载插件设置"
+
+#: includes/pages/extensions/extensions.php:825
+msgid " Are you sure you want to deactivate this plugin?"
+msgstr " 您确定要停用此插件吗？"
+
+#: includes/pages/extensions/extensions.php:829
+#: includes/pages/extensions/extensions.php:854
+#: includes/pages/feed/gs-fluentform-feed.php:368
+#: includes/pages/integration/class-fluentform-integration-settings.php:670
+msgid "Cancel"
+msgstr "取消"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:91
+#: includes/pages/extensions/gs-fluentform-extension-service.php:194
+msgid "Invalid security token"
+msgstr "无效的安全令牌"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:98
+msgid "You do not have permission to install plugin"
+msgstr "您没有安装插件的权限"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:104
+msgid "Missing required parameters"
+msgstr "需要身份验证："
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:113
+msgid "Invalid plugin data"
+msgstr "卸载插件设置"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:150
+msgid "Upgrade failed: "
+msgstr "升级失败："
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:155
+msgid "Plugin upgraded successfully"
+msgstr "卸载插件设置已成功保存。"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:160
+msgid "Plugin already installed and up to date"
+msgstr "GSheetConnector EDD 插件需要安装并激活 EDD 插件。"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:172
+msgid "Installation failed: "
+msgstr "安装失败："
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:177
+msgid "Plugin installed successfully"
+msgstr "卸载插件设置已成功保存。"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:201
+msgid "You do not have permission to activate plugin"
+msgstr "您没有权限激活插件"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:208
+msgid "Plugin slug is missing"
+msgstr "插件别名缺失"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:222
+msgid "Plugin is already activated"
+msgstr "已使用 PRO 版本"
+
+#: includes/pages/extensions/gs-fluentform-extension-service.php:236
+msgid "Plugin activated successfully"
+msgstr "插件启用成功。"
+
+#: includes/pages/feed/edit-feed.php:80
+msgid "Back to Feeds List"
+msgstr "返回订阅源列表"
+
+#: includes/pages/feed/edit-feed.php:84
+msgid "Feed Details"
+msgstr "提要详细信息"
+
+#: includes/pages/feed/edit-feed.php:85
+msgid ""
+"Displays the form and feed information used for Google Sheets "
+"synchronization."
+msgstr "显示用于 Google 表格同步的表单和数据源信息。"
+
+#: includes/pages/feed/edit-feed.php:89
+#: includes/pages/feed/gs-fluentform-feed.php:212
+msgid "Form ID"
+msgstr "未找到表单 ID。"
+
+#: includes/pages/feed/edit-feed.php:93
+#: includes/pages/feed/gs-fluentform-feed.php:141
+#: includes/pages/feed/gs-fluentform-feed.php:213
+msgid "Feed Name"
+msgstr "姓"
+
+#: includes/pages/feed/edit-feed.php:115
+#: includes/pages/feed/gs-fluentform-feed.php:214
+msgid "Form Name"
+msgstr "表单名称"
+
+#: includes/pages/feed/edit-feed.php:161
+#: includes/pages/feed/gs-fluentform-feed.php:215
+msgid "Timestamp"
+msgstr "时间戳"
+
+#: includes/pages/feed/edit-feed.php:171
+msgid "Manually Google Sheets Configuration"
+msgstr "手动配置 Google 表格"
+
+#: includes/pages/feed/edit-feed.php:173
+msgid "Connect your Google Sheet by entering the required sheet information."
+msgstr "通过输入所需的表格信息来连接您的Google表格。"
+
+#: includes/pages/feed/edit-feed.php:178 includes/pages/feed/edit-feed.php:364
+msgid "Sheet Name"
+msgstr "未找到指定工作表名称的选项卡。"
+
+#: includes/pages/feed/edit-feed.php:180
+msgid ""
+"Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
+msgstr "请输入您Google电子表格的确切名称（与Google表格中显示的名称一致）。"
+
+#: includes/pages/feed/edit-feed.php:192
+msgid "Sheet ID"
+msgstr "Google 表格 ID："
+
+#: includes/pages/feed/edit-feed.php:194
+msgid "Paste the Spreadsheet ID from your Google Sheet URL. (Example: "
+msgstr "将电子表格ID粘贴到Google表格URL中。（示例："
+
+#: includes/pages/feed/edit-feed.php:206
+msgid "Tab Name"
+msgstr "下拉列表中未获取工作表详细信息？请手动添加工作表和选项卡名称。"
+
+#: includes/pages/feed/edit-feed.php:208
+msgid ""
+"Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
+"Spreadsheet."
+msgstr "请输入Google电子表格底部对应的准确工作表标签名称（例如：Sheet1）。"
+
+#: includes/pages/feed/edit-feed.php:220
+msgid "Tab ID"
+msgstr "Google 标签 ID："
+
+#: includes/pages/feed/edit-feed.php:222
+msgid "Get the Tab ID from your sheet URL after gid=."
+msgstr "从您的表格网址中获取gid=后面的标签ID。"
+
+#: includes/pages/feed/edit-feed.php:237
+msgid "Get Sheet URL"
+msgstr "获取工作表 URL"
+
+#: includes/pages/feed/edit-feed.php:248
+#: includes/pages/integration/class-fluentform-integration-settings.php:248
+msgid "Save"
+msgstr "节省"
+
+#: includes/pages/feed/edit-feed.php:254
+msgid "Reset"
+msgstr "重置"
+
+#: includes/pages/feed/edit-feed.php:285
+msgid "Unlock Advanced Features with Form Feeds"
+msgstr "通过表单进纸解锁高级功能"
+
+#: includes/pages/feed/edit-feed.php:286
+#: includes/pages/gs-fluentform-role-setting.php:119
+msgid "FREE users get special upgrade pricing"
+msgstr "免费用户可享受特别升级优惠价"
+
+#: includes/pages/feed/edit-feed.php:293 includes/pages/feed/edit-feed.php:359
+msgid "Automatically Google Sheet Configuration"
+msgstr "自动谷歌表格配置"
+
+#: includes/pages/feed/edit-feed.php:296
+msgid "Auto fetch Google Sheets list"
+msgstr "自动获取Google表格列表"
+
+#: includes/pages/feed/edit-feed.php:297
+msgid "Auto detect sheet tabs"
+msgstr "自动检测工作表标签"
+
+#: includes/pages/feed/edit-feed.php:298
+msgid "One-click configuration"
+msgstr "一键配置"
+
+#: includes/pages/feed/edit-feed.php:299
+msgid "Real-time entry sync"
+msgstr "实时条目同步"
+
+#: includes/pages/feed/edit-feed.php:305
+msgid "Select Fields to Sync"
+msgstr "选择要同步的字段"
+
+#: includes/pages/feed/edit-feed.php:308
+msgid "Drag & drop field reordering"
+msgstr "拖放式字段重新排序"
+
+#: includes/pages/feed/edit-feed.php:309
+msgid "Rename column headers"
+msgstr "重命名列标题"
+
+#: includes/pages/feed/edit-feed.php:310
+msgid "Select specific fields to sync"
+msgstr "选择要同步的特定字段"
+
+#: includes/pages/feed/edit-feed.php:316
+msgid "Header Settings & Sheet Sorting"
+msgstr "页眉设置与表格排序"
+
+#: includes/pages/feed/edit-feed.php:319
+msgid "Freeze header row"
+msgstr "冻结表头行"
+
+#: includes/pages/feed/edit-feed.php:320
+msgid "Custom font styling"
+msgstr "自定义字体样式"
+
+#: includes/pages/feed/edit-feed.php:321
+msgid "Header & row color control"
+msgstr "表头与行颜色控制"
+
+#: includes/pages/feed/edit-feed.php:322
+msgid "Sort by any column"
+msgstr "按任意列排序"
+
+#: includes/pages/feed/edit-feed.php:328
+msgid "Spreadsheet Download & Google Sheets Sync"
+msgstr "您可以下载连接的 Google 电子表格"
+
+#: includes/pages/feed/edit-feed.php:331
+msgid "Download spreadsheet as file"
+msgstr "下载电子表格为文件"
+
+#: includes/pages/feed/edit-feed.php:332
+msgid "Bulk sync past entries"
+msgstr "批量同步历史条目"
+
+#: includes/pages/feed/edit-feed.php:333
+msgid "Date range sync"
+msgstr "日期范围同步"
+
+#: includes/pages/feed/edit-feed.php:334
+msgid "Real-time entry updates"
+msgstr "实时条目更新"
+
+#: includes/pages/feed/edit-feed.php:345
+#: includes/pages/gs-fluentform-beta-version.php:87
+#: includes/pages/gs-fluentform-role-setting.php:179
+#: includes/pages/integration/class-fluentform-integration-settings.php:547
+#: includes/pages/integration/class-fluentform-integration-settings.php:645
+msgid "Upgrade to Unlock"
+msgstr "升级至解锁"
+
+#: includes/pages/feed/edit-feed.php:360
+msgid ""
+"Automatically configure your Google Sheet and start syncing form submissions "
+"in real time."
+msgstr "自动配置您的 Google 表格，并开始实时同步表单提交内容。"
+
+#: includes/pages/feed/edit-feed.php:367 includes/pages/feed/edit-feed.php:382
+msgid "Select"
+msgstr "选择"
+
+#: includes/pages/feed/edit-feed.php:370
+msgid "Create New"
+msgstr "创建新的"
+
+#: includes/pages/feed/edit-feed.php:379
+msgid "Sheet Tab Name"
+msgstr "工作表标签名称"
+
+#: includes/pages/feed/edit-feed.php:450
+msgid ""
+"Enable the fields you want to send to Google Sheets and rename columns if "
+"needed."
+msgstr "启用您想要发送到 Google 表格的字段，并根据需要重命名列。"
+
+#: includes/pages/feed/edit-feed.php:455
+msgid "Field List"
+msgstr "字段列表"
+
+#: includes/pages/feed/edit-feed.php:459
+msgid "Submission Info"
+msgstr "提交信息"
+
+#: includes/pages/feed/edit-feed.php:583
+msgid "Header Settings"
+msgstr "页眉设置"
+
+#: includes/pages/feed/edit-feed.php:584
+msgid ""
+"Customize the appearance and behavior of your sheet headers and rows for "
+"better readability and organization."
+msgstr "自定义表格标题和行外观及行为，以提升可读性与组织性。"
+
+#: includes/pages/feed/edit-feed.php:588
+msgid "Header Behavior"
+msgstr "标头行为"
+
+#: includes/pages/feed/edit-feed.php:591
+msgid "Freeze Header"
+msgstr "冻结标头"
+
+#: includes/pages/feed/edit-feed.php:602
+msgid "Sheet Sorting"
+msgstr "纸张排序"
+
+#: includes/pages/feed/edit-feed.php:614
+msgid "Sort Column"
+msgstr "排序列"
+
+#: includes/pages/feed/edit-feed.php:620
+msgid "Sort Order"
+msgstr "排序顺序"
+
+#: includes/pages/feed/edit-feed.php:622
+msgid "Ascending"
+msgstr "升序"
+
+#: includes/pages/feed/edit-feed.php:623
+msgid "Descending"
+msgstr "降序"
+
+#: includes/pages/feed/edit-feed.php:632
+msgid "Header Styling"
+msgstr "头部样式"
+
+#: includes/pages/feed/edit-feed.php:637
+msgid "Header Appearance"
+msgstr "标题外观"
+
+#: includes/pages/feed/edit-feed.php:650 includes/pages/feed/edit-feed.php:701
+msgid "Font Style"
+msgstr "字体样式"
+
+#: includes/pages/feed/edit-feed.php:653 includes/pages/feed/edit-feed.php:704
+msgid "Normal"
+msgstr "正常"
+
+#: includes/pages/feed/edit-feed.php:655 includes/pages/feed/edit-feed.php:706
+msgid "Italic"
+msgstr "斜体"
+
+#: includes/pages/feed/edit-feed.php:656 includes/pages/feed/edit-feed.php:707
+msgid "Bold"
+msgstr "粗体"
+
+#: includes/pages/feed/edit-feed.php:662 includes/pages/feed/edit-feed.php:713
+msgid "Font Size"
+msgstr "字体大小"
+
+#: includes/pages/feed/edit-feed.php:668 includes/pages/feed/edit-feed.php:719
+msgid "Font Color"
+msgstr "字体颜色"
+
+#: includes/pages/feed/edit-feed.php:676
+msgid "Header Background"
+msgstr "标题背景"
+
+#: includes/pages/feed/edit-feed.php:689
+msgid "Row Appearance"
+msgstr "行外观"
+
+#: includes/pages/feed/edit-feed.php:727
+msgid "Odd Row Color"
+msgstr "奇数行颜色"
+
+#: includes/pages/feed/edit-feed.php:735
+msgid "Even Row Color"
+msgstr "偶数行颜色"
+
+#: includes/pages/feed/edit-feed.php:750
+msgid "Spreadsheet Download"
+msgstr "电子表格下载"
+
+#: includes/pages/feed/edit-feed.php:764
+msgid "Download"
+msgstr "下载"
+
+#: includes/pages/feed/edit-feed.php:770
+msgid "Google Sheets Data Sync"
+msgstr "Google 表格数据同步"
+
+#: includes/pages/feed/edit-feed.php:771
+msgid ""
+"Easily sync past form submissions to your connected Google Sheet. Choose a "
+"date range and ensure your spreadsheet stays complete and up to date."
+msgstr ""
+"轻松将历史表单提交数据同步至关联的Google表格。选择日期范围，确保您的电子表格"
+"始终完整且实时更新。"
+
+#: includes/pages/feed/edit-feed.php:776
+msgid "From Date"
+msgstr "开始日期"
+
+#: includes/pages/feed/edit-feed.php:781
+msgid "To Date"
+msgstr "结束日期"
+
+#: includes/pages/feed/edit-feed.php:787
+msgid "Sync Entries"
+msgstr "同步条目"
+
+#: includes/pages/feed/edit-feed.php:796
+msgid "Close"
+msgstr "关闭"
+
+#: includes/pages/feed/gs-fluentform-feed.php:69
+#: includes/pages/integration/class-fluentform-integration-settings.php:52
+msgid "Existing Client / Secret Key (Auto Setup)"
+msgstr "现有客户端/密钥（自动设置）"
+
+#: includes/pages/feed/gs-fluentform-feed.php:79
+#: includes/pages/gs-fluentform-sheet-setting.php:21
+msgid "Existing Client / Secret Key (Auto Setup)."
+msgstr "现有客户端/密钥（自动设置）。"
+
+#: includes/pages/feed/gs-fluentform-feed.php:90
+#: includes/pages/gs-fluentform-sheet-setting.php:32
+msgid "Google Sheets Setup Required"
+msgstr "需要设置 Google 表格"
+
+#: includes/pages/feed/gs-fluentform-feed.php:91
+#: includes/pages/gs-fluentform-sheet-setting.php:33
+msgid "your selected Method is : "
+msgstr "您选择的方法是："
+
+#: includes/pages/feed/gs-fluentform-feed.php:92
+#: includes/pages/gs-fluentform-sheet-setting.php:34
+msgid ""
+"To start sending form entries to Google Sheets, please connect your Google "
+"account first."
+msgstr "要开始将表单提交内容发送到 Google 表格，请先连接您的 Google 账户。"
+
+#: includes/pages/feed/gs-fluentform-feed.php:94
+#: includes/pages/gs-fluentform-sheet-setting.php:36
+msgid "✔ Click on the Sign in with Google button"
+msgstr "✔ 点击“使用 Google 账号登录”按钮"
+
+#: includes/pages/feed/gs-fluentform-feed.php:95
+#: includes/pages/gs-fluentform-sheet-setting.php:37
+msgid "✔ Log in using your Google account"
+msgstr "✔ 使用您的 Google 账户登录"
+
+#: includes/pages/feed/gs-fluentform-feed.php:96
+#: includes/pages/gs-fluentform-sheet-setting.php:38
+msgid "✔ Select the Google account where your Sheets are stored"
+msgstr "✔ 选择存储您的表格的 Google 账户"
+
+#: includes/pages/feed/gs-fluentform-feed.php:97
+#: includes/pages/gs-fluentform-sheet-setting.php:39
+msgid "✔ Grant access to: Google Drive & Google Sheets"
+msgstr "✔ 授予访问权限：Google云端硬盘和Google表格"
+
+#: includes/pages/feed/gs-fluentform-feed.php:98
+#: includes/pages/gs-fluentform-sheet-setting.php:40
+msgid "✔ Save the authentication code if prompted"
+msgstr "✔ 若系统提示，请保存验证码"
+
+#: includes/pages/feed/gs-fluentform-feed.php:101
+#: includes/pages/gs-fluentform-sheet-setting.php:43
+msgid "Go to Integration Setup"
+msgstr "前往集成设置"
+
+#: includes/pages/feed/gs-fluentform-feed.php:121
+msgid "Sheet Sync Feeds"
+msgstr "表格同步源"
+
+#: includes/pages/feed/gs-fluentform-feed.php:122
+msgid ""
+"Create, connect, manage, and monitor how your form submissions are "
+"automatically synced to Google Sheets in real time."
+msgstr "创建、连接、管理并监控表单提交内容如何实时自动同步至Google表格。"
+
+#: includes/pages/feed/gs-fluentform-feed.php:126
+msgid "+ Add Form Feed"
+msgstr "+ 添加换页"
+
+#: includes/pages/feed/gs-fluentform-feed.php:129
+msgid "- Close Form Feed"
+msgstr "- 关闭换页"
+
+#: includes/pages/feed/gs-fluentform-feed.php:133
+msgid "Create Sheet Sync Feeds"
+msgstr "创建表格同步源"
+
+#: includes/pages/feed/gs-fluentform-feed.php:134
+msgid ""
+"Select a form and give your feed a name to start syncing form submissions "
+"with Google Sheets in real time."
+msgstr "选择表单并为您的数据源命名，即可开始实时同步表单提交内容至Google表格。"
+
+#: includes/pages/feed/gs-fluentform-feed.php:150
+msgid "Select Form"
+msgstr "选择表格"
+
+#: includes/pages/feed/gs-fluentform-feed.php:177
+msgid "Submit"
+msgstr "提交"
+
+#: includes/pages/feed/gs-fluentform-feed.php:216
+msgid "Actions"
+msgstr "操作"
+
+#: includes/pages/feed/gs-fluentform-feed.php:217
+msgid "Status"
+msgstr "状态"
+
+#: includes/pages/feed/gs-fluentform-feed.php:334
+msgid "« Prev"
+msgstr "« 上一页"
+
+#: includes/pages/feed/gs-fluentform-feed.php:335
+msgid "Next »"
+msgstr "下一页 »"
+
+#: includes/pages/feed/gs-fluentform-feed.php:364
+msgid "Delete Feed"
+msgstr "删除订阅源"
+
+#: includes/pages/feed/gs-fluentform-feed.php:365
+msgid ""
+"Are you sure you want to delete this feed? This action cannot be undone."
+msgstr "您确定要删除此订阅源吗？此操作无法撤销。"
+
+#: includes/pages/feed/gs-fluentform-feed.php:371
+msgid "Delete"
+msgstr "删除"
+
+#: includes/pages/google-sheet-settings.php:35
+msgid "Existing"
+msgstr "现有"
+
+#: includes/pages/google-sheet-settings.php:48
+msgid ""
+"You`re using GSheetConnector for FluentForm Lite. To unlock more features "
+"consider "
+msgstr ""
+"您正在使用 FluentForm Lite 的 GSheetConnector。要解锁更多功能，请考虑以下操"
+"作："
+
+#: includes/pages/google-sheet-settings.php:48
+msgid "upgrading to Pro"
+msgstr "升级到专业版"
+
+#. Plugin Name of the plugin/theme
+#: includes/pages/google-sheet-settings.php:204
+#: includes/pages/gs-fluentform-footer.php:34
+msgid "GSheetConnector for FluentForm"
+msgstr "GSheetConnector 用于 FluentForm"
+
+#: includes/pages/google-sheet-settings.php:207
+msgid "v"
+msgstr "v"
+
+#: includes/pages/google-sheet-settings.php:256
+msgid "Integration"
+msgstr "集成"
+
+#: includes/pages/google-sheet-settings.php:257
+msgid "Form Feeds"
+msgstr "未找到表单 ID。"
+
+#: includes/pages/google-sheet-settings.php:259
+msgid "Extensions"
+msgstr "扩展"
+
+#: includes/pages/google-sheet-settings.php:349
+msgid "Upgrade to GSheetConnector Pro"
+msgstr "升级至GSheetConnector Pro"
+
+#: includes/pages/google-sheet-settings.php:350
+msgid ""
+"Unlock advanced automation, better control, and powerful syncing tools to "
+"manage your Google Sheets integration more efficiently."
+msgstr ""
+"解锁高级自动化功能、更优控制权和强大的同步工具，更高效地管理您的 Google 表格"
+"集成。"
+
+#: includes/pages/google-sheet-settings.php:351
+msgid "Learn More"
+msgstr "了解更多"
+
+#: includes/pages/gs-fluentform-beta-version.php:26
+msgid "Unlock Beta Version Control"
+msgstr "解锁Beta版本控制"
+
+#: includes/pages/gs-fluentform-beta-version.php:27
+msgid "Test upcoming features before official release"
+msgstr "在正式发布前测试即将推出的功能"
+
+#: includes/pages/gs-fluentform-beta-version.php:34
+msgid "Early Access"
+msgstr "抢先体验"
+
+#: includes/pages/gs-fluentform-beta-version.php:37
+msgid "Get updates before public release"
+msgstr "在公开发布前获取更新"
+
+#: includes/pages/gs-fluentform-beta-version.php:38
+msgid "Test new features in advance"
+msgstr "提前测试新功能"
+
+#: includes/pages/gs-fluentform-beta-version.php:39
+msgid "Try improvements early"
+msgstr "尽早尝试改进"
+
+#: includes/pages/gs-fluentform-beta-version.php:40
+msgid "Stay ahead with new changes"
+msgstr "把握新变化，保持领先"
+
+#: includes/pages/gs-fluentform-beta-version.php:46
+msgid "Testing Purpose"
+msgstr "测试目的"
+
+#: includes/pages/gs-fluentform-beta-version.php:49
+msgid "Features may still be under testing"
+msgstr "功能可能仍在测试中"
+
+#: includes/pages/gs-fluentform-beta-version.php:50
+msgid "Some options may change later"
+msgstr "某些选项可能会在后期发生变化"
+
+#: includes/pages/gs-fluentform-beta-version.php:51
+msgid "Minor issues may occur"
+msgstr "可能出现小问题"
+
+#: includes/pages/gs-fluentform-beta-version.php:52
+msgid "Used for feedback and improvements"
+msgstr "用于反馈和改进"
+
+#: includes/pages/gs-fluentform-beta-version.php:58
+msgid "Safety Notice"
+msgstr "安全通告"
+
+#: includes/pages/gs-fluentform-beta-version.php:61
+msgid "Recommended for staging sites"
+msgstr "推荐用于 staging 站点"
+
+#: includes/pages/gs-fluentform-beta-version.php:62
+msgid "Avoid enabling on live websites"
+msgstr "避免在正式网站上启用"
+
+#: includes/pages/gs-fluentform-beta-version.php:63
+msgid "Take backup before testing"
+msgstr "测试前请备份"
+
+#: includes/pages/gs-fluentform-beta-version.php:64
+msgid "Disable anytime if needed"
+msgstr "随时可禁用"
+
+#: includes/pages/gs-fluentform-beta-version.php:70
+msgid "Update Control"
+msgstr "更新控制"
+
+#: includes/pages/gs-fluentform-beta-version.php:73
+msgid "Receive beta notifications"
+msgstr "接收测试版通知"
+
+#: includes/pages/gs-fluentform-beta-version.php:74
+msgid "Updates are not installed automatically"
+msgstr "更新不会自动安装"
+
+#: includes/pages/gs-fluentform-beta-version.php:75
+msgid "You control when to update"
+msgstr "您可自主决定更新时机"
+
+#: includes/pages/gs-fluentform-beta-version.php:76
+msgid "Switch on/off anytime"
+msgstr "随时开关"
+
+#: includes/pages/gs-fluentform-beta-version.php:101
+msgid "Beta Program Access"
+msgstr "Beta计划访问权限"
+
+#: includes/pages/gs-fluentform-beta-version.php:103
+msgid ""
+"Get early access to upcoming features and improvements before they are "
+"officially released. Beta versions may include experimental updates and "
+"should be used for testing purposes only."
+msgstr ""
+"抢先体验即将推出的功能和改进，在它们正式发布之前。测试版可能包含实验性更新，"
+"仅供测试用途。"
+
+#: includes/pages/gs-fluentform-beta-version.php:107
+msgid "Enable Beta Updates"
+msgstr "启用测试版更新"
+
+#: includes/pages/gs-fluentform-beta-version.php:110
+msgid ""
+"Receive notifications and access to beta releases. Updates will not be "
+"installed automatically."
+msgstr "接收通知并获取测试版更新。更新不会自动安装。"
+
+#: includes/pages/gs-fluentform-beta-version.php:127
+msgid "Beta Usage Notice"
+msgstr "测试版使用说明"
+
+#: includes/pages/gs-fluentform-beta-version.php:130
+msgid "Beta versions may include unfinished or experimental features"
+msgstr "测试版可能包含未完成或实验性功能"
+
+#: includes/pages/gs-fluentform-beta-version.php:133
+msgid "Some features may change or be removed in future updates"
+msgstr "某些功能可能会在未来的更新中发生变更或被移除。"
+
+#: includes/pages/gs-fluentform-beta-version.php:136
+msgid "Minor bugs or performance issues may occur"
+msgstr "可能出现轻微的错误或性能问题"
+
+#: includes/pages/gs-fluentform-beta-version.php:139
+msgid "We recommend enabling beta only on test or staging sites"
+msgstr "我们建议仅在测试或预发布站点上启用测试版功能。"
+
+#: includes/pages/gs-fluentform-beta-version.php:142
+msgid ""
+"Beta versions are intended for testing purposes. Do not enable on live "
+"production websites without proper backups."
+msgstr ""
+"测试版仅用于测试目的。请勿在未进行适当备份的情况下，在正式生产网站上启用该版"
+"本。"
+
+#: includes/pages/gs-fluentform-beta-version.php:151
+#: includes/pages/gs-fluentform-general-setting.php:59
+#: includes/pages/gs-fluentform-role-setting.php:212
+msgid "Save Settings"
+msgstr "保存设置"
+
+#: includes/pages/gs-fluentform-footer.php:31
+msgid "Please rate"
+msgstr "请评分"
+
+#: includes/pages/gs-fluentform-footer.php:39
+msgid "on"
+msgstr "在"
+
+#: includes/pages/gs-fluentform-footer.php:42
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+#: includes/pages/gs-fluentform-footer.php:45
+msgid "to help us spread the word."
+msgstr "帮助我们传播这个词。"
+
+#: includes/pages/gs-fluentform-footer.php:113
+msgid "Version:"
+msgstr "版本："
+
+#: includes/pages/gs-fluentform-footer.php:142
+msgid "Docs"
+msgstr "文档"
+
+#: includes/pages/gs-fluentform-footer.php:152
+msgid "Plugins"
+msgstr "插件"
+
+#: includes/pages/gs-fluentform-footer.php:162
+msgid "Support"
+msgstr "支持"
+
+#: includes/pages/gs-fluentform-general-setting.php:15
+msgid "Plugin Preferences"
+msgstr "插件首选项"
+
+#: includes/pages/gs-fluentform-general-setting.php:17
+msgid ""
+"Manage how plugin settings and data are handled when the plugin is "
+"uninstalled."
+msgstr "管理插件卸载时插件设置和数据的处理方式。"
+
+#: includes/pages/gs-fluentform-general-setting.php:21
+msgid "Delete Plugin Data on Uninstall"
+msgstr "卸载时删除插件数据"
+
+#: includes/pages/gs-fluentform-general-setting.php:24
+msgid "Removes all plugin data (options, metadata) when the plugin is deleted."
+msgstr "删除插件时清除所有插件数据（选项、元数据）。"
+
+#: includes/pages/gs-fluentform-general-setting.php:44
+msgid "Uninstall Data Notice"
+msgstr "卸载数据通知"
+
+#: includes/pages/gs-fluentform-general-setting.php:47
+msgid "Enable this option only if you want a complete cleanup"
+msgstr "仅当您需要彻底清理时才启用此选项"
+
+#: includes/pages/gs-fluentform-general-setting.php:48
+msgid "All plugin settings and data will be permanently removed"
+msgstr "所有插件设置和数据都将被永久删除"
+
+#: includes/pages/gs-fluentform-general-setting.php:49
+msgid "Incorrect settings can delete all sensitive form and user data"
+msgstr "错误设置可能导致所有敏感表单和用户数据被删除"
+
+#: includes/pages/gs-fluentform-role-setting.php:88
+msgid "Permission Not Allowed"
+msgstr "权限未获允许"
+
+#: includes/pages/gs-fluentform-role-setting.php:118
+msgid "Unlock Role-Based Access Control"
+msgstr "启用基于角色的访问控制"
+
+#: includes/pages/gs-fluentform-role-setting.php:126
+#: includes/pages/gs-fluentform-sheet-setting.php:75
+msgid "Role Permissions"
+msgstr "角色权限"
+
+#: includes/pages/gs-fluentform-role-setting.php:129
+msgid "Allow specific WordPress roles"
+msgstr "允许特定的WordPress角色"
+
+#: includes/pages/gs-fluentform-role-setting.php:130
+msgid "Enable/disable integration access"
+msgstr "谷歌访问代码："
+
+#: includes/pages/gs-fluentform-role-setting.php:131
+msgid "Control form feed visibility"
+msgstr "控制换页符可见性"
+
+#: includes/pages/gs-fluentform-role-setting.php:132
+msgid "Restrict settings management"
+msgstr "限制设置管理"
+
+#: includes/pages/gs-fluentform-role-setting.php:138
+msgid "Security Control"
+msgstr "安全控制"
+
+#: includes/pages/gs-fluentform-role-setting.php:141
+msgid "Prevent unauthorized changes"
+msgstr "防止未经授权的更改"
+
+#: includes/pages/gs-fluentform-role-setting.php:142
+msgid "Secure Google Sheet credentials"
+msgstr "保护 Google 表格凭据"
+
+#: includes/pages/gs-fluentform-role-setting.php:143
+msgid "Role-based configuration control"
+msgstr "基于角色的配置控制"
+
+#: includes/pages/gs-fluentform-role-setting.php:144
+msgid "Protect integration settings"
+msgstr "保护集成设置"
+
+#: includes/pages/gs-fluentform-role-setting.php:150
+msgid "Management Benefits"
+msgstr "管理效益"
+
+#: includes/pages/gs-fluentform-role-setting.php:153
+msgid "Grant access to trusted editors"
+msgstr "授予以下权限："
+
+#: includes/pages/gs-fluentform-role-setting.php:154
+msgid "Hide settings from subscribers"
+msgstr "向订阅者隐藏设置"
+
+#: includes/pages/gs-fluentform-role-setting.php:155
+msgid "Team-based permission structure"
+msgstr "团队式权限架构"
+
+#: includes/pages/gs-fluentform-role-setting.php:156
+msgid "Improved dashboard security"
+msgstr "增强的仪表板安全性"
+
+#: includes/pages/gs-fluentform-role-setting.php:162
+msgid "Audit & Monitoring"
+msgstr "审计与监控"
+
+#: includes/pages/gs-fluentform-role-setting.php:165
+msgid "Track role-based changes"
+msgstr "追踪基于角色的变更"
+
+#: includes/pages/gs-fluentform-role-setting.php:166
+msgid "Monitor integration access"
+msgstr "监控集成访问"
+
+#: includes/pages/gs-fluentform-role-setting.php:167
+msgid "Review permission updates"
+msgstr "审核权限更新"
+
+#: includes/pages/gs-fluentform-role-setting.php:168
+msgid "Maintain admin accountability"
+msgstr "保持行政问责制"
+
+#: includes/pages/gs-fluentform-role-setting.php:189
+msgid "Access Control"
+msgstr "访问控制"
+
+#: includes/pages/gs-fluentform-role-setting.php:190
+msgid ""
+"Control which user roles are allowed to access and manage the Google Sheets "
+"integration for your forms."
+msgstr "控制哪些用户角色可以访问和管理您表单的 Google 表格集成。"
+
+#: includes/pages/gs-fluentform-role-setting.php:200
+msgid "Permission Guidelines"
+msgstr "权限指南"
+
+#: includes/pages/gs-fluentform-role-setting.php:202
+msgid "Grant access only to users you trust"
+msgstr "仅向您信任的用户授予访问权限"
+
+#: includes/pages/gs-fluentform-role-setting.php:203
+msgid "Editors can manage and modify integrations"
+msgstr "编辑人员可以管理和修改集成。"
+
+#: includes/pages/gs-fluentform-role-setting.php:204
+#, fuzzy
+#| msgid "Review permission updates"
+msgid "Review role permissions on a regular basis"
+msgstr "审核权限更新"
+
+#: includes/pages/gs-fluentform-role-setting.php:205
+msgid "Do not allow access to subscribers"
+msgstr ""
+
+#: includes/pages/gs-fluentform-sheet-setting.php:74
+msgid "General Settings"
+msgstr "常规设置"
+
+#: includes/pages/gs-fluentform-sheet-setting.php:76
+msgid "Version Control"
+msgstr "启用 Beta 版本"
+
+#: includes/pages/gs-fluentform-sheet-setting.php:77
+msgid "System Status"
+msgstr "系统状态"
+
+#: includes/pages/gs-fluentform-sheet-setting.php:115
+msgid "Need more support? We’re here to help."
+msgstr "需要更多支持？我们随时为您提供帮助。"
+
+#: includes/pages/gs-fluentform-sheet-setting.php:118
+msgid ""
+"Our support team is ready to assist you with setup, troubleshooting, and "
+"advanced configuration."
+msgstr "我们的支持团队随时准备为您提供设置、故障排除和高级配置方面的协助。"
+
+#: includes/pages/gs-fluentform-sheet-setting.php:130
+msgid "Submit Support Ticket"
+msgstr "提交工单"
+
+#: includes/pages/gs-fluentform-system-info.php:9
+msgid "You do not have permission to access this page."
+msgstr "您没有权限访问此页面。"
+
+#: includes/pages/gs-fluentform-system-info.php:17
+msgid "System Information"
+msgstr "系统信息"
+
+#: includes/pages/gs-fluentform-system-info.php:18
+msgid ""
+"View detailed information about your plugin, server, and WordPress setup for "
+"troubleshooting and support.\n"
+msgstr ""
+"查看有关插件、服务器和WordPress设置的详细信息，以便进行故障排除和技术支持。\n"
+
+#: includes/pages/gs-fluentform-system-info.php:25
+msgid "Copy System Info"
+msgstr "复制系统信息"
+
+#: includes/pages/gs-fluentform-system-info.php:37
+msgid "Error Log"
+msgstr "错误日志"
+
+#: includes/pages/gs-fluentform-system-info.php:58
+msgid "copied successfully"
+msgstr "复制成功"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:39
+msgid "Google Sheets Integration for Fluent Forms"
+msgstr "没有 Avada Forms 与 Google Sheets 连接。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:48
+msgid "Choose Google API Setting"
+msgstr "选择 Google API 设置"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:55
+msgid "Manual Client/Secret Key (Use Your Google API Configuration)"
+msgstr "手动客户端/密钥（使用您的 Google API 配置）"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:58
+msgid "Service Account (Recommended)"
+msgstr "服务帐户（推荐）"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:62
+msgid "Select how Fluent Forms should authenticate with Google Sheets."
+msgstr "选择Fluent Forms应如何与Google表格进行身份验证。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:84
+msgid "Automatic Google Sheets Integration"
+msgstr "自动谷歌表格集成"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:85
+msgid "Auto Setup"
+msgstr "自动设置"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:88
+msgid ""
+"Automatically connect Fluent Forms with Google Sheets using built-in API "
+"setup. By authorizing your Google account, the plugin will handle API setup "
+"and authentication automatically, enabling seamless form data sync. Learn "
+"more in the documentation"
+msgstr ""
+"通过内置API设置，自动将Fluent Forms与Google表格连接。授权您的Google账户后，插"
+"件将自动完成API设置和身份验证，实现表单数据的无缝同步。更多详情请参阅文档。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:90
+msgid "click here"
+msgstr "点击这里"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:97
+msgid "Authenticate with Your Google Account"
+msgstr "使用您的 Google 账户进行身份验证"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:104
+msgid "Click on the <strong>Sign in with Google</strong> button."
+msgstr "点击<strong>“使用 Google 登录</strong>”按钮。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:110
+msgid "Log in using your Google account."
+msgstr "使用您的 Google 帐户登录。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:114
+msgid "Select the Google account where your Sheets are stored."
+msgstr "选择存储您的电子表格的 Google 账户。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:118
+msgid "Grant access to:"
+msgstr "授予访问权限："
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:121
+msgid "Google Drive"
+msgstr "谷歌云盘"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:124
+msgid "Google Sheets"
+msgstr "Google表格"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:132
+msgid "Click <strong>Allow</strong> to finish authorization."
+msgstr "点击<strong>允许</strong>以完成授权。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:138
+msgid "Save the authentication code if prompted."
+msgstr "如果系统提示，请保存验证码。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:143
+msgid ""
+"This allows the plugin to securely sync your form data with Google Sheets."
+msgstr "这使得插件能够安全地将您的表单数据与Google表格同步。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:153
+msgid ""
+"Google Drive and Google Sheets permissions are not granted. Please "
+"deactivate and re-authorize with full permissions."
+msgstr ""
+"Google云端硬盘和Google表格的权限尚未授予。请停用并重新授权以获取完整权限。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:173
+msgid "Connected Google Account"
+msgstr "关联的Google帐户"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:181
+msgid "Connected"
+msgstr "已连接"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:190
+msgid "Connect Your Google Account"
+msgstr "连接您的 Google 账户"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:191
+msgid ""
+"Securely link your Google account to start syncing form entries "
+"automatically."
+msgstr "安全地关联您的Google账户，即可自动同步表单提交内容。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:199
+#: includes/pages/integration/class-fluentform-integration-settings.php:201
+#: includes/pages/integration/class-fluentform-integration-settings.php:380
+msgid "Sign in with Google"
+msgstr "点击使用 Google 按钮登录"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:210
+msgid "Client Token"
+msgstr "客户端令牌"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:238
+msgid ""
+"Something went wrong! It looks you have not given the permission of Google "
+"Drive and Google Sheets from your google account.Please Deactivate Auth and "
+"Re-Authenticate again with the permissions."
+msgstr ""
+"出了点问题！您似乎尚未从您的 Google 帐户授予 G​​oogle 云端硬盘和 Google 表格的"
+"权限。请停用身份验证，然后使用所需权限重新进行身份验证。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:277
+msgid ""
+"We do not store any of the data from your Google account on our servers, "
+"everything is processed & stored on your server. We take your privacy "
+"extremely seriously and ensure it is never misused. Learn more in the "
+"documentation"
+msgstr ""
+"我们不会在服务器上存储您Google账户的任何数据，所有数据均在您的服务器上处理和"
+"存储。我们高度重视您的隐私，确保其绝不被滥用。更多详情请参阅文档。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:279
+msgid "click here."
+msgstr "点击这里。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:292
+msgid "Connection Status & Next Steps"
+msgstr "连接状态与后续步骤"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:298
+msgid ""
+"Your Google account has been successfully connected. You are now ready to "
+"sync your form submissions with Google Sheets securely and automatically."
+msgstr ""
+"您的 Google 账户已成功连接。现在，您可以安全且自动地将表单提交内容同步到 "
+"Google 表格。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:310
+msgid "Create New Feed"
+msgstr "创建新Feed"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:317
+msgid "Select Google Spreadsheet"
+msgstr "选择 Google 电子表格"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:324
+msgid "Add Labels in Sheet Headers Manually"
+msgstr "在表格标题中手动添加标签"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:331
+msgid "Enable Fields to Sync"
+msgstr "启用字段同步"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:338
+msgid "Customize the Headers Appearance"
+msgstr "自定义页眉外观"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:345
+msgid "Use Sync Settings (Past Entries)"
+msgstr "使用同步设置（历史条目）"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:350
+msgid "Upgrade to unlock"
+msgstr "升级以解锁"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:363
+msgid "Connection Guide"
+msgstr "连接指南"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:364
+msgid "Step-by-Step"
+msgstr "逐步操作"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:366
+msgid ""
+"Follow these steps to connect your Google account and start syncing your "
+"form data with Google Sheets."
+msgstr "请按照以下步骤连接您的 Google 账户，开始将表单数据与 Google 表格同步。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:373
+msgid "Step-1 Connect Your Google Account"
+msgstr "步骤1：连接您的Google账户"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:374
+msgid ""
+"Sign in with your Google account to start the automatic Google Sheets "
+"integration."
+msgstr "使用您的 Google 账户登录，即可开始自动集成 Google 表格。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:388
+msgid "Step-2 Choose Google Account"
+msgstr "步骤2 选择Google账户"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:388
+msgid "Choose the Google account where your Sheets are stored."
+msgstr "选择存储您的表格的 Google 账户。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:394
+#: includes/pages/integration/class-fluentform-integration-settings.php:405
+#: includes/pages/integration/class-fluentform-integration-settings.php:418
+#: includes/pages/integration/class-fluentform-integration-settings.php:431
+#: includes/pages/integration/class-fluentform-integration-settings.php:445
+msgid "check our detailed guideline"
+msgstr "查看我们的详细指南"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:399
+msgid "Step-3 Review Access Information"
+msgstr "步骤3 审核访问信息"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:399
+msgid "Google will show what information the plugin can access."
+msgstr "谷歌将显示该插件可访问的信息。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:412
+msgid "Step-4 Grant Required Permissions"
+msgstr "步骤4：授予所需权限"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:412
+msgid "Allow required permissions for Google Sheets and Drive access."
+msgstr "为访问 Google 表格和云端硬盘授予所需权限。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:425
+msgid "Step-5 Save Authentication Code"
+msgstr "步骤5 保存验证码"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:425
+msgid "Save the authentication code to complete the Google account connection."
+msgstr "保存验证码以完成Google账户连接。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:439
+msgid "Step-6 Integration Completed"
+msgstr "步骤6：集成完成"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:439
+msgid "Your Google account is now successfully connected."
+msgstr "您的 Google 账户现已成功连接。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:475
+msgid "Manual Google Sheets Integration"
+msgstr "手动集成 Google 表格"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:476
+msgid ""
+"Connect Fluent Forms to Google Sheets using your own Google Cloud project.\n"
+"                        Ideal for advanced users who need full API control, "
+"custom OAuth setup,\n"
+"                        and independent credential management."
+msgstr ""
+"通过您自己的 Google 云项目将 Fluent Forms 连接到 Google 表格。此方案专为需要"
+"完整 API 控制、自定义 OAuth 设置和独立凭据管理的高级用户设计。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:493
+msgid "Custom API Credentials"
+msgstr "自定义 API 凭据"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:494
+msgid ""
+"Connect using your own Google Cloud Client ID and Client Secret for full "
+"authentication control."
+msgstr ""
+"使用您自己的 Google Cloud 客户端 ID 和客户端密钥进行连接，以实现完整的身份验"
+"证控制。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:507
+msgid "Secure Authentication"
+msgstr "安全认证"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:508
+msgid ""
+"Authenticate directly with Google using a secure Authentication flow without "
+"third-party dependency."
+msgstr "通过安全的身份验证流程直接与Google进行身份验证，无需依赖第三方服务。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:523
+msgid "Advanced Configuration"
+msgstr "高级配置"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:524
+msgid ""
+"Set custom Redirect URIs, manage scopes, and configure API settings based on "
+"your project needs."
+msgstr "根据项目需求设置自定义重定向URI、管理权限范围并配置API设置。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:538
+msgid "Priority Technical Support"
+msgstr "优先技术支持"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:539
+msgid ""
+"Get fast assistance from our expert team for setup, troubleshooting, and "
+"optimization."
+msgstr "立即联系我们的专家团队，获取快速的设置、故障排除和优化支持。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:548
+#: includes/pages/integration/class-fluentform-integration-settings.php:646
+msgid "View Pro Features"
+msgstr "查看专业版功能"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:564
+msgid "Service Account Google Sheets Integration"
+msgstr "服务账户 Google 表格集成"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:565
+msgid ""
+"Securely connect Fluent Forms to Google Sheets using a Google Cloud Service "
+"Account JSON key. Ideal for automated server-to-server syncing without "
+"requiring manual Google login."
+msgstr ""
+"通过Google云服务账户JSON密钥安全连接Fluent Forms与Google表格。适用于无需手动"
+"登录Google账户的自动化服务器间同步。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:583
+msgid "Secure JSON Authentication"
+msgstr "安全JSON认证"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:584
+msgid ""
+"Authenticate using a secure Google Cloud JSON key file for direct and "
+"encrypted communication with Google Sheets."
+msgstr ""
+"使用安全的 Google Cloud JSON 密钥文件进行身份验证，以实现与 Google 表格的直接"
+"加密通信。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:600
+msgid "No Authentication Login Required"
+msgstr "无需身份验证即可登录"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:601
+msgid ""
+"Enable automatic background syncing without requiring Google account sign-in "
+"during setup."
+msgstr "启用自动后台同步功能，设置时无需登录Google账户。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:618
+msgid "Direct Spreadsheet Access"
+msgstr "直接电子表格访问"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:619
+msgid ""
+"Share your Google Sheet with the service account email to enable automatic "
+"data transfer."
+msgstr "请将您的 Google 表格共享给服务账户邮箱，以启用自动数据传输功能。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:636
+msgid "Production-Ready & Reliable"
+msgstr "生产就绪且可靠"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:637
+msgid ""
+"Built for stable, uninterrupted syncing in professional and high-traffic "
+"environments."
+msgstr "专为专业及高流量环境设计，实现稳定、无中断的同步。"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:663
+msgid "Deactivate Integration"
+msgstr "停用集成"
+
+#: includes/pages/integration/class-fluentform-integration-settings.php:664
+msgid ""
+"Are you sure you want to deactivate Google Sheets integration?\n"
+"            This will stop syncing your form entries."
+msgstr "您确定要停用 Google 表格集成吗？此操作将停止同步表单条目。"
+
+#. Plugin URI of the plugin/theme
+msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+msgstr ""
+"https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+
+#. Description of the plugin/theme
+msgid "Send your Fluent Forms data to your Google Sheets."
+msgstr "将您的Fluent Forms数据发送到Google表格。"
+
+#. Author of the plugin/theme
+msgid "GSheetConnector"
+msgstr "GSheetConnector"
+
+#. Author URI of the plugin/theme
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"
+
+#~ msgid "display"
+#~ msgstr "显示"
