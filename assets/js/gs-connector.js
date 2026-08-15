@@ -78,7 +78,7 @@ jQuery(document).ready(function () {
           jQuery(".gscfff-fetch-load").removeClass("loading");
 
           if (response.success) {
-            // ✅ SUCCESS MESSAGE SHOW
+            //  SUCCESS MESSAGE SHOW
             jQuery(".feed-success-message").html(response.data).fadeIn(200);
 
             // Reset fields
@@ -90,7 +90,6 @@ jQuery(document).ready(function () {
               location.reload();
             }, 1000);
           } else {
-            // ❌ ERROR MESSAGE SHOW
             jQuery(".feed-error-message").html(response.data).fadeIn(200);
 
             setTimeout(function () {
@@ -234,13 +233,12 @@ jQuery(document).ready(function ($) {
     const feedId = this.id.replace("gscfff_fluentform_status_", "");
     const isChecked = this.checked;
 
-    const $row = $("#feed-" + feedId);
+    const $gscfff_row = $("#feed-" + feedId);
 
-    // 🔥 Correct class toggle
     if (isChecked) {
-      $row.removeClass("gscfffrow-disabled");
+      $gscfff_row.removeClass("gscfffrow-disabled");
     } else {
-      $row.addClass("gscfffrow-disabled");
+      $gscfff_row.addClass("gscfffrow-disabled");
     }
 
     // AJAX Save
@@ -270,7 +268,6 @@ jQuery(document).ready(function ($) {
     let allFilled = true;
 
     $inputs.forEach(function ($input) {
-      // ✅ Skip if input does not exist
       if (!$input.length) {
         return;
       }
@@ -342,9 +339,9 @@ jQuery(document).ready(function ($) {
   });
 });
 jQuery(document).ready(function ($) {
-  // Open popup instead of alert
   $(document).on("click", "#deactivate-log", function (e) {
     e.preventDefault();
+
     $("#gscfff-confirm-deactive-popup-free").removeClass("d-none");
   });
 
@@ -392,101 +389,19 @@ jQuery(document).ready(function ($) {
     });
   });
 });
-jQuery(document).ready(function ($) {
-  const noticeKey = "gscfff_notice_hidden_until";
-  const oneDay = 24 * 60 * 60 * 1000;
-  //  const oneDay = 2 * 60 * 1000;
 
-  // ❌ Close click ONLY
-  $("#pro-dismiss-header-notice").on("click", function () {
-    const now = new Date().getTime();
-
-    // Hide notice
-    $("#pro-notice-bar").slideUp(200);
-
-    // Save hide time for 1 day
-    localStorage.setItem(noticeKey, now + oneDay);
-  });
-
-  // ⏳ On page load: check if 1 day passed
-  const hideUntil = localStorage.getItem(noticeKey);
-  const now = new Date().getTime();
-
-  if (hideUntil && now < hideUntil) {
-    $("#pro-notice-bar").hide();
-  }
-
-  function gscfffHandleResetResponse(response) {
-    var $success = jQuery(".feed-success-message");
-    var $error = jQuery(".feed-error-message");
-
-    // Hide both first
-    $success.addClass("d-none").text("");
-    $error.addClass("d-none").text("");
-
-    if (!response || !response.success) {
-      $error.removeClass("d-none").text("Reset failed");
-
-      return;
-    }
-
-    $success.removeClass("d-none").text("Feed reset successfully");
-
-    setTimeout(function () {
-      location.reload();
-    }, 2000);
-  }
-  jQuery(document).on("click", "#execute-reset-free", function (e) {
-    e.preventDefault();
-
-    var $loader = jQuery(".loading-sign-reset");
-    var $success = jQuery(".gsc-success");
-    var $error = jQuery(".gsc-error");
-
-    // Hide old messages
-    $success.addClass("d-none");
-    $error.addClass("d-none");
-
-    // 👉 Add loading class
-    $loader.addClass("loading");
-
-    let data = {
-      action: "gscfff_reset_feed",
-      security: jQuery("#gscfff-ajax-nonce").val(),
-      feed_id: jQuery("#feed-id").val(),
-      form_id: jQuery("#form-id").val(),
-    };
-
-    jQuery.post(ajaxurl, data, function (response) {
-      gscfffHandleResetResponse(response);
-    });
-  });
-  // jQuery(document).on("click", "#execute-reset-free", function (e) {
-  //   e.preventDefault();
-
-  //   let data = {
-  //     action: "gscfff_reset_feed",
-  //     security: jQuery("#gscfff-ajax-nonce").val(), // ✅ nonce
-  //     feed_id: jQuery("#feed-id").val(),
-  //     form_id: jQuery("#form-id").val(),
-  //   };
-
-  //   jQuery.post(ajaxurl, data, function (response) {
-  //     gscfffHandleResetResponse(response);
-  //   });
-  // });
-});
 document.addEventListener("DOMContentLoaded", function () {
   // ======================
   // ADD BADGE (only if value exists)
   // ======================
-  var el = document.querySelector(".selected-method");
+  var el = document.querySelector(".gsff-free .selected-method");
 
   if (el && el.dataset.value && el.dataset.value.trim() !== "") {
     var badgeText = el.dataset.value.trim();
+    var getvalue = el.getAttribute("data-value");
 
     document
-      .querySelectorAll(".nav-tab-wrapper .nav-tab")
+      .querySelectorAll(".gsff-free .nav-tab-wrapper .nav-tab")
       .forEach(function (tab) {
         var href = tab.getAttribute("href") || "";
 
@@ -496,82 +411,22 @@ document.addEventListener("DOMContentLoaded", function () {
           // prevent duplicate badge
           if (tab.querySelector(".gscfff-selected-badge")) return;
 
-          var badge = document.createElement("div");
-          badge.className = "gscfff-selected-badge"; // ✅ IMPORTANT
-          badge.textContent = badgeText;
+          if (getvalue == "Auth Required") {
+            var badge = document.createElement("div");
+            badge.className = "gsff-free-selected-authrequired-badge";
+            badge.textContent = badgeText;
+          } else {
+            var badge = document.createElement("div");
+            badge.className = "gscfff-selected-badge";
+            badge.textContent = badgeText;
+          }
 
           tab.appendChild(badge);
         }
       });
   }
 });
-jQuery(document).ready(function ($) {
-  const $checkbox = $("#gscfff_fluentform_uninstall_settings_free");
-  const $saveBtn = $(".uninstall-settings-save-free");
-  const $msg = $("#gscfff-uninstall-msg-free");
-  const $loader = $(".loading-uninstall-free");
 
-  // Page load → disable button
-  $saveBtn.prop("disabled", true).addClass("common-disable");
-
-  // Enable button when toggle changes
-  $checkbox.on("change", function () {
-    $saveBtn.prop("disabled", false).removeClass("common-disable");
-  });
-
-  // Save click
-  $saveBtn.on("click", function (e) {
-    e.preventDefault();
-
-    var isChecked = $checkbox.is(":checked");
-
-    $.ajax({
-      url: ajaxurl,
-      type: "POST",
-      dataType: "json",
-      data: {
-        action: "gscfff_save_uninstall_settings_ajax_free",
-        uninstall_setting: isChecked ? 1 : 0,
-        security: $("#gscfff-fluentform-setting-ajax-nonce").val(),
-      },
-
-      beforeSend: function () {
-        // 🔥 Loader ON
-        $loader.addClass("loading");
-
-        $saveBtn.prop("disabled", true).addClass("common-disable");
-      },
-
-      success: function (response) {
-        if (!response.success) return;
-
-        $msg.removeClass("gsc-success gsc-error d-none");
-
-        $msg
-          .addClass("gsc-success")
-          .text("Plugin preferences updated successfully");
-
-        setTimeout(function () {
-          $msg.addClass("d-none").text("");
-        }, 2000);
-      },
-
-      error: function () {
-        $msg
-          .removeClass("d-none")
-          .addClass("gsc-error")
-          .text("Something went wrong");
-
-        $saveBtn.prop("disabled", false).removeClass("common-disable");
-      },
-
-      complete: function () {
-        // 🔥 Loader OFF (always run)
-        $loader.removeClass("loading");
-      },
-    });
-  });
-});
 document.addEventListener("DOMContentLoaded", function () {
   const copyBtn = document.getElementById("gsc-copy-logs");
   const msgDiv = document.querySelector(".gsc-copy-msg");
@@ -601,7 +456,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const code = (cols[2].innerText || "").trim();
       const message = (cols[3].innerText || "").trim();
 
-      // 🔥 Proper details extraction
+      //  Proper details extraction
       const detailsCell = cols[4];
       const details = detailsCell.querySelector("pre")
         ? detailsCell.querySelector("pre").innerText.trim()
@@ -653,67 +508,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-/* Select box JS Mitesh */
-document.addEventListener("DOMContentLoaded", function () {
-  // ONLY select with class "gsc-select"
-  document.querySelectorAll("select.gsc-select").forEach((select) => {
-    // skip already processed
-    if (select.classList.contains("auto-processed")) return;
-    select.classList.add("auto-processed");
-
-    // hide original select
-    select.style.display = "none";
-
-    const wrapper = document.createElement("div");
-    wrapper.className = "auto-select";
-
-    const display = document.createElement("div");
-    display.className = "auto-select-display";
-    display.innerText = select.options[select.selectedIndex]?.text || "Select";
-
-    const optionsBox = document.createElement("div");
-    optionsBox.className = "auto-select-options";
-
-    [...select.options].forEach((opt, index) => {
-      const item = document.createElement("div");
-      item.className = "auto-select-option";
-      item.innerText = opt.text;
-
-      item.addEventListener("click", () => {
-        select.selectedIndex = index;
-        display.innerText = opt.text;
-        optionsBox.style.display = "none";
-
-        // trigger change event (WordPress + plugins compatible)
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-      });
-
-      optionsBox.appendChild(item);
-    });
-
-    display.addEventListener("click", (e) => {
-      e.stopPropagation();
-      optionsBox.style.display =
-        optionsBox.style.display === "block" ? "none" : "block";
-    });
-
-    wrapper.appendChild(display);
-    wrapper.appendChild(optionsBox);
-
-    // insert before select & move select inside
-    select.parentNode.insertBefore(wrapper, select);
-    wrapper.appendChild(select);
-  });
-
-  // close dropdown on outside click
-  document.addEventListener("click", function (e) {
-    document.querySelectorAll(".auto-select-options").forEach((box) => {
-      if (!box.parentElement.contains(e.target)) {
-        box.style.display = "none";
-      }
-    });
-  });
-});
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".gsc-slider-wrapper").forEach(function (wrapper) {
     const slider = wrapper.querySelector(".gsc-slider");
@@ -746,4 +540,250 @@ jQuery(document).ready(function ($) {
     }
   }
   checkTableEmpty();
+  /* =========================
+     AUTO MOVE TO STEP 4
+  ========================== */
+});
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".gsc-slider-wrapper").forEach(function (wrapper) {
+    const slider = wrapper.querySelector(".gsc-slider");
+    const slides = wrapper.querySelectorAll(".gsc-slide");
+    const prevBtn = wrapper.querySelector(".gsc-nav.prev");
+    const nextBtn = wrapper.querySelector(".gsc-nav.next");
+
+    let current = 0;
+
+    function updateSlider() {
+      slider.style.transform = "translateX(" + -current * 100 + "%)";
+    }
+
+    nextBtn?.addEventListener("click", function () {
+      current = (current + 1) % slides.length;
+      updateSlider();
+    });
+
+    prevBtn?.addEventListener("click", function () {
+      current = (current - 1 + slides.length) % slides.length;
+      updateSlider();
+    });
+
+    //  attach function
+    wrapper.goToSlide = function (index) {
+      current = index;
+      updateSlider();
+    };
+  });
+  setTimeout(function () {
+    const errorBox = document.querySelector(".gscfff-free-permission-error");
+    const sliderWrapper = document.querySelector(
+      ".gscfff-free-connection-guide-slider",
+    );
+
+    if (!errorBox || !sliderWrapper) {
+      return;
+    }
+
+    const slides = sliderWrapper.querySelectorAll(".gsc-slide");
+    const totalSlides = slides.length;
+
+    if (!totalSlides) {
+      return;
+    }
+
+    // Hide all slides, show Step-4 (index 3)
+    slides.forEach(function (slide, i) {
+      slide.style.display = i === 3 ? "block" : "none";
+    });
+
+    // Scroll to slider
+    sliderWrapper.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  }, 800);
+});
+jQuery(document).ready(function ($) {
+  var track = $(".notification-gsc-slider-track");
+  var slides = track.find(".notification-gsc-slide");
+  var totalSlides = slides.length;
+
+  if (totalSlides === 0) return;
+
+  slides.hide().first().show();
+
+  if (totalSlides <= 1) {
+    $(".notification-gsc-slider-arrows").hide();
+  } else {
+    $(".notification-gsc-slider-arrows").show();
+  }
+
+  // Next/Prev arrows
+  $(document).on("click", ".notification-gsc-slider-btn.next", function () {
+    var current = track.find(".notification-gsc-slide:visible");
+    var idx = slides.index(current);
+    var nextIdx = idx + 1 >= totalSlides ? 0 : idx + 1;
+    current.hide();
+    slides.eq(nextIdx).show();
+  });
+
+  $(document).on("click", ".notification-gsc-slider-btn.prev", function () {
+    var current = track.find(".notification-gsc-slide:visible");
+    var idx = slides.index(current);
+    var prevIdx = idx - 1 < 0 ? totalSlides - 1 : idx - 1;
+    current.hide();
+    slides.eq(prevIdx).show();
+  });
+
+  function showNextSlide(currentSlide) {
+    var remaining = track.find(".notification-gsc-slide");
+    var currentIndex = remaining.index(currentSlide);
+
+    currentSlide.remove();
+
+    remaining = track.find(".notification-gsc-slide");
+    totalSlides = remaining.length;
+
+    if (totalSlides === 0) {
+      $(".notification-gsc-notice-slider").hide();
+      return;
+    }
+
+    if (totalSlides <= 1) {
+      $(".notification-gsc-slider-arrows").hide();
+    }
+
+    var nextIndex = currentIndex >= totalSlides ? 0 : currentIndex;
+    remaining.hide().eq(nextIndex).show();
+  }
+
+  // Dismiss
+  $(document).on("click", ".gsc-upgrade-close, .gsc-dismiss-btn", function () {
+    var key = $(this).data("key");
+    var currentSlide = $(this).closest(".notification-gsc-slide");
+
+    $.post(
+      ajaxurl,
+      {
+        action: "gscfff_dismiss_notice",
+        key: key,
+        security: $("#gscff-ajax-nonce").val(),
+      },
+      function () {
+        showNextSlide(currentSlide);
+      },
+    );
+  });
+
+  // Snooze
+  $(document).on("click", ".gsc-btn-later", function () {
+    var key = $(this).data("key");
+    var currentSlide = $(this).closest(".notification-gsc-slide");
+
+    $.post(
+      ajaxurl,
+      {
+        action: "gscfff_snooze_notice",
+        key: key,
+        security: $("#gscff-ajax-nonce").val(),
+      },
+      function () {
+        showNextSlide(currentSlide);
+      },
+    );
+  });
+});
+jQuery(document).ready(function ($) {
+  $(".gsff-free #pro-dismiss-header-notice").on("click", function () {
+    $(".gsff-free #pro-notice-bar").slideUp(200);
+
+    $.post(ajaxurl, {
+      action: "gscfff_dismiss_header_notice",
+      security: $("#gscff-ajax-nonce").val(),
+    });
+  });
+});
+jQuery(function ($) {
+  function gscfffLoadFeedPage(page) {
+    var data = {
+      action: "gscfff_paginate_feed_list",
+      paged: page,
+      security: $("#gscfff-ajax-nonce-pagination").val(),
+    };
+
+    $("#gscfff-feed-table-body").css("opacity", "0.5");
+
+    $.post(ajaxurl, data, function (res) {
+      $("#gscfff-feed-table-body").css("opacity", "1");
+
+      if (res.success) {
+        $("#gscfff-feed-table-body").html(res.data.rows_html);
+        $("#gscfff-pagination-wrap").html(res.data.pagination_html);
+        $("#gscfff-feed-table").attr("data-page", page);
+      } else {
+        $("#gscfff-feed-table-body").html(
+          "<tr><td colspan='3'>" +
+            (res.data && res.data.error
+              ? res.data.error
+              : "Error loading feeds") +
+            "</td></tr>",
+        );
+      }
+    });
+  }
+
+  // Load first page on page load
+  gscfffLoadFeedPage(1);
+  $(document).on("click", ".gscfff-page-link", function () {
+    var page = $(this).data("page");
+    gscfffLoadFeedPage(page);
+  });
+});
+jQuery(document).on("click", "#gscfff-clear-logs-btn", function (e) {
+  e.preventDefault();
+
+  jQuery
+    .ajax({
+      url: ajaxurl,
+      type: "POST",
+      data: {
+        action: "gsff_clear_logs",
+        security: jQuery("#gscfff-ajax-nonce").val(),
+      },
+    })
+    .done(function (response) {
+      if (response && response.success) {
+        location.reload();
+        return;
+      }
+    });
+});
+document.addEventListener("DOMContentLoaded", function () {
+  // Check if URL has "code" parameter
+  const code = new URLSearchParams(window.location.search).get("code");
+
+  if (!code) return;
+
+  //  possible targets
+  const selectors = ["#gscfff-code"];
+
+  let target = null;
+
+  //  find which ID exists
+  for (let sel of selectors) {
+    if (document.querySelector(sel)) {
+      target = sel;
+      break;
+    }
+  }
+
+  if (target) {
+    //   set hash (URL update)
+    window.location.hash = target.replace("#", "");
+
+    //   scroll to element
+    document.querySelector(target).scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
 });

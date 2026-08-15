@@ -5,33 +5,38 @@
  */
 jQuery(document).ready(function ($) {
   function copySystemInfo() {
-    const systemInfoContainer = document.querySelector(".info-container");
+    const systemInfoContainer = document.querySelector(".system-statuswc");
     if (!systemInfoContainer) return;
-
-    const systemInfoElements = systemInfoContainer.querySelectorAll(
-      ".info-content h3, .info-content td",
-    );
 
     let systemInfoText = "";
 
-    systemInfoElements.forEach((element) => {
-      const tagName = element.tagName.toLowerCase();
+    // દરેક section (button + table) loop karo
+    const sections = systemInfoContainer.querySelectorAll(".info-button");
 
-      if (tagName === "h3") {
-        systemInfoText += `\n${element.innerText.trim()}\n\n`;
-      }
+    sections.forEach(function (btn) {
+      // Section heading (button text, arrow icon વગર)
+      const heading = btn.cloneNode(true);
+      const arrow = heading.querySelector(".dashicons");
+      if (arrow) arrow.remove();
+      systemInfoText += "\n### " + heading.innerText.trim() + " ###\n";
 
-      if (tagName === "td") {
-        const labelElement = element.previousElementSibling;
-        if (labelElement) {
-          systemInfoText += `${labelElement.innerText.trim()}: ${element.innerText.trim()}\n`;
+      // Next sibling div (info-content)
+      const contentDiv = btn.closest("div").nextElementSibling;
+      if (!contentDiv) return;
+
+      const rows = contentDiv.querySelectorAll("tr");
+      rows.forEach(function (row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length >= 2) {
+          const label = cells[0].innerText.trim();
+          const value = cells[1].innerText.trim();
+          systemInfoText += label + ": " + value + "\n";
         }
-      }
+      });
     });
 
     systemInfoText = systemInfoText.trim();
 
-    // copy (modern + fallback)
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(systemInfoText).then(showSuccessMsg);
     } else {
@@ -39,41 +44,33 @@ jQuery(document).ready(function ($) {
       textarea.value = systemInfoText;
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
-
       document.body.appendChild(textarea);
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
-
       showSuccessMsg();
     }
   }
 
   function showSuccessMsg() {
-    // purana message hatao
     $(".gsc-copy-msg").remove();
 
     const msgDiv = document.createElement("div");
     msgDiv.className = "gsc-copy-msg";
-    msgDiv.innerText = "Copied successfully";
-
-    // 🔹 BUTTON KE NICHE ADD KARO
+    msgDiv.innerText = "Copied successfully!";
     $("#copy-system-info-free").after(msgDiv);
 
-    // auto remove
-    setTimeout(() => {
+    setTimeout(function () {
       $(msgDiv).fadeOut(300, function () {
         $(this).remove();
       });
     }, 3000);
   }
 
-  // button click
   $(document).on("click", "#copy-system-info-free", function () {
     copySystemInfo();
   });
-
-  // 🔹 Ensure first section open on page load
+  //  Ensure first section open on page load
   $("#info-container").show();
 
   function accordionToggle(button, container) {
@@ -232,4 +229,24 @@ jQuery(document).ready(function ($) {
     link.click();
     document.body.removeChild(link);
   });
+  $(document).on(
+    "click",
+    ".gscfff-clear-content-logs, #gsc-clear-logs",
+    function () {
+      var $btn = $(this);
+      var ajaxUrl = window.gsc_vars ? gsc_vars.ajaxurl : ajaxurl;
+      $.post(
+        ajaxUrl,
+        {
+          action: "gscfff_clear_logs",
+          security: $("#gscfff-ajax-nonce").val(),
+        },
+        function (response) {
+          location.reload();
+        },
+      ).fail(function () {
+        location.reload();
+      });
+    },
+  );
 });

@@ -86,14 +86,13 @@
   border-radius: 0 4px 0 0;
 }
 .gsff-free .nav-tab {
-  padding: 2px 15px;
-  width: 100%;
+  padding: 10px 20px;
+  width: auto;
   border: 1px solid #b5bfc9;
   border-right: 0;
   color: #5b646c;
   background: #f0f2f4;
-  font-size: 16px;
-  line-height: 45px;
+  font-size: 15px;
   margin-left: 0;
   margin-bottom: -1px;
 }

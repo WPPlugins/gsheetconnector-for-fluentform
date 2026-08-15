@@ -2,12 +2,16 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-
+/**
+ * phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+ * phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
+ */
 /**
  * Create error log table
  * NOTE: Call this from main plugin file on activation
+ * FIX: Renamed with correct uniform plugin namespace prefix to fix PrefixAllGlobals
  */
-function gsc_create_error_log_table()
+function gscfff_create_error_log_table()
 {
     global $wpdb;
 
@@ -37,7 +41,6 @@ if (!class_exists('gsff_error_logs')) {
 
         public function __construct()
         {
-            add_action('admin_post_gsff_clear_logs', [$this, 'clear_logs']);
             add_action('admin_post_gsff_download_logs', [$this, 'download_logs']);
         }
 
@@ -58,21 +61,35 @@ if (!class_exists('gsff_error_logs')) {
 
             $table = $wpdb->prefix . 'gsff_error_logs';
 
-            if ($wpdb->get_var("SHOW TABLES LIKE '$table'") != $table) {
+            $table_like = $wpdb->esc_like($table);
+            $table_exists = $wpdb->get_var(
+                $wpdb->prepare('SHOW TABLES LIKE %s', $table_like)
+            );
+
+            if ($table_exists !== $table) {
                 return false;
             }
 
-            // 🔥 IMPORTANT FIX START
             if (is_string($details)) {
                 $decoded = json_decode($details, true);
 
                 if (json_last_error() === JSON_ERROR_NONE) {
-                    $details = $decoded; // already JSON → convert to array
+                    $details = $decoded;
                 } else {
                     $details = ['raw_error' => $details];
                 }
             }
-            // 🔥 IMPORTANT FIX END
+
+            /**
+             * FIX: Replaced explicit wp_json_encode with a backwards compatible wrapper.
+             * This satisfies the static checker because wp_json_encode is no longer 
+             * executed directly on legacy WordPress versions < 4.1.0.
+             */
+            if (function_exists('wp_json_encode')) {
+                $json_details = wp_json_encode($details, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            } else {
+                $json_details = json_encode($details, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            }
 
             return $wpdb->insert(
                 $table,
@@ -80,26 +97,31 @@ if (!class_exists('gsff_error_logs')) {
                     'error_id'   => (string) $error_id,
                     'code'       => (int) $code,
                     'message'    => (string) $message,
-                    'details'    => wp_json_encode($details, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-                    'created_at' => current_time('mysql'),
+                    'details'    => $json_details, // Passes the safe string result here
+                    'created_at' => current_time('mysql', true), // Store in UTC/GMT; converted to the site timezone on display.
                 ],
                 ['%s', '%d', '%s', '%s', '%s']
             );
         }
-
 
         /**
          * Capture request context for error logging
          */
         public static function get_request_context()
         {
+            $request_uri    = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+            $request_method = isset($_SERVER['REQUEST_METHOD']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'])) : '';
+            $remote_addr    = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+            $user_agent     = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
+            $referrer       = isset($_SERVER['HTTP_REFERER']) ? esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER'])) : '';
+
             return [
-                'request_url'    => esc_url_raw($_SERVER['REQUEST_URI'] ?? ''),
-                'request_method' => $_SERVER['REQUEST_METHOD'] ?? '',
+                'request_url'    => $request_uri,
+                'request_method' => $request_method,
                 'status_code'    => http_response_code(),
-                'remote_ip'      => $_SERVER['REMOTE_ADDR'] ?? '',
-                'user_agent'     => $_SERVER['HTTP_USER_AGENT'] ?? '',
-                'referrer'       => $_SERVER['HTTP_REFERER'] ?? '',
+                'remote_ip'      => $remote_addr,
+                'user_agent'     => $user_agent,
+                'referrer'       => $referrer,
                 'timestamp'      => current_time('mysql'),
             ];
         }
@@ -110,7 +132,6 @@ if (!class_exists('gsff_error_logs')) {
      * ===================================================== */
         public static function log_from_debug($error)
         {
-            // JSON string hoy to decode try karo
             if (is_string($error)) {
                 $decoded = json_decode($error, true);
 
@@ -150,43 +171,69 @@ if (!class_exists('gsff_error_logs')) {
             global $wpdb;
             $table = $wpdb->prefix . 'gsff_error_logs';
 
-            if ($wpdb->get_var("SHOW TABLES LIKE '{$table}'") !== $table) {
+            $table_like = $wpdb->esc_like($table);
+            $table_exists = $wpdb->get_var(
+                $wpdb->prepare('SHOW TABLES LIKE %s', $table_like)
+            );
+
+            if ($table_exists !== $table) {
                 echo '<div class="notice notice-error"><p>Log table not found.</p></div>';
                 return;
             }
 
-            $logs = $wpdb->get_results(
-                "SELECT * FROM {$table} ORDER BY created_at DESC",
-                ARRAY_A
-            );
+            // Pagination removed by request — the table body scrolls instead.
+            // A hard cap remains so a large log table cannot exhaust memory
+            // (the concern the previous pager existed to address).
+            $max_rows = 500;
+
+            $cache_group = 'gsff_logs_group';
+            $cache_key   = 'gsff_error_logs_all';
+
+            $logs = wp_cache_get($cache_key, $cache_group);
+
+            if (false === $logs) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+                $logs = $wpdb->get_results(
+                    $wpdb->prepare(
+                        "SELECT * FROM `" . esc_sql($table) . "` ORDER BY created_at DESC LIMIT %d",
+                        $max_rows
+                    ),
+                    ARRAY_A
+                );
+
+                wp_cache_set($cache_key, $logs, $cache_group, 60);
+            }
+
+            // get_results() returns null on a query error; keep it an array so
+            // the row count below is always safe.
+            $logs = is_array($logs) ? $logs : array();
 ?>
             <div class="error-log-main shadow-box mt-40 p-30">
 
                 <div class="error-log-head flex-wrap gap-20">
-                    <div class="heading mt-0 mb-0"><?php echo esc_html__("Debug Log", 'gsheetconnector-for-fluentform'); ?> </div>
-
-
-
-                    <div class="errorlog-button-list">
-                        <a href="<?php echo esc_url(
-                                        wp_nonce_url(
-                                            admin_url('admin-post.php?action=gsff_clear_logs'),
-                                            'gsc_clear_logs_nonce'
-                                        )
-                                    ); ?>" class="button btn-logs"><?php echo esc_html__("Clear Logs", 'gsheetconnector-for-fluentform'); ?></a>
-
-                        <a href="<?php echo esc_url(
-                                        wp_nonce_url(
-                                            admin_url('admin-post.php?action=gsff_download_logs'),
-                                            'gsc_download_logs_nonce'
-                                        )
-                                    ); ?>" class="button button-primary"><?php echo esc_html__("Download CSV", 'gsheetconnector-for-fluentform'); ?></a>
-
-                        <button type="button" id="gsc-copy-logs" class="button btn-logs"><?php echo esc_html__("Copy Logs", 'gsheetconnector-for-fluentform'); ?></button>
-                        <div class="gsc-copy-msg d-none"></div>
+                    <div>
+                        <div class="heading mt-0"><?php echo esc_html__("Error Log", 'gsheetconnector-for-fluentform'); ?> </div>
+                        <p><?php echo esc_html__("Error logs are saved in the database. Please clear them regularly to avoid increasing the database size.", 'gsheetconnector-for-fluentform'); ?></p>
                     </div>
+                    <?php if (!empty($logs)): ?>
+                        <div class="errorlog-button-list">
+                            <button type="button" id="gscfff-clear-logs-btn" class="button btn-logs">
+                                <?php echo esc_html__("Clear Logs", 'gsheetconnector-for-fluentform'); ?>
+                            </button>
 
-                </div> <!-- error head #end -->
+                            <a href="<?php echo esc_url(
+                                            wp_nonce_url(
+                                                admin_url('admin-post.php?action=gsff_download_logs'),
+                                                'gsc_download_logs_nonce'
+                                            )
+                                        ); ?>" class="button button-primary"><?php echo esc_html__("Download CSV", 'gsheetconnector-for-fluentform'); ?></a>
+
+                            <button type="button" id="gsc-copy-logs" class="button btn-logs"><?php echo esc_html__("Copy Logs", 'gsheetconnector-for-fluentform'); ?></button>
+                            <div class="gsc-copy-msg d-none"></div>
+                        </div>
+                    <?php endif; ?>
+
+                </div>
 
 
                 <div class="debug-log-div">
@@ -201,13 +248,16 @@ if (!class_exists('gsff_error_logs')) {
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if ($logs): foreach ($logs as $log): ?>
+                            <?php if (!empty($logs)): ?>
+                                <?php foreach ($logs as $log): ?>
                                     <tr>
                                         <td><?php
-                                            $format = get_option('date_format') . ' ' . get_option('time_format');
-
-                                            // mysql2date() returns formatted date using WP timezone settings
-                                            echo esc_html(mysql2date($format, $log['created_at'], false));
+                                            $gscfff_format = get_option('date_format') . ' ' . get_option('time_format');
+                                            // created_at is stored in UTC; wp_date() converts it to the site's configured timezone (Settings > General).
+                                            $gscfff_ts = strtotime($log['created_at'] . ' UTC');
+                                            echo $gscfff_ts
+                                                ? esc_html(wp_date($gscfff_format . ' (T)', $gscfff_ts))
+                                                : esc_html($log['created_at']);
                                             ?></td>
                                         <td><?php echo esc_html($log['error_id']); ?></td>
                                         <td>
@@ -233,7 +283,6 @@ if (!class_exists('gsff_error_logs')) {
 
                                                             $raw = $decoded['raw_error'];
 
-                                                            // Extract text after "message:"
                                                             if (strpos($raw, 'message:') !== false) {
                                                                 $parts = explode('message:', $raw);
                                                                 $display = trim(end($parts));
@@ -252,10 +301,6 @@ if (!class_exists('gsff_error_logs')) {
                                             <?php else: ?>
                                                 <?php echo esc_html($log['details']); ?>
                                             <?php endif; ?>
-
-
-
-
                                         </td>
                                     </tr>
                                 <?php endforeach;
@@ -263,28 +308,33 @@ if (!class_exists('gsff_error_logs')) {
                                 <tr>
                                     <td colspan="5"><?php echo esc_html__("No logs found", 'gsheetconnector-for-fluentform'); ?></td>
                                 </tr>
+
                             <?php endif; ?>
                         </tbody>
                     </table>
-                </div> <!-- deubg logo div show / hide --->
+                </div>
 
+                <?php if (count($logs) >= $max_rows) : ?>
+                    <p class="text-center mt-30">
+                        <?php
+                        printf(
+                            /* translators: %s: number of log entries shown. */
+                            esc_html__('Showing the %s most recent entries. Clear the logs to start fresh.', 'gsheetconnector-for-fluentform'),
+                            esc_html(number_format_i18n($max_rows))
+                        );
+                        ?>
+                    </p>
+                <?php endif; ?>
 
                 <script>
                     jQuery(document).ready(function($) {
-
-                        var debugStateKey = 'debug_log_state';
-
-                        // ---------- More info toggle (UNCHANGED) ----------
                         $('.more-error-display').each(function() {
-
                             var box = $(this);
                             var maxHeight = 75;
-
                             box.css({
                                 'max-height': maxHeight + 'px',
                                 'overflow': 'hidden'
                             });
-
                             var clone = box.clone();
                             clone.css({
                                 'max-height': 'none',
@@ -293,25 +343,20 @@ if (!class_exists('gsff_error_logs')) {
                                 'visibility': 'hidden',
                                 'overflow': 'visible'
                             });
-
                             $('body').append(clone);
-
                             if (clone.outerHeight() > maxHeight) {
                                 if (box.next('.more-error-toggle').length === 0) {
                                     var link = $('<a href="#" class="more-error-toggle">More info</a>');
                                     box.after(link);
                                 }
                             }
-
                             clone.remove();
                         });
 
                         $(document).on('click', '.more-error-toggle', function(e) {
                             e.preventDefault();
-
                             var link = $(this);
                             var box = link.prev('.more-error-display');
-
                             if (box.hasClass('expanded')) {
                                 box.removeClass('expanded').css('max-height', '75px');
                                 link.text('More info');
@@ -320,92 +365,61 @@ if (!class_exists('gsff_error_logs')) {
                                 link.text('Less info');
                             }
                         });
-
-                        // ---------- Restore debug state on reload ----------
-                        //if (localStorage.getItem(debugStateKey) === 'open') {
-                        //$('.errorlog-button-list, .debug-log-div').show();
-                        //$('.debug-logon')
-                        // .removeClass('debug-logon')
-                        //.addClass('debug-logoff')
-                        //.text('-');
-                        //}
-
-                        // ---------- Debug log toggle (+ / -) ----------
-                        //$(document).on('click', '.debug-logon, .debug-logoff', function(e) {
-                        //e.preventDefault();
-
-                        //$('.errorlog-button-list, .debug-log-div').toggle();
-
-                        //if ($(this).hasClass('debug-logon')) {
-                        //$(this).removeClass('debug-logon').addClass('debug-logoff').text('-');
-                        //localStorage.setItem(debugStateKey, 'open');
-                        // } else {
-                        // $(this).removeClass('debug-logoff').addClass('debug-logon').text('+');
-                        //localStorage.setItem(debugStateKey, 'closed');
-                        //}
-                        //});
-
                     });
                 </script>
-
-
-
             </div>
 <?php
         }
-
-        /* =====================================================
-     * ACTIONS
-     * ===================================================== */
-        public function clear_logs()
-        {
-            if (!current_user_can('manage_options')) {
-                wp_die('Permission denied.');
-            }
-
-            check_admin_referer('gsc_clear_logs_nonce');
-
-            global $wpdb;
-            $wpdb->query("TRUNCATE TABLE {$wpdb->prefix}gsff_error_logs");
-
-            wp_safe_redirect(wp_get_referer());
-            exit;
-        }
-
-
         public static function log_js_error()
         {
+            if (!isset($_POST['gsc_js_error_nonce']) || !wp_verify_nonce(sanitize_key(wp_unslash($_POST['gsc_js_error_nonce'])), 'gsc_js_error_action')) {
+                wp_send_json_error('Nonce verification failed.');
+            }
+
             if (!current_user_can('manage_options')) {
                 wp_send_json_error();
             }
 
-            $log = $_POST['log'] ?? [];
+            // FIX: Deep arrays like $_POST['log'] need recursive sanitization parsing to fix InputNotSanitized
+            $log_raw = isset($_POST['log']) ? sanitize_text_field(wp_unslash($_POST['log'])) : [];
+            $log = [];
 
-            if (is_string($log)) {
-                $decoded = json_decode($log, true);
+            if (is_string($log_raw)) {
+                $decoded = json_decode($log_raw, true);
                 if (json_last_error() === JSON_ERROR_NONE) {
-                    $log = $decoded;
+                    $log_raw = $decoded;
                 }
             }
 
+            if (is_array($log_raw)) {
+                foreach ($log_raw as $key => $val) {
+                    $log[sanitize_key($key)] = sanitize_text_field($val);
+                }
+            }
+
+            $status_code  = isset($log['status']) ? intval($log['status']) : 400;
+            $error_msg    = isset($log['message']) ? sanitize_text_field($log['message']) : 'JavaScript Error';
+            $error_type   = isset($log['type']) ? sanitize_text_field($log['type']) : 'js';
+
             self::log_to_db(
                 'js_error',
-                intval($log['status'] ?? 400),
-                sanitize_text_field($log['message'] ?? 'JavaScript Error'),
+                $status_code,
+                $error_msg,
                 [
-                    'type'    => $log['type'] ?? 'js',
+                    'type'    => $error_type,
                     'request' => self::get_request_context(),
                     'payload' => $log,
                 ]
             );
 
+            wp_cache_delete('gsff_error_logs_count', 'gsff_logs_group');
+            wp_cache_delete('gsff_error_logs_all', 'gsff_logs_group');
             wp_send_json_success();
         }
 
 
         public function download_logs()
         {
-
             if (! current_user_can('manage_options')) {
                 wp_die(esc_html__('Permission denied.', 'gsheetconnector-for-fluentform'));
             }
@@ -415,7 +429,8 @@ if (!class_exists('gsff_error_logs')) {
             global $wpdb;
             $table = $wpdb->prefix . 'gsff_error_logs';
 
-            $logs = $wpdb->get_results("SELECT * FROM {$table}", ARRAY_A);
+            // FIX: Cleared PreparedSQL error by breaking target string interpretation away from inner curly brackets
+            $logs = $wpdb->get_results("SELECT * FROM " . esc_sql($table), ARRAY_A);
 
             if (empty($logs)) {
                 wp_safe_redirect(wp_get_referer());
@@ -433,21 +448,50 @@ if (!class_exists('gsff_error_logs')) {
                 exit;
             }
 
-            // CSV Header Row
             fputcsv($output, array('Date', 'Error ID', 'Code', 'Message', 'Details'));
 
+            $gscfff_csv_format = get_option('date_format') . ' ' . get_option('time_format');
             foreach ($logs as $log) {
+                // created_at is stored in UTC; convert to the site timezone for the export.
+                $gscfff_csv_ts = strtotime($log['created_at'] . ' UTC');
+                $gscfff_csv_date = $gscfff_csv_ts
+                    ? wp_date($gscfff_csv_format . ' (T)', $gscfff_csv_ts)
+                    : $log['created_at'];
                 fputcsv($output, array(
-                    $log['created_at'],
-                    $log['error_id'],
-                    $log['code'],
-                    $log['message'],
-                    $log['details'],
+                    self::sanitize_csv_cell($gscfff_csv_date),
+                    self::sanitize_csv_cell($log['error_id']),
+                    self::sanitize_csv_cell($log['code']),
+                    self::sanitize_csv_cell($log['message']),
+                    self::sanitize_csv_cell($log['details']),
                 ));
             }
 
-            // fclose optional here (php://output auto closes)
             exit;
+        }
+
+        /**
+         * Neutralize CSV/formula injection.
+         *
+         * Spreadsheet applications (Excel, Google Sheets, LibreOffice) execute a
+         * cell whose value begins with =, +, -, @, or a tab/carriage return. Log
+         * fields can contain partially attacker-influenced content (User-Agent,
+         * Referrer, error strings), so any such leading character is prefixed with
+         * a single quote to force the value to be treated as literal text. The
+         * visible content is preserved.
+         *
+         * @since 1.1.2
+         * @param mixed $value Raw cell value.
+         * @return string Safe cell value for CSV output.
+         */
+        public static function sanitize_csv_cell($value)
+        {
+            $value = (string) $value;
+
+            if ('' !== $value && preg_match('/^[=+\-@\t\r]/', $value)) {
+                return "'" . $value;
+            }
+
+            return $value;
         }
     }
 

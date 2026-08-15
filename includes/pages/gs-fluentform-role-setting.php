@@ -43,6 +43,14 @@ class GSCFFF_Fluentform_role_settings
 
    /**
     * Register settings for FluentForm Google Sheets access roles with validation.
+    *
+    * NOTE (SEC-I3 / Free vs Pro): In the free build, access to the Google Sheet
+    * admin area is intentionally gated on the standard `manage_options`
+    * capability (see GSCFFF_FluentForm_Connector_Init::add_admin_menu()).
+    * Fine-grained, role-based access control driven by this option is a Pro
+    * feature; in the free build this screen is an informational upsell and the
+    * saved roles are stored/validated but not used to widen access. This is a
+    * deliberate product boundary, not a missing authorization check.
     */
 
    public function init_settings()
@@ -116,7 +124,7 @@ class GSCFFF_Fluentform_role_settings
 
                <div>
                   <div class="unlock-header"><?php echo esc_html(__('Unlock Role-Based Access Control', 'gsheetconnector-for-fluentform')); ?></div>
-                  <span class="gsc-pro-badge"><?php echo esc_html(__('FREE users get special upgrade pricing', 'gsheetconnector-for-fluentform')); ?></span>
+                  <span class="gsc-pro-badge"><?php echo esc_html(__('Advanced options are available in PRO', 'gsheetconnector-for-fluentform')); ?></span>
                </div>
             </div>
 
@@ -199,11 +207,12 @@ class GSCFFF_Fluentform_role_settings
                   <div class="gsc-access-info">
                      <div class="para-heading fw-600 mb-20"><?php echo esc_html__('Permission Guidelines', 'gsheetconnector-for-fluentform'); ?></div>
                      <ul>
-                        <li><?php echo esc_html__('Grant access only to users you trust', 'gsheetconnector-for-fluentform'); ?>Grant access only to users you trust</li>
-                        <li><?php echo esc_html__('Editors can manage and modify integrations', 'gsheetconnector-for-fluentform'); ?></li>
-                        <li><?php echo esc_html__('Review role permissions on a regular basis', 'gsheetconnector-for-fluentform'); ?></li>
-                        <li><?php echo esc_html__('Do not allow access to subscribers', 'gsheetconnector-for-fluentform'); ?></li>
-                     </ul>
+              <li><?php echo esc_html__('Control which user roles can access the GSheetConnector plugin', 'gsheetconnector-for-fluentform'); ?></li>
+              <li><?php echo esc_html__('Allow selected users to manage Google Sheets integration settings', 'gsheetconnector-for-fluentform'); ?></li>
+              <li><?php echo esc_html__('Restrict access to sensitive features like feeds, logs, and configurations', 'gsheetconnector-for-fluentform'); ?></li>
+              <li><?php echo esc_html__('Only enabled roles will see the plugin menu in the admin panel', 'gsheetconnector-for-fluentform'); ?></li>
+              <li><?php echo esc_html__('Recommended: Allow only Administrators and trusted Editors', 'gsheetconnector-for-fluentform'); ?></li>
+            </ul>
                   </div>
                </div>
                <div class="">

@@ -272,6 +272,18 @@
   pointer-events: none;
   user-select: none;
 }
+.gsff-free .pro-ver {
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 2px 11px;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgb(223 223 223);
+  border: 1px solid #dcdfe3;
+  border-radius: 12px;
+  line-height: 1.4;
+}
 /***End Pro Feed Setting Features***/
 
 /***Start Pro Setting(Roll Permissions an Version Control)***/

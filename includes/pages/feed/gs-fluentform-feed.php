@@ -8,75 +8,83 @@
 if (!defined('ABSPATH')) {
     exit();
 }
+/**
+ * phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+ * phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
+ */
 
 global $wpdb;
 
-// Fetch fluentform Forms from the frm_forms table
-$gsc_ff_forms = $wpdb->get_results("SELECT id, title FROM {$wpdb->prefix}fluentform_forms", OBJECT);
-$feed = $wpdb->prefix . 'postmeta';
-global $wpdb;
+// Use Fluent Forms' built-in query builder
+$gscfff_forms = wpFluent()->table('fluentform_forms')
+    ->select(['id', 'title'])
+    ->get();
+// Custom table
+$gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
 
-// 1️⃣ Get feed list from postmeta
-$feedList = $wpdb->get_results(
-    $wpdb->prepare(
-        "SELECT post_id, meta_key
-         FROM {$wpdb->postmeta}
-         WHERE meta_value = %s",
-        'gscfff_fluentform_feeds'
-    )
-);
+// P3: legacy post-meta back-fill runs only until the one-time migration has
+// completed (GSCFFF_Feed_Service::maybe_migrate_old_postmeta on init). It no
+// longer executes on every Feeds-list render.
+if (! get_option('gscfff_options_migrated')) {
 
-// 2️⃣ Custom table
-$table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
-
-foreach ($feedList as $row) {
-
-    $form_id   = (int) $row->post_id;        // ✅ post_id = form_id
-    $feed_name = sanitize_text_field($row->meta_key); // ✅ feed name
-
-    // 3️⃣ Check if already exists
-    $exists = $wpdb->get_var(
+    $gscfff_feedList = $wpdb->get_results(
         $wpdb->prepare(
-            "SELECT id FROM $table_name WHERE form_id = %d AND feed_name = %s",
-            $form_id,
-            $feed_name
+            "SELECT post_id, meta_key, meta_value
+             FROM {$wpdb->postmeta}
+             WHERE meta_key = %s",
+            'gscfff_fluentform_feeds'
         )
     );
 
-    if (!$exists) {
-        // 4️⃣ Insert
-        $wpdb->insert(
-            $table_name,
-            array(
-                'form_id'   => $form_id,
-                'feed_name' => $feed_name,
-                'status'    => 1,
-            ),
-            array('%d', '%s', '%d')
+    foreach ((array) $gscfff_feedList as $gscfff_row) {
+
+        $gscfff_form_id   = (int) $gscfff_row->post_id;
+        $gscfff_feed_name = sanitize_text_field($gscfff_row->meta_key);
+
+        //  Check if already exists
+        $gscfff_exists = $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT id FROM {$wpdb->prefix}gscfff_fluentforms_db_settings WHERE form_id = %d AND feed_name = %s",
+                $gscfff_form_id,
+                $gscfff_feed_name
+            )
         );
+
+        if (!$gscfff_exists) {
+            // Insert
+            $wpdb->insert(
+                $gscfff_table_name,
+                array(
+                    'form_id'   => $gscfff_form_id,
+                    'feed_name' => $gscfff_feed_name,
+                    'status'    => 1,
+                ),
+                array('%d', '%s', '%d')
+            );
+        }
     }
 }
 
 
 // Check if the user is authenticated
-$authenticated = get_option('gscfff_fluentform_token');
+$gscfff_authenticated = get_option('gscfff_fluentform_token');
 $gscfff_fluentform_manual_setting = get_option('gscfff_fluentform_manual_setting');
-$gsc_ff_is_valid = get_option('gscfff_fluentform_verify');
-$show_setting = 0;
-$selected_method = '';
+$gscfff_is_valid = get_option('gscfff_fluentform_verify');
+$gscfff_show_setting = 0;
+$gscfff_selected_method = '';
 
 if ($gscfff_fluentform_manual_setting === '0') {
-    $selected_method = esc_html__('Existing Client / Secret Key (Auto Setup)', 'gsheetconnector-for-fluentform');
+    $gscfff_selected_method = esc_html__('Existing Client / Secret Key (Auto Setup)', 'gsheetconnector-for-fluentform');
 }
 
 // Check if the user is authenticated when saving existing API method
-if ((!empty($authenticated) && $gsc_ff_is_valid == 'valid' && $gscfff_fluentform_manual_setting == 0)) {
-    $show_setting = 1;
+if ((!empty($gscfff_authenticated) && $gscfff_is_valid == 'valid' && $gscfff_fluentform_manual_setting == 0)) {
+    $gscfff_show_setting = 1;
 } else {
 ?>
     <?php
     if ($gscfff_fluentform_manual_setting == 0) {
-        $selected_method = esc_html__('Existing Client / Secret Key (Auto Setup).', 'gsheetconnector-for-fluentform'); ?>
+        $gscfff_selected_method = esc_html__('Existing Client / Secret Key (Auto Setup).', 'gsheetconnector-for-fluentform'); ?>
         <div class="wrap w-100 m-0">
             <div class="inner-wrap  w-100 bg-white p-40">
                 <div class="gsc-setup-alert">
@@ -88,7 +96,7 @@ if ((!empty($authenticated) && $gsc_ff_is_valid == 'valid' && $gscfff_fluentform
                     </div>
                     <div class="gsc-alert-content">
                         <div class="feed-alert-header"><?php esc_html_e('Google Sheets Setup Required', 'gsheetconnector-for-fluentform'); ?></div>
-                        <p><?php esc_html_e('your selected Method is : ', 'gsheetconnector-for-fluentform'); ?><?php echo esc_html($selected_method); ?></p>
+                        <p><?php esc_html_e('your selected Method is : ', 'gsheetconnector-for-fluentform'); ?><?php echo esc_html($gscfff_selected_method); ?></p>
                         <p><?php esc_html_e('To start sending form entries to Google Sheets, please connect your Google account first.', 'gsheetconnector-for-fluentform'); ?></p>
                         <ul>
                             <li><?php esc_html_e('✔ Click on the Sign in with Google button', 'gsheetconnector-for-fluentform'); ?></li>
@@ -110,7 +118,7 @@ if ((!empty($authenticated) && $gsc_ff_is_valid == 'valid' && $gscfff_fluentform
 <?php
 }
 
-if ($show_setting == 1) { ?>
+if ($gscfff_show_setting == 1) { ?>
     <div class="wrap w-100 m-0">
         <div class="inner-wrap  w-100 bg-white p-40">
             <!-- Feed message display block -->
@@ -155,10 +163,10 @@ if ($show_setting == 1) { ?>
 
                                                         <?php
                                                         // Display fetched fluentform Forms
-                                                        if (!empty($gsc_ff_forms)) {
-                                                            foreach ($gsc_ff_forms as $gsc_ff_form) { ?>
-                                                                <option value="<?php echo esc_attr($gsc_ff_form->id); ?>">
-                                                                    <?php echo esc_html($gsc_ff_form->title); ?>
+                                                        if (!empty($gscfff_forms)) {
+                                                            foreach ($gscfff_forms as $gscfff_form) { ?>
+                                                                <option value="<?php echo esc_attr($gscfff_form->id); ?>">
+                                                                    <?php echo esc_html($gscfff_form->title); ?>
                                                                 </option>
                                                         <?php }
                                                         }
@@ -185,107 +193,172 @@ if ($show_setting == 1) { ?>
                     </div>
                     <div class="gscfff-fluentform-feeds-list form-feed-table-common mt-30">
                         <?php
-                        $paged = isset($_GET['paged']) ? max(1, intval($_GET['paged'])) : 1;
-                        $per_page = 10; // ketla record per page
-                        $offset = ($paged - 1) * $per_page;
+                        $paged = 1;
+
+                        if (
+                            isset($_GET['_wpnonce']) &&
+                            wp_verify_nonce(
+                                sanitize_text_field(wp_unslash($_GET['_wpnonce'])),
+                                'gscfff-ajax-nonce-feed'
+                            )
+                        ) {
+                            $paged = isset($_GET['paged'])
+                                ? max(1, absint(wp_unslash($_GET['paged'])))
+                                : 1;
+                        }
+                        $per_page = 10;
+                        $gscfff_offset = ($paged - 1) * $per_page;
                         global $wpdb;
 
-                        $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
-                        $total_items = (int) $wpdb->get_var("SELECT COUNT(*) FROM $table_name");
-                        $total_pages = ceil($total_items / $per_page);
+                        $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+                        $gscfff_total_items = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}gscfff_fluentforms_db_settings");
+                        $gscfff_total_pages = ceil($gscfff_total_items / $per_page);
 
-                        $feedList = $wpdb->get_results(
+                        $gscfff_feedList = $wpdb->get_results(
                             $wpdb->prepare(
-                                "SELECT * FROM $table_name ORDER BY id DESC LIMIT %d OFFSET %d",
+                                "SELECT * FROM {$wpdb->prefix}gscfff_fluentforms_db_settings ORDER BY id DESC LIMIT %d OFFSET %d",
                                 $per_page,
-                                $offset
+                                $gscfff_offset
                             )
                         );
+
+                        $gscfff_form_titles = array();
+                        if (!empty($gscfff_feedList)) {
+                            $gscfff_form_ids = array_filter(array_unique(array_map(
+                                static function ($gscfff_r) {
+                                    return (int) $gscfff_r->form_id;
+                                },
+                                $gscfff_feedList
+                            )));
+
+                            if (!empty($gscfff_form_ids)) {
+                                $gscfff_ph = implode(', ', array_fill(0, count($gscfff_form_ids), '%d'));
+                                $gscfff_title_rows = $wpdb->get_results(
+                                    $wpdb->prepare(
+                                        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $gscfff_ph is a list of %d placeholders built dynamically for a variable-length IN() clause; all values are passed to prepare().
+                                        "SELECT id, title FROM {$wpdb->prefix}fluentform_forms WHERE id IN ($gscfff_ph)",
+                                        $gscfff_form_ids
+                                    )
+                                );
+                                foreach ((array) $gscfff_title_rows as $gscfff_tr) {
+                                    $gscfff_form_titles[(int) $gscfff_tr->id] = $gscfff_tr->title;
+                                }
+                            }
+                        }
 
                         ?>
 
                         <table id="gsc-fluentformformtable" class="full-table">
 
-                            <?php if (!empty($feedList)) : ?>
+                            <?php if (!empty($gscfff_feedList)) : ?>
 
                                 <tr>
-                                    <th class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Form ID', 'gsheetconnector-for-fluentform'); ?></th>
-                                    <th class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Feed Name', 'gsheetconnector-for-fluentform'); ?></th>
-                                    <th class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Form Name', 'gsheetconnector-for-fluentform'); ?></th>
-                                    <th class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Timestamp', 'gsheetconnector-for-fluentform'); ?></th>
-                                    <th class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Actions', 'gsheetconnector-for-fluentform'); ?></th>
-                                    <th class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Status', 'gsheetconnector-for-fluentform'); ?></th>
+                                    <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Form ID', 'gsheetconnector-for-fluentform'); ?></th>
+                                    <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Feed Name', 'gsheetconnector-for-fluentform'); ?></th>
+                                    <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Form Name', 'gsheetconnector-for-fluentform'); ?></th>
+                                    <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Timestamp', 'gsheetconnector-for-fluentform'); ?></th>
+                                    <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Actions', 'gsheetconnector-for-fluentform'); ?></th>
+                                    <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600">
+                                        <?php echo esc_html__('Spreadsheet Connected', 'gsheetconnector-for-fluentform'); ?>
+                                    </th>
+
+                                    <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Status', 'gsheetconnector-for-fluentform'); ?></th>
                                 </tr>
 
-                                <?php foreach ($feedList as $value) :
+                                <?php foreach ($gscfff_feedList as $gscfff_value) :
 
-                                    $feed_id = (int) $value->id;
-                                    $form_id = (int) $value->form_id;
+                                    $gscfff_feed_id = (int) $gscfff_value->id;
+                                    $gscfff_form_id = (int) $gscfff_value->form_id;
 
-                                    $form_name = $wpdb->get_var(
-                                        $wpdb->prepare(
-                                            "SELECT title FROM {$wpdb->prefix}fluentform_forms WHERE id = %d",
-                                            $form_id
-                                        )
-                                    );
+                                    // P3: use the pre-fetched batch map (no per-row query).
+                                    $gscfff_form_name = isset($gscfff_form_titles[$gscfff_form_id])
+                                        ? $gscfff_form_titles[$gscfff_form_id]
+                                        : '';
                                 ?>
 
-                                    <tr id="feed-<?php echo esc_attr($feed_id); ?>"
-                                        class="<?php echo ((int) $value->status === 0) ? 'gscfffrow-disabled' : ''; ?>">
+                                    <tr id="feed-<?php echo esc_attr($gscfff_feed_id); ?>"
+                                        class="<?php echo ((int) $gscfff_value->status === 0) ? 'gscfffrow-disabled' : ''; ?>">
 
-                                        <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($form_id); ?></td>
+                                        <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($gscfff_form_id); ?></td>
 
-                                        <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($value->feed_name); ?></td>
+                                        <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($gscfff_value->feed_name); ?></td>
 
-                                        <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($form_name); ?></td>
+                                        <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($gscfff_form_name); ?></td>
 
                                         <td class="pt-15 pb-15 pl-20 pr-20 text-left">
                                             <?php
+                                            $gscfff_date_format = get_option('date_format') . ' ' . get_option('time_format');
+                                            $gscfff_timezone    = wp_timezone_string();
+                                            // created_at is stored in UTC; convert to the site's configured timezone.
+                                            $gscfff_created_ts  = strtotime($gscfff_value->created_at . ' UTC');
+
                                             echo esc_html(
-                                                date_i18n(
-                                                    get_option('date_format') . ' ' . get_option('time_format'),
-                                                    strtotime($value->created_at)
-                                                )
+                                                ($gscfff_created_ts
+                                                    ? wp_date($gscfff_date_format, $gscfff_created_ts)
+                                                    : $gscfff_value->created_at)
+                                                    . ' (' . $gscfff_timezone . ')'
                                             );
-                                            $timezone_string = get_option('timezone_string');
-
-                                            if (!empty($timezone_string)) {
-
-                                                // City timezone selected (e.g. Asia/Kolkata)
-                                                $display_timezone = $timezone_string;
-                                            } else {
-
-                                                // UTC offset selected (e.g. UTC-7, UTC+5:30)
-                                                $offset = get_option('gmt_offset');
-
-                                                $hours   = (int) $offset;
-                                                $minutes = abs(($offset - $hours) * 60);
-
-                                                $sign = ($offset < 0) ? '-' : '+';
-
-                                                $display_timezone = 'UTC' . $sign . abs($hours);
-
-                                                if ($minutes > 0) {
-                                                    $display_timezone .= ':' . str_pad($minutes, 2, '0', STR_PAD_LEFT);
-                                                }
-                                            }
-
-                                            echo " (" . esc_html($display_timezone) . ")";
                                             ?>
                                         </td>
 
 
                                         <td class="gscfff-actions pt-15 pb-15 pl-20 pr-20 d-flex align-center text-left">
                                             <a href="<?php echo esc_url(
-                                                            home_url('/?fluent_forms_pages=1&design_mode=1&preview_id=' . $form_id)
-                                                        ); ?>" target="_blank"><i class="fa-regular fa-eye"></i></a>
+                                                            home_url('/?fluent_forms_pages=1&design_mode=1&preview_id=' . $gscfff_form_id)
+                                                        ); ?>" target="_blank" aria-label="<?php echo esc_attr__('Preview form', 'gsheetconnector-for-fluentform'); ?>"><i class="fa-regular fa-eye" aria-hidden="true"></i></a>
 
-                                            <a href="?page=fluentform-google-sheet-config&tab=google-sheet&form_id=<?php
-                                                                                                                    echo esc_attr($form_id); ?>&feed_id=<?php echo esc_attr($feed_id); ?>"><i class="fa-regular fa-pen-to-square"></i></a>
+                                            <?php
+                                            $gscfff_edit_url = add_query_arg(
+                                                array(
+                                                    'page'    => 'fluentform-google-sheet-config',
+                                                    'tab'     => 'google-sheet',
+                                                    'form_id' => $gscfff_form_id,
+                                                    'feed_id' => $gscfff_feed_id,
+                                                ),
+                                                admin_url('admin.php')
+                                            );
 
+                                            $gscfff_edit_url = wp_nonce_url(
+                                                $gscfff_edit_url,
+                                                'gscfff-ajax-nonce-feed',
+                                                'gscfff-ajax-nonce-feed'
+                                            );
+                                            ?>
+
+                                            <a href="<?php echo esc_url($gscfff_edit_url); ?>" aria-label="<?php echo esc_attr__('Edit feed', 'gsheetconnector-for-fluentform'); ?>">
+                                                <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+                                            </a>
                                             <a href="#"
                                                 class="delete gscfff-gs-btn delete-feed"
-                                                data-feed-id="<?php echo esc_attr($feed_id); ?>"><i class="fa-regular fa-trash-can"></i></a>
+                                                aria-label="<?php echo esc_attr__('Delete feed', 'gsheetconnector-for-fluentform'); ?>"
+                                                data-feed-id="<?php echo esc_attr($gscfff_feed_id); ?>"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></a>
+                                        </td>
+                                        <td class="pt-15 pb-15 pl-20 pr-20 text-left">
+                                            <?php
+                                            $gscfff_sheet_details = GSCFFF_Fluentform_Connector_Utility::decode_sheet_details($gscfff_value->sheet_details);
+                                            $gscfff_sheet_name    = '';
+                                            $gscfff_sheet_id      = '';
+
+                                            if (is_array($gscfff_sheet_details)) {
+                                                $gscfff_sheet_name = $gscfff_sheet_details['sheet-name'] ?? '';
+                                                $gscfff_sheet_id   = $gscfff_sheet_details['sheet-id'] ?? '';
+                                                $gscfff_tab_id = $gscfff_sheet_details['tab-id'] ?? '';
+                                            }
+
+                                            if (!empty($gscfff_sheet_name) && !empty($gscfff_sheet_id)) {
+
+                                                echo '<div class="d-flex align-center gap-5">';
+                                                echo '<span class="gsc-status-dot connected"></span>';
+                                                echo '<a href="https://docs.google.com/spreadsheets/d/' . esc_attr($gscfff_sheet_id) . '/edit?usp=sharing&gid=' . esc_attr($gscfff_tab_id) . '" target="_blank" class="text-decoration-none">' . esc_html($gscfff_sheet_name) . '</a>';
+                                                echo '</div>';
+                                            } else {
+
+                                                echo '<div class="d-flex align-center gap-5">';
+                                                echo '<span class="gsc-status-dot not-connected"></span>';
+                                                echo '<span class="text-gray">' . esc_html__('Not Connected', 'gsheetconnector-for-fluentform') . '</span>';
+                                                echo '</div>';
+                                            }
+                                            ?>
                                         </td>
 
                                         <!-- STATUS COLUMN (ALWAYS ACTIVE) -->
@@ -294,12 +367,13 @@ if ($show_setting == 1) { ?>
                                                 <input
                                                     type="checkbox"
                                                     class="check-toggle"
-                                                    id="gscfff_fluentform_status_<?php echo esc_attr($feed_id); ?>"
+                                                    id="gscfff_fluentform_status_<?php echo esc_attr($gscfff_feed_id); ?>"
                                                     value="1"
-                                                    <?php checked((int) $value->status, 1); ?>>
+                                                    aria-label="<?php echo esc_attr__('Toggle feed active status', 'gsheetconnector-for-fluentform'); ?>"
+                                                    <?php checked((int) $gscfff_value->status, 1); ?>>
 
                                                 <label
-                                                    for="gscfff_fluentform_status_<?php echo esc_attr($feed_id); ?>"
+                                                    for="gscfff_fluentform_status_<?php echo esc_attr($gscfff_feed_id); ?>"
                                                     class="button-toggle"></label>
                                             </div>
                                         </td>
@@ -315,35 +389,51 @@ if ($show_setting == 1) { ?>
                         </table>
                     </div>
 
-                    <?php if ($total_pages > 1) : ?>
+                    <?php if ($gscfff_total_pages > 1) : ?>
 
                         <?php
-                        $paged = isset($_GET['paged']) ? absint($_GET['paged']) : 1;
+                        $paged = filter_input(INPUT_GET, 'paged', FILTER_VALIDATE_INT);
+                        $paged = $paged ? absint($paged) : 1;
 
-                        $base_url = add_query_arg(
+                        $page = filter_input(INPUT_GET, 'page', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+                        $page = $page ? sanitize_key($page) : 'fluentform-google-sheet-config';
+
+                        $gscfff_base_url = add_query_arg(
                             array(
-                                'page'  => sanitize_text_field($_GET['page']),
+                                'page'  => $page,
                                 'paged' => '%#%',
                             ),
                             admin_url('admin.php')
                         );
 
-                        $pagination = paginate_links(array(
-                            'base'      => $base_url,
-                            'format'    => '',
-                            'prev_text' => esc_html__('« Prev', 'gsheetconnector-for-fluentform'),
-                            'next_text' => esc_html__('Next »', 'gsheetconnector-for-fluentform'),
-                            'total'     => (int) $total_pages,
-                            'current'   => (int) $paged,
-                            'type'      => 'array',
-                        ));
+                        $gscfff_pagination = paginate_links(
+                            array(
+                                'base'      => $gscfff_base_url,
+                                'format'    => '',
+                                'prev_text' => esc_html__('« Prev', 'gsheetconnector-for-fluentform'),
+                                'next_text' => esc_html__('Next »', 'gsheetconnector-for-fluentform'),
+                                'total'     => (int) $gscfff_total_pages,
+                                'current'   => (int) $paged,
+                                'type'      => 'array',
+                            )
+                        );
+                        $gscfff_base_url = wp_nonce_url(
+                            add_query_arg(
+                                array(
+                                    'page'  => $page,
+                                    'paged' => '%#%',
+                                ),
+                                admin_url('admin.php')
+                            ),
+                            'gscfff_pagination',
+                            'gscfff-ajax-nonce'
+                        );
                         ?>
-
                         <div class="gscfff-pagination mt-40 text-center">
                             <ul class="gsc-pagination-list">
-                                <?php if (!empty($pagination)) : ?>
-                                    <?php foreach ($pagination as $page_link) : ?>
-                                        <li><?php echo wp_kses_post($page_link); ?></li>
+                                <?php if (!empty($gscfff_pagination)) : ?>
+                                    <?php foreach ($gscfff_pagination as $gscfff_page_link) : ?>
+                                        <li><?php echo wp_kses_post($gscfff_page_link); ?></li>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
                             </ul>
@@ -364,7 +454,7 @@ if ($show_setting == 1) { ?>
                     <div class="gsc-modal-title"><?php echo esc_html__('Delete Feed', 'gsheetconnector-for-fluentform'); ?></div>
                     <p class="gsc-modal-text"><?php echo esc_html__('Are you sure you want to delete this feed? This action cannot be undone.', 'gsheetconnector-for-fluentform'); ?></p>
                     <div class="popup-actions d-flex justify-center gap-10">
-                        <button type="button" class="btn btn-deactivate" id="gscfff-delete-popup-cancel-free">
+                        <button type="button" class="btn deactivate-btn" id="gscfff-delete-popup-cancel-free">
                             <?php echo esc_html__('Cancel', 'gsheetconnector-for-fluentform'); ?>
                         </button>
                         <button type="button" class="btn btn-primary" id="gscfff-delete-popup-confirm-free">
@@ -383,13 +473,13 @@ if ($show_setting == 1) { ?>
 /**
  * Get all pages and posts containing the specific FluentForm shortcode.
  *
- * @param int $form_id The ID of the FluentForm.
+ * @param int $gscfff_form_id The ID of the FluentForm.
  * @return array List of posts/pages containing the shortcode.
  */
 
-function get_pages_with_fluentform_shortcode($form_id)
+function gscfff_get_pages_with_fluentform_shortcode($gscfff_form_id)
 {
-    $shortcode = '[fluentform id="' . $form_id . '"]';
+    $shortcode = '[fluentform id="' . $gscfff_form_id . '"]';
     $pages = get_posts([
         'post_type' => ['page', 'post'], // Include more post types if needed
         'post_status' => 'publish',

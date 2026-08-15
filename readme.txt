@@ -1,14 +1,13 @@
 === GSheetConnector – Fluent Forms Google Sheets Connector, Export Fluent Form Entries ===
-Contributors: westerndeal, abdullah17, gsheetconnector
+Contributors: westerndeal, abdullah17
 Donate link: https://www.paypal.me/WesternDeal
 Author URL: https://www.gsheetconnector.com/
 Tags: fluent forms google sheet, google sheet, forms, fluent forms, google sheets integration
-Docs: https://www.gsheetconnector.com/docs/fluent-forms-gsheetconnector
-Tested up to: 7.0
-Requires at least: 3.6
+Requires at least: 6.0
+Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: fluentform
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,38 +102,50 @@ This plugin connects Fluent Forms with Google Sheets using Google APIs.
 
 == Changelog ==
 
+= 1.1.1 (05-08-2026) =
+* Added: Introduced a Connected Feeds table in the Dashboard for quick feed management.
+* Improved: Added WordPress debug.log logging to simplify troubleshooting.
+* Improved: Displayed the spreadsheet connection status (Connected/Not Connected) in the feed list.
+* Improved: Updated timestamp display to follow the WordPress timezone settings.
+* Fixed: Resolved the redirect_uri_mismatch issue during Google OAuth authentication.
+* Fixed: Prevented authentication tokens from failing to save when the authentication process encountered an error.
+* Fixed: Corrected tab routing on the Edit Feed page to ensure the appropriate tab loads.
+* Fixed: Resolved an issue where form data was not updating in the database due to incorrect array sanitization.
+* Fixed: Corrected a nonce key mismatch that prevented the Edit Feed page from opening.
+* Fixed: Resolved an issue where commas in text, radio button, and checkbox field values were not transferred correctly to Google Sheets.
+
 = 1.1.0 (03-03-2026) =
-Improved: Major UI redesign for better usability and cleaner interface.
-Added: Custom database table for storing feed settings.
-Added: Migration process from post meta to the custom database table.
+* Improved: Major UI redesign for better usability and cleaner interface.
+* Added: Custom database table for storing feed settings.
+* Added: Migration process from post meta to the custom database table.
 
 = 1.0.11 (22-11-2025) =
-Fixed: Responsive CSS.
+* Fixed: Responsive CSS.
 
 = 1.0.10 (03-11-2025) =
-Fixed: Resolved an issue where entry data was missing in some cases.
+* Fixed: Resolved an issue where entry data was missing in some cases.
 
 = 1.0.9 (09-10-2025) =
-Updated: Lib folder compatibility changes for PHP 7.4
-Added: Debug log in System Info.
-Added: Extension tab.
-Removed: Service Account.
-Fixed: Warnings and errors reported by Plugin Check.
+* Updated: Lib folder compatibility changes for PHP 7.4
+* Added: Debug log in System Info.
+* Added: Extension tab.
+* Removed: Service Account.
+* Fixed: Warnings and errors reported by Plugin Check.
 
 = 1.0.8 (27-09-2025) =
-Added: Add Freemius Integration.
+* Added: Add Freemius Integration.
 
 = 1.0.7 =
-Fixed: Removed heredoc in Batch.php to comply with coding standards.
+* Fixed: Removed heredoc in Batch.php to comply with coding standards.
 
 = 1.0.6 =
-Fixed: Update the library files to the latest google-api-php-client v2.18.3 for PHP 8.3.
+* Fixed: Update the library files to the latest google-api-php-client v2.18.3 for PHP 8.3.
 
 = 1.0.5 =
-Fixed: update library files to resolve compatibility issue.
+* Fixed: update library files to resolve compatibility issue.
 
 = 1.0.4 =
-Fixed: Warnings and errors reported by Plugin Check.
+* Fixed: Warnings and errors reported by Plugin Check.
 
 = 1.0 =
 * First public release

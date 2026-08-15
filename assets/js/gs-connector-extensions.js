@@ -45,7 +45,6 @@ jQuery(document).ready(function (jQuery) {
         loaderSpan.removeClass("loading");
 
         if (response.success) {
-          // ✅ Install success
           button.hide();
 
           button
@@ -148,19 +147,42 @@ jQuery(document).ready(function (jQuery) {
    */
 
   let selectedPluginSlug = "";
+  let $selectedDeactivateBtn = null;
+  let deactivating = false;
+
   // Open popup on deactivate click
   jQuery(".gscfff-deactivate-plugin").on("click", function (e) {
     selectedPluginSlug = jQuery(this).data("plugin");
+    $selectedDeactivateBtn = jQuery(this);
     jQuery("#gscfff-confirm-dective-popup-free").removeClass("d-none");
   });
   // Cancel button
   jQuery("#gscfff-dective-popup-cancel-free").on("click", function () {
     jQuery("#gscfff-confirm-dective-popup-free").addClass("d-none");
     selectedPluginSlug = "";
+    $selectedDeactivateBtn = null;
   });
   // Confirm deactivate
   jQuery("#gscfff-deactive-popup-confirm-free").on("click", function () {
+    jQuery("#gscfff-confirm-dective-popup-free").addClass("d-none");
+
     if (!selectedPluginSlug) return;
+
+    // Prevent duplicate requests
+    if (deactivating) return;
+    deactivating = true;
+
+    // Show the loader next to the clicked plugin and disable its button
+    var $loader = $selectedDeactivateBtn
+      ? $selectedDeactivateBtn.siblings(".loading-sign-deactive")
+      : jQuery();
+    $loader.addClass("loading");
+    if ($selectedDeactivateBtn) {
+      $selectedDeactivateBtn
+        .addClass("common-disable")
+        .css("pointer-events", "none");
+    }
+
     jQuery.ajax({
       url: ajaxurl,
       type: "POST",
@@ -172,9 +194,29 @@ jQuery(document).ready(function (jQuery) {
       },
       success: function (response) {
         if (response.success) {
-          jQuery("#gscfff-confirm-dective-popup-free").addClass("d-none");
+          // Keep the loader visible while the page reloads
           location.reload();
+        } else {
+          // Failed: hide loader, re-enable button
+          $loader.removeClass("loading");
+          if ($selectedDeactivateBtn) {
+            $selectedDeactivateBtn
+              .removeClass("common-disable")
+              .css("pointer-events", "");
+          }
         }
+      },
+      error: function () {
+        // Error: hide loader, re-enable button
+        $loader.removeClass("loading");
+        if ($selectedDeactivateBtn) {
+          $selectedDeactivateBtn
+            .removeClass("common-disable")
+            .css("pointer-events", "");
+        }
+      },
+      complete: function () {
+        deactivating = false;
       },
     });
   });
@@ -199,5 +241,37 @@ jQuery(document).ready(function (jQuery) {
         }
       });
     });
+  });
+});
+jQuery(document).ready(function ($) {
+  $(".gscff-pro-counter").each(function () {
+    let $this = $(this);
+    let countTo = parseFloat($this.attr("data-count"));
+
+    $({ countNum: 0 }).animate(
+      {
+        countNum: countTo,
+      },
+      {
+        duration: 2500,
+        easing: "swing",
+
+        step: function () {
+          if (countTo % 1 !== 0) {
+            $this.text(this.countNum.toFixed(1));
+          } else {
+            $this.text(Math.floor(this.countNum));
+          }
+        },
+
+        complete: function () {
+          if (countTo % 1 !== 0) {
+            $this.text(countTo.toFixed(1));
+          } else {
+            $this.text(countTo);
+          }
+        },
+      },
+    );
   });
 });

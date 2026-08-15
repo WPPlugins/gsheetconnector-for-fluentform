@@ -111,13 +111,15 @@ if (!defined('ABSPATH')) {
                                 </label>
                             </div>
                             <div>
+                                <?php $gscfff_beta_checked = (int) get_option('gscfff_beta_setting', 0); ?>
                                 <input type="hidden" name="gscfff_fluentform_beta" value="No">
                                 <div class="custom-check">
                                     <input type="checkbox"
                                         class="check-toggle"
                                         id="gscfff_fluentform_beta"
                                         name="gscfff_fluentform_beta"
-                                        value="Yes">
+                                        value="Yes"
+                                        <?php checked($gscfff_beta_checked, 1); ?>>
                                     <label for="gscfff_fluentform_beta" class="button-toggle"></label>
                                 </div>
                             </div>
@@ -146,11 +148,12 @@ if (!defined('ABSPATH')) {
                     </div>
                 </div>
                 <div class="text-right mt-30">
-                    <input type="button" class="btn btn-primary"
+                    <span class="loading-beta-free"></span>
+                    <input type="button" class="btn btn-primary common-disable"
                         name="gscfff_fluentform_save_beta" id="gscfff_fluentform_save_beta"
                         value="<?php echo esc_html__("Save Settings", 'gsheetconnector-for-fluentform'); ?>" />
-                    <div id="gscfff-beta-popup" class="gscfff-beta-popup d-none">
-                        <p id="gscfff-beta-msg"></p>
+                    <div id="gscfff-beta-popup" class="gscfff-beta-popup gsc-msg gsc-success d-none fw-400 text-dark text-center pt-10 pb-10 manual-margin"><?php echo esc_html__("Beta settings updated successfully.", 'gsheetconnector-for-fluentform'); ?>
+
                     </div>
                 </div>
                 <input type="hidden" name="gscfff-fluentform-setting-ajax-nonce" id="gscfff-fluentform-setting-ajax-nonce"

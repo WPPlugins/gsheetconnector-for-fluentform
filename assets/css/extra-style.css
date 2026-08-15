@@ -159,10 +159,6 @@ html {
   border-color: #16a34a !important;
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15) !important;
 }
-.btn:active,
-input[type="submit"]:active {
-  transform: scale(0.95);
-}
 .gsff-free .auto-select {
   position: relative;
   width: 100%;
@@ -212,24 +208,31 @@ input[type="submit"]:active {
   text-transform: lowercase;
 }
 .gsff-free .btn {
+  box-shadow: none;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: none;
   display: inline-block;
-  line-height: 2.30769231;
-  padding: 4px 30px !important;
-  text-transform: uppercase;
-  font-size: 15px;
-  font-weight: 600;
+  margin: 0;
   cursor: pointer;
-  transition: 0.3s;
-  border: none;
-  transition: all 0.3s ease;
+  border-width: 1px;
+  border-style: solid;
+  text-align: center;
+  padding: 8px 16px;
+  line-height: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 5px;
 }
 .gsff-free .btn-primary {
   background-color: var(--primary);
   color: var(--text-white);
+  border: 1px solid var(--primary);
 }
 .gsff-free .deactivate-btn {
   background: var(--bg-deactivate);
   color: var(--btn-deactive-text-normal);
+  border: 1px solid var(--bg-deactivate);
 }
 .gsff-free .btn-reset {
   background-color: #000 !important;
@@ -251,15 +254,23 @@ input[type="submit"]:active {
   cursor: not-allowed !important;
 }
 .gsff-free .common-disable:disabled {
-  line-height: 2.30769231;
-  padding: 4px 30px;
-  text-transform: uppercase;
-  font-size: 15px;
-  font-weight: 600;
-  background: #199436;
-  border: none;
+  box-shadow: none;
   color: #fff;
+  text-decoration: none;
+  text-shadow: none;
+  display: inline-block;
+  margin: 0;
   cursor: pointer;
+  border-width: 1px;
+  border-style: solid;
+  text-align: center;
+  padding: 8px 16px;
+  line-height: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 5px;
+  background-color: var(--primary);
+  color: var(--text-white);
 }
 /*Start pop up to Display Message*/
 .gsff-free .gscfff-popup-overlay {
@@ -512,6 +523,7 @@ input[type="submit"]:active {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+  align-items: center;
 }
 .gsff-free .gsc-btn-upgrade {
   background: #199436;
@@ -620,6 +632,7 @@ input[type="submit"]:active {
 .gsff-free .gsc-ad-actions {
   display: flex;
   align-items: center;
+  gap: 10px;
 }
 .gsff-free .gsc-btn-ad {
   background: #199436;

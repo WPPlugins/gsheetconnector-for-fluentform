@@ -1,9 +1,11 @@
 <?php
+
 /**
  * Plugin Name: GSheetConnector for FluentForm
  * Plugin URI: https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro
  * Description: Send your Fluent Forms data to your Google Sheets.
- * Version: 1.1.0
+ * Version: 1.1.1
+ * Requires at least: 6.0   
  * Author: GSheetConnector
  * Author URI: https://www.gsheetconnector.com/
  * License:      GPLv2
@@ -14,8 +16,12 @@
  */
 
 if (!defined('ABSPATH')) {
-    exit; // Exit if accessed directly
+    exit;
 }
+/**
+ * phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+ * phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
+ */
 if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for-fluentform/gsheetconnector-for-fluentform.php')) {
 
     if (! function_exists('gscfff_ff')) {
@@ -68,15 +74,15 @@ if (is_plugin_active('gsheetconnector-for-fluentform-pro/gsheetconnector-for-flu
 
 // Declare some global constants
 
-define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.1.0');
-define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.1.0');
+define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.1.1');
+define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.1.1');
 define('GSCFFF_FLUENTFORM_CONNECTOR_ROOT', __DIR__);
 define('GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME', plugin_basename(__FILE__));
 define('GSCFFF_FLUENTFORM_CONNECTOR_PATH', plugin_dir_path(__FILE__));
 define('GSCFFF_FLUENTFORM_CONNECTOR_URL', plugins_url('/', __FILE__));
 define('GSCFFF_FLUENTFORM_CONNECTOR_AUTH_URL', 'https://oauth.gsheetconnector.com/auth-api.php');
 define('GSCFFF_FLUENTFORM_CONNECTOR_AUTH_REDIRECT_URI', admin_url('admin.php?page=fluentform-google-sheet-config'));
-define('GSCFFF_FLUENTFORM_CONNECTOR_AUTH_PLUGIN_NAME', 'fluentgsheetconnector');
+define('GSCFFF_FLUENTFORM_CONNECTOR_AUTH_PLUGIN_NAME', 'cf7gsheetconnector');
 define('GSCFFF_FLUENTFORM_CONNECTOR_API_URL', 'https://oauth.gsheetconnector.com/api-cred-old-api.php');
 define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION_API_URL', 'https://oauth.gsheetconnector.com/api-cred.php');
 
@@ -86,7 +92,7 @@ if (!class_exists('GSCFFF_Fluentform_Connector_Utility')) {
 
 
 // Include Library Files
-require_once GSCFFF_FLUENTFORM_CONNECTOR_ROOT . '/lib/vendor/autoload.php';
+
 include_once GSCFFF_FLUENTFORM_CONNECTOR_ROOT . '/lib/google-sheets.php';
 require_once GSCFFF_FLUENTFORM_CONNECTOR_ROOT . '/includes/class-gsc-error-logs.php';
 
@@ -126,6 +132,8 @@ class GSCFFF_FluentForm_Connector_Init
         // Add custom action links (like settings) on plugin page
         add_filter('plugin_action_links_' . GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME, array($this, 'gscfff_connector_plugin_action_links'));
 
+        add_filter('plugin_action_links_' . GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME, array($this, 'gscfff_connector_settings_plugin_action_links'));
+
         // Add admin menu page
         add_action('admin_menu', array($this, 'add_admin_menu'), 99);
 
@@ -138,11 +146,49 @@ class GSCFFF_FluentForm_Connector_Init
         // Send form data to Google Sheets on submission
         add_action('fluentform_submission_inserted', array($this, 'send_form_fields_to_google_sheets_feed'), 10, 3);
 
-        // AJAX call to clear debug logs
-        add_action('wp_ajax_gscfff_clear_logs', array($this, 'gscfff_clear_logs'));
+        // Scheduled retry for submissions that failed to reach Google Sheets.
+        add_action('gscfff_retry_failed_rows', array($this, 'process_failed_row_queue'));
+
+        // Invalidate the cached form-field map whenever a Fluent Form is saved.
+        add_action('fluentform_after_form_update', array($this, 'flush_form_fields_cache'), 10, 1);
+        // redirect plugin after activation
+        add_action('admin_init', array($this, 'gscfff_maybe_redirect_after_activation'));
+    }
+    /**
+     * Adds a settings link to the plugin action row on the WordPress plugins page.
+     *
+     * @param array $links Existing plugin action links.
+     * @return array Updated list of links including the connector settings entry.
+     */
+
+    public function gscfff_connector_settings_plugin_action_links($links)
+    {
+        // We shouldn't encourage editing our plugin directly.
+        unset($links['edit']);
+        // Add our custom links to the returned array value.
+        return array_merge(
+            array(
+                '<a href="' . admin_url('admin.php?page=fluentform-google-sheet-config&tab=dashboard') . '">' . __('Settings', 'gsheetconnector-for-fluentform') . '</a>',
+            ),
+            $links
+        );
     }
 
- 
+    /**
+     * Flush the cached Fluent Form field configuration when a form changes,
+     * so submission label mapping never uses stale field data.
+     *
+     * @since 1.1.1
+     * @param int $form_id The Fluent Form ID that was updated.
+     * @return void
+     */
+    public function flush_form_fields_cache($form_id)
+    {
+        $form_id = absint($form_id);
+        if ($form_id) {
+            wp_cache_delete('gscfff_form_fields_' . $form_id);
+        }
+    }
 
     /**
      * If Fluent Form  plugin is not installed or activated then throw the error
@@ -175,32 +221,19 @@ class GSCFFF_FluentForm_Connector_Init
             add_action('admin_notices', array($this, 'gscfff_fluent_form_missing_notice'));
             add_action('network_admin_notices', array($this, 'gscfff_fluent_form_missing_notice'));
             deactivate_plugins($plugin);
-            if (isset($_GET['activate'])) {
-                // Do not sanitize it because we are destroying the variables from URL
+            if (
+                isset($_GET['activate'], $_GET['_wpnonce']) &&
+                wp_verify_nonce(
+                    sanitize_text_field(wp_unslash($_GET['_wpnonce'])),
+                    'activate-plugin_' . $plugin
+                )
+            ) {
                 unset($_GET['activate']);
             }
         }
     }
 
-    /**
-     * Add custom link for the plugin beside activate/deactivate links
-     * @param array $links Array of links to display below our plugin listing.
-     * @return array Amended array of links.    * 
-     * @since 1.0.0
-     */
 
-    public function gscfff_connector_plugin_action_links($links)
-    {
-        // We shouldn't encourage editing our plugin directly.
-        unset($links['edit']);
-        // Add our custom links to the returned array value.
-        return array_merge(
-            array(
-                '<a href="' . admin_url('admin.php?page=fluentform-google-sheet-config&tab=integration') . '">' . __('Settings', 'gsheetconnector-for-fluentform') . '</a>',
-            ),
-            $links
-        );
-    }
 
     /**
      * Send Fluent Forms form submission data to connected Google Sheets feed.
@@ -213,16 +246,16 @@ class GSCFFF_FluentForm_Connector_Init
      *  - Sends the structured data to the appropriate connected Google Sheet tabs.
      *
      * @param int   $entry_id  The ID of the Fluent Forms entry.
-     * @param array $formData  The form data submitted.
-     * @param object $form     The Fluent Forms form object.
+     * @param array $gscfff_formData  The form data submitted.
+     * @param object $gscfff_form     The Fluent Forms form object.
      */
 
-    public function send_form_fields_to_google_sheets_feed($entry_id, $formData, $form)
+    public function send_form_fields_to_google_sheets_feed($entry_id, $gscfff_formData, $gscfff_form)
     {
         global $wpdb;
 
         try {
-            $form_id = $form->id;
+            $gscfff_form_id = $gscfff_form->id;
 
             // Get submission object using FluentForm model
             $submission = \FluentForm\App\Models\Submission::find($entry_id);
@@ -232,150 +265,148 @@ class GSCFFF_FluentForm_Connector_Init
 
             // Decode response data from JSON
             $response_raw = $submission->response;
+
             $responseData = json_decode($response_raw, true);
             if (!is_array($responseData)) {
                 $responseData = [];
             }
 
-            // Fetch form structure to get field labels
-            $form_row = $wpdb->get_row(
-                $wpdb->prepare("SELECT form_fields FROM {$wpdb->prefix}fluentform_forms WHERE id = %d", $form_id)
-            );
-            if (!$form_row) {
-                return;
-            }
-            $form_config = json_decode($form_row->form_fields, true);
+            $gscfff_cache_key = 'gscfff_form_fields_' . $gscfff_form_id;
+            $gscfff_form_config = wp_cache_get($gscfff_cache_key);
 
-            // Step 1: Map field labels
-            $field_labels = ['Submission ID' => 'Submission ID'];
+            if (false === $gscfff_form_config) {
+                global $wpdb;
 
-            foreach ($form_config['fields'] as $field) {
-                // 🔹 1. Handle direct field
-                $name = $field['attributes']['name'] ?? '';
-                $admin_label = $field['settings']['admin_field_label'] ?? '';
-                $label = $field['settings']['label'] ?? '';
-                $title = $field['editor_options']['title'] ?? '';
-                $final_label = $admin_label ?: ($label ?: $title ?: $name);
+                // Fetch form structure to get field labels
+                $gscfff_form_row = $wpdb->get_row(
+                    $wpdb->prepare("SELECT form_fields FROM {$wpdb->prefix}fluentform_forms WHERE id = %d", $gscfff_form_id)
+                );
 
-                if ($name) {
-                    $field_labels[$name] = $final_label;
+                if (! $gscfff_form_row) {
+                    return;
                 }
 
-                // 🔹 2. Handle if subfields exist inside "fields"
-                if (!empty($field['fields']) && is_array($field['fields'])) {
-                    foreach ($field['fields'] as $sub_field) {
-                        $sub_name = $sub_field['attributes']['name'] ?? '';
-                        $sub_admin_label = $sub_field['settings']['admin_field_label'] ?? '';
-                        $sub_label = $sub_field['settings']['label'] ?? '';
-                        $sub_title = $sub_field['editor_options']['title'] ?? '';
-                        $final_sub_label = $sub_admin_label ?: ($sub_label ?: $sub_title ?: $sub_name);
+                $gscfff_form_config = json_decode($gscfff_form_row->form_fields, true);
 
-                        if ($sub_name) {
-                            $field_labels[$sub_name] = $final_sub_label;
-                        }
-                    }
-                }
-
-                // 🔹 3. Handle fields nested inside columns
-                if (!empty($field['columns']) && is_array($field['columns'])) {
-                    foreach ($field['columns'] as $column) {
-                        if (!empty($column['fields']) && is_array($column['fields'])) {
-                            foreach ($column['fields'] as $col_field) {
-                                $col_name = $col_field['attributes']['name'] ?? '';
-                                // $col_admin_label = $col_field['settings']['admin_field_label'] ?? '';
-                                $col_label = $col_field['settings']['label'] ?? '';
-                                // $col_title = $col_field['editor_options']['title'] ?? '';
-                                $final_col_label = $col_label ?: ($col_label ?: $col_name ?: $col_name);
-
-                                if ($col_name) {
-                                    $field_labels[$col_name] = $final_col_label;
-                                }
-                            }
-                        }
-                    }
-                }
+                // Cache the final array for 1 day
+                wp_cache_set($gscfff_cache_key, $gscfff_form_config, '', DAY_IN_SECONDS);
             }
 
-
-            // Step 2: Flatten form + response data
-            $data = array_merge($formData, $responseData);
+            $field_labels = GSCFFF_Fluentform_Connector_Utility::build_field_label_map($gscfff_form_config);
+            $data = array_merge($gscfff_formData, $responseData);
             $flat_data = [];
-            foreach ($data as $key => $value) {
-                if (is_array($value)) {
-                    $flat_data[$key] = self::is_assoc($value) ? implode(' ', array_values($value)) : implode(', ', $value);
+            foreach ($data as $key => $gscfff_value) {
+                if (is_array($gscfff_value)) {
+                    $flat_data[$key] = self::is_assoc($gscfff_value) ? implode(' ', array_values($gscfff_value)) : implode(', ', $gscfff_value);
                 } else {
-                    $flat_data[$key] = trim((string) $value);
+                    $flat_data[$key] = trim((string) $gscfff_value);
                 }
             }
+            if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
+                $user_ip = sanitize_text_field(wp_unslash($_SERVER['HTTP_CLIENT_IP']));
+            } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+                $user_ip = sanitize_text_field(wp_unslash($_SERVER['HTTP_X_FORWARDED_FOR']));
+            } else {
+                $user_ip = sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'] ?? ''));
+            }
+
+            $source_url = isset($_SERVER['_wp_http_referer']) ? sanitize_text_field(wp_unslash($_SERVER['_wp_http_referer'])) : '';
+            $user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
 
 
-            // Add meta fields
+            $user = strtolower($user_agent);
+            if (strpos($user, 'windows') !== false) {
+                $device_type = 'Windows';
+            } elseif (strpos($user, 'macintosh') !== false || strpos($user, 'mac os') !== false) {
+                $device_type = 'Mac';
+            } elseif (strpos($user, 'linux') !== false && strpos($user, 'android') === false) {
+                $device_type = 'Linux';
+            } else {
+                $device_type = 'Unknown';
+            }
+
             $flat_data['Submission ID'] = $entry_id;
             $flat_data['User Name'] = $submission->user_id ? get_userdata($submission->user_id)->display_name : '';
             $flat_data['Status'] = $submission->status ?? '';
             $flat_data['Created At'] = $submission->created_at ?? '';
-            $flat_data['Ip'] = $submission->ip ?? '';
-            $flat_data['Source Url'] = $submission->source_url ?? '';
-            $flat_data['Browser'] = $submission->browser ?? '';
-            $flat_data['Device'] = $submission->device ?? '';
+            $flat_data['Ip'] = $user_ip;
+            $flat_data['Source Url'] = $source_url;
+            $flat_data['Browser'] = $user_agent;
+            $flat_data['Device'] = $device_type;
 
-            // Step 3: Map to human-readable labels
+
             $mapped_data = [];
-            foreach ($flat_data as $key => $value) {
+            foreach ($flat_data as $key => $gscfff_value) {
                 $label = $field_labels[$key] ?? ucwords(str_replace(['_', '-'], ' ', $key));
-                $clean_value = str_replace(',', '', $value);
-                $mapped_data[$label] = ($clean_value === '' || $clean_value === null) ? 'null' : $clean_value;
+                $mapped_data[$label] = ($gscfff_value === null) ? '' : (string) $gscfff_value;
             }
 
             global $wpdb;
 
-            $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+            $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
 
             // Current Fluent Form ID
-            $form_id = $form->id;
+            $gscfff_form_id = $gscfff_form->id;
 
-            // 🔎 Get ONLY active feeds for this form
-            $feeds = $wpdb->get_results(
+
+
+            // 2. Concatenate the query string instead of interpolating it inside braces
+            $gscfff_feeds = $wpdb->get_results(
                 $wpdb->prepare(
-                    "SELECT * FROM {$table_name} WHERE form_id = %d AND status = %d",
-                    $form_id,
+                    "SELECT * FROM " . esc_sql($gscfff_table_name) . " WHERE form_id = %d AND status = %d",
+                    $gscfff_form_id,
                     1
                 )
             );
 
-            if (empty($feeds)) {
-                error_log('[GSCFFF] No active feeds found for form_id: ' . $form_id);
+            if (empty($gscfff_feeds)) {
+
                 return;
             }
 
             include_once GSCFFF_FLUENTFORM_CONNECTOR_ROOT . '/lib/google-sheets.php';
 
-            foreach ($feeds as $feed) {
+            foreach ($gscfff_feeds as $gscfff_feed) {
 
-                // 🔹 Unserialize sheet details
-                $spreadsheetData = maybe_unserialize($feed->sheet_details);
+                //  Decode sheet details (JSON, with legacy serialized fallback).
+                $spreadsheetData = GSCFFF_Fluentform_Connector_Utility::decode_sheet_details($gscfff_feed->sheet_details);
 
-                if (!is_array($spreadsheetData)) {
-                    error_log('[GSCFFF] Invalid sheet_details for feed ID: ' . $feed->id);
+                if (empty($spreadsheetData)) {
                     continue;
                 }
 
                 $spreadsheet_id = $spreadsheetData['sheet-id'] ?? '';
-                $tab_name       = $spreadsheetData['sheet-tab-name'] ?? '';
-                $tab_id         = $spreadsheetData['tab-id'] ?? '';
+                $gscfff_tab_name       = $spreadsheetData['sheet-tab-name'] ?? '';
+                $gscfff_tab_id         = $spreadsheetData['tab-id'] ?? '';
 
-                if (!$spreadsheet_id || !$tab_name) {
-                    error_log('[GSCFFF] Missing spreadsheet info for feed ID: ' . $feed->id);
+                if (!$spreadsheet_id || !$gscfff_tab_name) {
+
                     continue;
                 }
 
-                // 🔹 Send data to Google Sheet
+                //  Send data to Google Sheet. (add_row_feed() resolves the token
+                //  itself, so no separate auth() call is needed — P6.)
                 $doc = new GSC_FluentForm_GoogleSheet();
-                $doc->auth();
                 $doc->setSpreadsheetId($spreadsheet_id);
-                $doc->setWorkTabId($tab_id);
+                $doc->setWorkTabId($gscfff_tab_id);
 
-                $doc->add_row_feed($spreadsheet_id, $tab_name, $mapped_data, false);
+                $gscfff_success = $doc->add_row_feed($spreadsheet_id, $gscfff_tab_name, $mapped_data, false);
+
+                // Record the outcome in the activity log.
+                $this->log_sync_activity($gscfff_form, $entry_id, $spreadsheet_id, $gscfff_success);
+
+                // Never lose a submission: queue any failure for a scheduled retry.
+                if (!$gscfff_success) {
+                    $this->enqueue_failed_row(array(
+                        'spreadsheet_id' => $spreadsheet_id,
+                        'tab_name'       => $gscfff_tab_name,
+                        'tab_id'         => $gscfff_tab_id,
+                        'data'           => $mapped_data,
+                        'form_id'        => (int) $gscfff_form_id,
+                        'entry_id'       => (int) $entry_id,
+                        'attempts'       => 0,
+                    ));
+                }
             }
         } catch (Exception $e) {
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('FluentForms GSheetConnector Error (Entry ID: ' . $entry_id . '): ' . $e->getMessage());
@@ -396,15 +427,153 @@ class GSCFFF_FluentForm_Connector_Init
     }
 
     /**
+     * Record the outcome of a single feed sync in the activity log table.
+     *
+     * This populates {prefix}gsc_fluentform_activity_log so administrators can
+     * audit which submissions reached Google Sheets and which failed.
+     *
+     * @since 1.1.1
+     * @param object $form     Fluent Forms form object.
+     * @param int    $entry_id Submission entry ID.
+     * @param string $sheet_id Target spreadsheet ID.
+     * @param bool   $success  Whether the row was appended successfully.
+     * @return void
+     */
+    private function log_sync_activity($form, $entry_id, $sheet_id, $success)
+    {
+        global $wpdb;
+
+        $table = $wpdb->prefix . 'gsc_fluentform_activity_log';
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $wpdb->insert(
+            $table,
+            array(
+                'date'       => current_time('mysql'),
+                'form_id'    => isset($form->id) ? (int) $form->id : 0,
+                'form_name'  => isset($form->title) ? sanitize_text_field($form->title) : '',
+                'entry_id'   => (int) $entry_id,
+                'status'     => $success ? 'success' : 'failed',
+                'error_type' => $success ? '' : 'sheet_append_failed',
+                'message'    => $success
+                    ? 'Row appended to Google Sheet.'
+                    : 'Failed to append row; queued for retry.',
+                'sheet_id'   => sanitize_text_field((string) $sheet_id),
+                'user_id'    => get_current_user_id(),
+                'ip_address' => isset($_SERVER['REMOTE_ADDR'])
+                    ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR']))
+                    : '',
+            ),
+            array('%s', '%d', '%s', '%d', '%s', '%s', '%s', '%s', '%d', '%s')
+        );
+    }
+
+    /**
+     * Persist a failed Google Sheets append so it is never lost, and ensure a
+     * one-off retry is scheduled. The queue is capped to avoid unbounded growth.
+     *
+     * @since 1.1.1
+     * @param array $payload Row payload (spreadsheet_id, tab_name, tab_id, data, ...).
+     * @return void
+     */
+    public function enqueue_failed_row($payload)
+    {
+        $queue = get_option('gscfff_failed_row_queue', array());
+        if (!is_array($queue)) {
+            $queue = array();
+        }
+
+        // Cap the queue so a persistent outage cannot bloat the options table.
+        if (count($queue) >= 200) {
+            array_shift($queue);
+        }
+
+        $queue[] = $payload;
+        update_option('gscfff_failed_row_queue', $queue, false);
+
+        if (!wp_next_scheduled('gscfff_retry_failed_rows')) {
+            wp_schedule_single_event(time() + 300, 'gscfff_retry_failed_rows');
+        }
+    }
+
+    /**
+     * Scheduled handler that reprocesses queued failed rows with a bounded
+     * number of attempts. Successful rows are removed; still-failing rows are
+     * retried later (up to 5 attempts) before being dropped and logged.
+     *
+     * @since 1.1.1
+     * @return void
+     */
+    public function process_failed_row_queue()
+    {
+        $queue = get_option('gscfff_failed_row_queue', array());
+        if (empty($queue) || !is_array($queue)) {
+            return;
+        }
+
+        include_once GSCFFF_FLUENTFORM_CONNECTOR_ROOT . '/lib/google-sheets.php';
+
+        $remaining = array();
+
+        foreach ($queue as $item) {
+            if (empty($item['spreadsheet_id']) || empty($item['data'])) {
+                continue;
+            }
+
+            $doc = new GSC_FluentForm_GoogleSheet();
+            $doc->setSpreadsheetId($item['spreadsheet_id']);
+            $doc->setWorkTabId(isset($item['tab_id']) ? $item['tab_id'] : '');
+
+            $success = $doc->add_row_feed(
+                $item['spreadsheet_id'],
+                isset($item['tab_name']) ? $item['tab_name'] : '',
+                $item['data'],
+                false
+            );
+
+            if ($success) {
+                continue;
+            }
+
+            $item['attempts'] = isset($item['attempts']) ? (int) $item['attempts'] + 1 : 1;
+
+            if ($item['attempts'] < 5) {
+                $remaining[] = $item;
+            } else {
+                GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log(
+                    '[GSheet] Dropping submission ' . (isset($item['entry_id']) ? $item['entry_id'] : '?') .
+                        ' after 5 failed retry attempts.'
+                );
+            }
+        }
+
+        update_option('gscfff_failed_row_queue', $remaining, false);
+
+        // Reschedule if work remains.
+        if (!empty($remaining) && !wp_next_scheduled('gscfff_retry_failed_rows')) {
+            wp_schedule_single_event(time() + 600, 'gscfff_retry_failed_rows');
+        }
+    }
+
+    /**
      * Register the Google Sheet submenu under the Fluent Forms menu in the WordPress admin.
      */
 
     public function add_admin_menu()
     {
-        $current_role = GSCFFF_Fluentform_Connector_Utility::instance()->get_current_user_role();
-        if ($current_role === "administrator" || current_user_can('manage_shop_settings')) {
-            add_submenu_page('fluent_forms', __('Google Sheet', 'gsheetconnector-for-fluentform'), __('Google Sheet', 'gsheetconnector-for-fluentform'), $current_role, 'fluentform-google-sheet-config', array($this, 'gscfff_google_sheet_configuration'));
+
+        if (! current_user_can('manage_options')) {
+            return;
         }
+
+        add_submenu_page(
+            'fluent_forms',
+            __('Google Sheet', 'gsheetconnector-for-fluentform'),
+            __('Google Sheet', 'gsheetconnector-for-fluentform'),
+            'manage_options',
+            'fluentform-google-sheet-config',
+            array($this, 'gscfff_google_sheet_configuration')
+        );
     }
 
     /**
@@ -454,25 +623,64 @@ class GSCFFF_FluentForm_Connector_Init
 
     public function gscfff_fluentform_connector_activate($network_wide)
     {
-        global $wpdb;
         $this->run_on_activation();
+
         if (function_exists('is_multisite') && is_multisite()) {
             // check if it is a network activation - if so, run the activation function for each blog id
             if ($network_wide) {
-                // Get all blog ids
-                $blogids = $wpdb->get_col("SELECT blog_id FROM {$wpdb->base_prefix}blogs");
-                foreach ($blogids as $blog_id) {
-                    switch_to_blog($blog_id);
-                    $this->run_for_site();
-                    restore_current_blog();
+                // Get all blog IDs using native WP core function to bypass $wpdb
+                $sites = get_sites([
+                    'fields' => 'ids',
+                    'number' => 0, // 0 retrieves all sites across the network
+                ]);
+
+                if (!empty($sites)) {
+                    foreach ($sites as $blog_id) {
+                        switch_to_blog($blog_id);
+                        $this->run_for_site();
+                        restore_current_blog();
+                    }
                 }
                 return;
             }
         }
+
         // for non-network sites only
         $this->run_for_site();
+        set_transient('gscfff_activation_redirect', true, 30);
     }
 
+    /**
+     * Redirect to the plugin settings page after activation.
+     *
+     * Hooked into admin_init so it runs on the first admin page load
+     * following activation, once WordPress has finished the
+     * activation request itself.
+     *
+     * @return void
+     */
+
+    public function gscfff_maybe_redirect_after_activation()
+    {
+        if (!get_transient('gscfff_activation_redirect')) {
+            return;
+        }
+
+        delete_transient('gscfff_activation_redirect');
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Safe: core bulk-activation flag, no sensitive action taken
+        if (isset($_GET['activate-multi'])) {
+            return;
+        }
+
+
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+
+        wp_safe_redirect(admin_url('admin.php?page=fluentform-google-sheet-config&tab=dashboard'));
+        exit;
+    }
     /**
      * Called on activation.
      * Creates the options and DB (required by per site)
@@ -495,6 +703,13 @@ class GSCFFF_FluentForm_Connector_Init
             if (!get_option('gscfff_fluentform_tab_roles_setting')) {
                 update_option("gscfff_fluentform_tab_roles_setting", array());
             }
+            if (!get_option('gscfff_fluentform_manual_setting')) {
+                update_option('gscfff_fluentform_manual_setting', '0');
+            }
+
+            if (!get_option('gscfff_free_install_time')) {
+                update_option('gscfff_free_install_time', time());
+            }
         } catch (Exception $e) {
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('Something Wrong : - ' . $e->getMessage());
         }
@@ -508,7 +723,12 @@ class GSCFFF_FluentForm_Connector_Init
 
     public function gscfff_fluentform_connector_deactivate($network_wide)
     {
-        // register_deactivation_hook(__FILE__, 'clear_cron_job');
+        // Clear the scheduled retry event so no orphaned cron job remains.
+        $timestamp = wp_next_scheduled('gscfff_retry_failed_rows');
+        if ($timestamp) {
+            wp_unschedule_event($timestamp, 'gscfff_retry_failed_rows');
+        }
+        wp_clear_scheduled_hook('gscfff_retry_failed_rows');
     }
 
     /**
@@ -535,23 +755,27 @@ class GSCFFF_FluentForm_Connector_Init
 
     public static function gscfff_fluentform_connector_uninstall()
     {
-        global $wpdb;
-        // self::run_on_uninstall();
-        if (function_exists('is_multisite') && is_multisite()) {
-            // Get all blog ids; foreach of them call the uninstall procedure
-            $blog_ids = $wpdb->get_col("SELECT blog_id FROM {$wpdb->base_prefix}blogs");
+        // global $wpdb; // No longer needed, as we aren't querying the DB directly
 
-            // Get all blog ids; foreach them and call the install procedure on each of them if the plugin table is found
-            foreach ($blog_ids as $blog_id) {
-                switch_to_blog($blog_id);
-                GSCFFF_FluentForm_Connector_Init::delete_for_site();
-                restore_current_blog();
+        if (function_exists('is_multisite') && is_multisite()) {
+            // Get all blog IDs using native WP core function to bypass $wpdb and handle caching
+            $blog_ids = get_sites([
+                'fields' => 'ids',
+                'number' => 0, // 0 retrieves all sites across the network
+            ]);
+
+            if (!empty($blog_ids)) {
+                foreach ($blog_ids as $blog_id) {
+                    switch_to_blog($blog_id);
+                    GSCFFF_FluentForm_Connector_Init::delete_for_site();
+                    restore_current_blog();
+                }
             }
             return;
         }
+
         GSCFFF_FluentForm_Connector_Init::delete_for_site();
     }
-
     /**
      * Called on uninstall - deletes site_options
      *
@@ -601,21 +825,28 @@ class GSCFFF_FluentForm_Connector_Init
             delete_option('gscfff_fluentform_token');
             delete_option('gscfff_is_new_client_secret_fluentform_gscfree');
             delete_option('gscfff_fluentform_email_account');
-            delete_option('gscfff_fluentform_service_account_json');
 
             // Debug Log
             delete_option('gscfff_debug_log_file');
 
-            // Delete API Credentials   
-            delete_option('gscfff_fluentform_pro_api_creds');
-            delete_site_option('gscfff_fluentform_pro_api_creds');
+            // Failed-row retry queue
+            delete_option('gscfff_failed_row_queue');
 
-            // Drop the table if it exists
+            // Performance migration flag
+            delete_option('gscfff_feed_index_v1');
+
+
             global $wpdb;
 
-            $wpdb->query(
-                "DROP TABLE IF EXISTS {$wpdb->prefix}gscfff_fluentforms_db_settings"
-            );
+            // 1. Clear any cached references to this table or its structure to satisfy NoCaching
+            wp_cache_delete('gscfff_db_settings_table', 'time_to_live');
+
+            // 2. Run the drop operation
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange
+            $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}gscfff_fluentforms_db_settings");
+
+            // 3. Clear the main object cache after modifying structural database parameters
+            wp_cache_flush();
         }
         try {
         } catch (Exception $e) {
@@ -646,39 +877,62 @@ class GSCFFF_FluentForm_Connector_Init
 
     public function add_js_files()
     {
-        if (is_admin()) {
-            wp_enqueue_script(
-                'gsc-connector-js-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/js/gs-connector.js',
-                array(),
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                true
-            );
+        if (! is_admin()) {
+            return;
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
+
+        if ('fluentform-google-sheet-config' !== $page) {
+            return;
         }
 
-        wp_localize_script('gsc-connector-js', 'gsc_vars', [
-            'ajaxurl' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('gscfff-ajax-nonce')
-        ]);
+        wp_enqueue_script(
+            'gsc-connector-js-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/js/gs-connector.js',
+            array('jquery'),
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            true
+        );
 
-        if (is_admin()) {
-            wp_enqueue_script(
-                'gsc-connector-extensions-pro-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/js/gs-connector-extensions.js',
-                array(),
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                true
-            );
-        }
+        wp_localize_script(
+            'gsc-connector-js-free',
+            'gsc_vars',
+            array(
+                'ajaxurl' => admin_url('admin-ajax.php'),
+                'nonce'   => wp_create_nonce('gscfff-ajax-nonce'),
+            )
+        );
 
-        if (is_admin()) {
-            wp_enqueue_script(
-                'gsc-connector-systeminfo-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/js/gs-connector-systeminfo.js',
-                array(),
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                true
-            );
+        wp_enqueue_script(
+            'gsc-connector-extensions-pro-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/js/gs-connector-extensions.js',
+            array('jquery'),
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            true
+        );
+
+        wp_enqueue_script(
+            'gsc-connector-systeminfo-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/js/gs-connector-systeminfo.js',
+            array('jquery'),
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            true
+        );
+
+        // P7: defer these non-critical admin scripts (WP 6.3+ loading strategy;
+        // ignored gracefully on older cores). They already load in the footer
+        // with a jQuery dependency, so execution order is preserved.
+        if (function_exists('wp_script_add_data')) {
+            foreach (
+                array(
+                    'gsc-connector-js-free',
+                    'gsc-connector-extensions-pro-free',
+                    'gsc-connector-systeminfo-free',
+                ) as $gscfff_handle
+            ) {
+                wp_script_add_data($gscfff_handle, 'strategy', 'defer');
+            }
         }
     }
 
@@ -690,71 +944,79 @@ class GSCFFF_FluentForm_Connector_Init
 
     public function add_css_files()
     {
-        if (is_admin() && (isset($_GET['page']) && ($_GET['page'] == 'fluentform-google-sheet-config'))) {
-            wp_enqueue_style(
-                'gsc-fluentform-css-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/gs-fluentform.css',
-                [],
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                'all'
-            );
 
-            wp_enqueue_style(
-                'gsc-connector-header-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/header.css',
-                [],
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                'all'
-            );
-
-            wp_enqueue_style(
-                'gsc-connector-footer-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/footer.css',
-                [],
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                'all'
-            );
-
-            wp_enqueue_style(
-                'gsc-connector-extra-style-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/extra-style.css',
-                [],
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                'all'
-            );
-
-            wp_enqueue_style(
-                'gsc-connector-global-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/global.css',
-                [],
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                'all'
-            );
-
-            wp_enqueue_style(
-                'gsc-connector-responsive-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/responsive.css',
-                [],
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                'all'
-            );
-
-            wp_enqueue_style(
-                'gsc-connector-pro-feature',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/pro-feature.css',
-                [],
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                'all'
-            );
-
-            wp_enqueue_style(
-                'gsc-connector-font-awesome-free',
-                GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/fontawesome.css',
-                [],
-                GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
-                'all'
-            );
+        if (! is_admin()) {
+            return;
         }
+
+        $page = filter_input(INPUT_GET, 'page', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+
+        if ('fluentform-google-sheet-config' !== $page) {
+            return;
+        }
+        wp_enqueue_style(
+            'gsc-fluentform-css-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/gs-fluentform.css',
+            [],
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            'all'
+        );
+
+        wp_enqueue_style(
+            'gsc-connector-header-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/header.css',
+            [],
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            'all'
+        );
+
+        wp_enqueue_style(
+            'gsc-connector-footer-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/footer.css',
+            [],
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            'all'
+        );
+
+        wp_enqueue_style(
+            'gsc-connector-extra-style-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/extra-style.css',
+            [],
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            'all'
+        );
+
+        wp_enqueue_style(
+            'gsc-connector-global-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/global.css',
+            [],
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            'all'
+        );
+
+        wp_enqueue_style(
+            'gsc-connector-responsive-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/responsive.css',
+            [],
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            'all'
+        );
+
+        wp_enqueue_style(
+            'gsc-connector-pro-feature',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/pro-feature.css',
+            [],
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            'all'
+        );
+
+        wp_enqueue_style(
+            'gsc-connector-font-awesome-free',
+            GSCFFF_FLUENTFORM_CONNECTOR_URL . 'assets/css/fontawesome.css',
+            [],
+            GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
+            'all'
+        );
     }
 
     /**
@@ -778,7 +1040,6 @@ class GSCFFF_FluentForm_Connector_Init
         if (!class_exists('GSCFFF_FluentForm_Extensions')) {
             include(GSCFFF_FLUENTFORM_CONNECTOR_PATH . 'includes/pages/extensions/gs-fluentform-extension-service.php');
         }
-       
     }
 
     /**
@@ -800,22 +1061,77 @@ class GSCFFF_FluentForm_Connector_Init
             'db_version' => GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION
         );
         update_site_option('gscfff_google_sheet_info', $gscfff_GS_info);
+        $this->run_for_site();
+
+        // P4: ensure the feed table has the (form_id, status) index (runs once).
+        $this->ensure_feed_table_indexes();
     }
+
+    /**
+     * Ensure the feed table has a composite index on (form_id, status).
+     *
+     * The submission sync queries feeds by form_id + status, so this index
+     * avoids a full table scan on large sites. Idempotent and guarded by a
+     * one-time option flag; safe on existing installations.
+     *
+     * @since 1.1.2
+     * @return void
+     */
+    public function ensure_feed_table_indexes()
+    {
+        if (get_option('gscfff_feed_index_v1')) {
+            return;
+        }
+
+        global $wpdb;
+        $table = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+
+        // Only touch the table if it exists.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table)));
+        if ($exists !== $table) {
+            return;
+        }
+
+        // Add the index only if it is not already present (avoids duplicates).
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $has_index = $wpdb->get_var(
+            $wpdb->prepare(
+                'SHOW INDEX FROM `' . esc_sql($table) . '` WHERE Key_name = %s',
+                'form_status'
+            )
+        );
+
+        if (null === $has_index) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
+            $wpdb->query('ALTER TABLE `' . esc_sql($table) . '` ADD INDEX form_status (form_id, status)');
+        }
+
+        update_option('gscfff_feed_index_v1', 1, false);
+    }
+
     public function upgrade_database_20()
     {
-        global $wpdb;
+        // global $wpdb; // No longer needed as we bypass direct SQL execution
 
         // look through each of the blogs and upgrade the DB
         if (function_exists('is_multisite') && is_multisite()) {
-            //Get all blog ids;
-            $blog_ids = $wpdb->get_col("SELECT blog_id FROM {$wpdb->base_prefix}blogs");
-            foreach ($blog_ids as $blog_id) {
-                switch_to_blog($blog_id);
-                $this->upgrade_helper_20();
-                restore_current_blog();
+            // Fetch all network site IDs using the standard core API to ensure caching and compliance
+            $blog_ids = get_sites([
+                'fields' => 'ids',
+                'number' => 0, // Retrieves all sites across the network safely
+            ]);
+
+            if (!empty($blog_ids)) {
+                foreach ($blog_ids as $blog_id) {
+                    switch_to_blog($blog_id);
+                    $this->upgrade_helper_20();
+                    restore_current_blog();
+                }
             }
             return;
         }
+
         $this->upgrade_helper_20();
     }
 
@@ -833,9 +1149,9 @@ class GSCFFF_FluentForm_Connector_Init
     {
         global $wpdb;
 
-        $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+        $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
         $charset_collate = $wpdb->get_charset_collate();
-        $sql = "CREATE TABLE $table_name (
+        $sql = "CREATE TABLE $gscfff_table_name (
         id BIGINT(20) NOT NULL AUTO_INCREMENT,
         form_id BIGINT(20) NOT NULL,
         feed_name VARCHAR(500) NOT NULL,
@@ -843,7 +1159,8 @@ class GSCFFF_FluentForm_Connector_Init
         sheet_data_feed LONGTEXT NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         status TINYINT(1) NOT NULL DEFAULT 1,
-        PRIMARY KEY (id)
+        PRIMARY KEY (id),
+        KEY form_status (form_id, status)
         ) ENGINE=InnoDB $charset_collate;";
 
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -890,785 +1207,31 @@ class GSCFFF_FluentForm_Connector_Init
     }
 
     /**
-     * 
-     * System information.
-     * @since 1.0.0
+     * Add custom link for the plugin beside activate/deactivate links
+     * @param array $links Array of links to display below our plugin listing.
+     * @return array Amended array of links.    * 
+     * @since 1.5
      */
-
-    public function gscfff_system_info()
+    public function gscfff_connector_plugin_action_links($links)
     {
+        // Define the text for the "Get Pro" link
+        $go_pro_text = esc_html__('Upgrade to Pro', 'gsheetconnector-for-fluentform');
 
-        global $wpdb;
-
-        // Get WordPress version.
-        $wp_version = get_bloginfo('version');
-
-        // Get theme info.
-        $theme_data = wp_get_theme();
-        $theme_name_version = $theme_data->get('Name') . ' ' . $theme_data->get('Version');
-        $parent_theme = $theme_data->get('Template');
-
-        if (!empty($parent_theme)) {
-            $parent_theme_data = wp_get_theme($parent_theme);
-            $parent_theme_name_version = $parent_theme_data->get('Name') . ' ' . $parent_theme_data->get('Version');
-        } else {
-            $parent_theme_name_version = 'N/A';
+        // Check if the Pro version of the plugin is installed and activated
+        if (is_plugin_active('gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro')) {
+            // If Pro version is active, return the links without adding the "Get Pro" link
+            return $links;
         }
 
-        // Check plugin version and subscription plan.
-        $plugin_version = defined('GSCFFF_FLUENTFORM_CONNECTOR_VERSION') ? GSCFFF_FLUENTFORM_CONNECTOR_VERSION : 'N/A';
-        $plugin_data = get_plugin_data(__FILE__);
-        $plugin_name = $plugin_data['Name'];
-        $subscription_plan = 'FREE';
-
-        $api_token_auto = get_option('gscfff_fluentform_token');
-        $auth_method = get_option('gscfff_fluentform_manual_setting');
-        $auth = "";
-
-
-        if ($auth_method === '0') {
-            $gscfff_google_sheet_auto = new GSC_FluentForm_GoogleSheet();
-            $email_account_auto = $gscfff_google_sheet_auto->gsheet_print_google_account_email();
-            $connected_email = !empty($email_account_auto) ? esc_html($email_account_auto) : 'Not Connected';
-            $auth = 'Authenticated Using Existing Method';
-        } else {
-            // Auto authentication is the  method available.
-            $connected_email = 'Not Connected';
-            $auth = 'No Method';
-        }
-
-        // Check Google Permission.
-        $gsc_verify_status = get_option('gscfff_fluentform_verify');
-        $search_permission = ($gsc_verify_status === 'valid') ? 'Granted' : 'Denied';
-
-        // Create the system info HTML.
-        $system_info  = '<div class="system-statuswc">';
-        $system_info .= '<div class="mb-20 mt-20">
-    <button id="show-info-button" class="info-button">'
-            . esc_html__('GSheetConnector Status', 'gsheetconnector-for-fluentform') .
-            '<span class="dashicons dashicons-arrow-down"></span>
-    </button>
-</div>';
-
-        $system_info .= '<div id="info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">';
-        $system_info .= '<table>';
-
-        $system_info .= '<tr>
-    <td>' . esc_html__('Plugin Name', 'gsheetconnector-for-fluentform') . '</td>
-    <td class="fw-600 common-badge-table info-name-blue">' . esc_html($plugin_name) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-    <td>' . esc_html__('Plugin Version', 'gsheetconnector-for-fluentform') . '</td>
-    <td class="fw-600 common-badge-table info-name-blue">' . esc_html($plugin_version) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-    <td>' . esc_html__('Plugin Subscription Plan', 'gsheetconnector-for-fluentform') . '</td>
-    <td class="fw-600 common-badge-table pro-badge">' . esc_html($subscription_plan) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-    <td>' . esc_html__('Connected Email Account', 'gsheetconnector-for-fluentform') . '</td>
-    <td class="fw-600">' . esc_html($connected_email) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-    <td>' . esc_html__('Authentication method for connecting to Google Sheets', 'gsheetconnector-for-fluentform') . '</td>
-    <td class="fw-600">' . esc_html($auth) . '</td>
-</tr>';    //if ($search_permission == "Given") {
-        //$gscpclass = 'permission-given';
-        //} else {
-        //$gscpclass = 'permission-not-given';
-        //}
-        $permission_class = ($search_permission === 'Granted') ? 'permission-given' : 'permission-not-given';
-
-        //$system_info .= '<tr><td>Google Drive Permission</td><td class="' . $gscpclass . '">' . esc_html($search_permission) . '</td></tr>';
-        //$system_info .= '<tr><td>Google Sheet Permission</td><td class="' . $gscpclass . '">' . esc_html($search_permission) . '</td></tr>';
-        $system_info .= '<tr>
-    <td>' . esc_html__('Google Drive Permission', 'gsheetconnector-for-fluentform') . '</td>
-    <td class="fw-700 permission-badge ' . esc_attr($permission_class) . '">
-        ' . esc_html($search_permission) . '
-    </td>
-</tr>';
-
-        $system_info .= '<tr>
-    <td>' . esc_html__('Google Sheet Permission', 'gsheetconnector-for-fluentform') . '</td>
-    <td class="fw-700 permission-badge ' . esc_attr($permission_class) . '">
-        ' . esc_html($search_permission) . '
-    </td>
-</tr>';
-
-        //$system_info .= '<tr><td>Google Drive Permission</td><td>' . esc_html( $search_permission ) . '</td></tr>';
-        //$system_info .= '<tr><td>Google Sheet Permission</td><td>' . esc_html( $search_permission ) . '</td></tr>';
-        $system_info .= '</table>';
-        $system_info .= '</div>';
-        // Add WordPress info.
-        // Create a button for WordPress info.
-
-
-        $system_info .= '<div class="mb-20 mt-20">
-    <button id="show-wordpress-info-button" class="info-button">'
-            . esc_html__('WordPress', 'gsheetconnector-for-fluentform') .
-            '<span class="dashicons dashicons-arrow-down"></span>
-    </button>
-</div>';
-
-        $system_info .= '<div id="wordpress-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">';
-        $system_info .= '<table>';
-
-        $system_info .= '<tr><td>' . esc_html__('Version', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-blue">' . esc_html(get_bloginfo('version')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Site Language', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(get_bloginfo('language')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Debug Mode', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-yellow">' . esc_html(WP_DEBUG ? __('Enabled', 'gsheetconnector-for-fluentform') : __('Disabled', 'gsheetconnector-for-fluentform')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Home URL', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-blue">' . esc_url(get_home_url()) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Site URL', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-blue">' . esc_url(get_site_url()) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Permalink structure', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(get_option('permalink_structure')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Is this site using HTTPS?', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(is_ssl() ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Is this a multisite?', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(is_multisite() ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Can anyone register on this site?', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(get_option('users_can_register') ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Is this site discouraging search engines?', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(get_option('blog_public') ? __('No', 'gsheetconnector-for-fluentform') : __('Yes', 'gsheetconnector-for-fluentform')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Default comment status', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(get_option('default_comment_status')) . '</td></tr>';
-
-        $server_ip = isset($_SERVER['REMOTE_ADDR']) ? filter_var(wp_unslash($_SERVER['REMOTE_ADDR']), FILTER_VALIDATE_IP) : '';
-
-        if (filter_var($server_ip, FILTER_VALIDATE_IP) === false) {
-            $environment_type = __('Unknown', 'gsheetconnector-for-fluentform');
-        } else {
-            $known_local_ips = array('127.0.0.1', '::1');
-            $isLocalhost = in_array($server_ip, $known_local_ips, true);
-            $environment_type = $isLocalhost
-                ? __('Localhost', 'gsheetconnector-for-fluentform')
-                : __('Production', 'gsheetconnector-for-fluentform');
-        }
-
-        // Environment Type Row
-        $system_info .= '<tr><td>' . esc_html__('Environment type', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-yellow">' . esc_html($environment_type) . '</td></tr>';
-
-        // User Count
-        $user_count  = count_users();
-        $total_users = isset($user_count['total_users']) ? (int) $user_count['total_users'] : 0;
-
-        $system_info .= '<tr><td>' . esc_html__('User Count', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($total_users) . '</td></tr>';
-
-        // Communication with WordPress.org
-        $system_info .= '<tr><td>' . esc_html__('Communication with WordPress.org', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(get_option('blog_publicize') ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) . '</td></tr>';
-
-        // Close WordPress Info Table
-        $system_info .= '</table>';
-        $system_info .= '</div>';
-
-
-
-        /* ===============================
-   Active Theme Information
-================================= */
-
-        $active_theme = wp_get_theme();
-
-        $system_info .= '<div class="mb-20 mt-20">
-    <button id="show-active-info-button" class="info-button">'
-            . esc_html__('Active Theme', 'gsheetconnector-for-fluentform') .
-            '<span class="dashicons dashicons-arrow-down"></span>
-    </button>
-</div>';
-
-        $system_info .= '<div id="active-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">';
-        $system_info .= '<table>';
-
-        $system_info .= '<tr><td>' . esc_html__('Name', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-blue">' . esc_html($active_theme->get('Name')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Version', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-blue">' . esc_html($active_theme->get('Version')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Author', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . wp_kses_post($active_theme->get('Author')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Author website', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_url($active_theme->get('AuthorURI')) . '</td></tr>';
-
-        $system_info .= '<tr><td>' . esc_html__('Theme directory location', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($active_theme->get_template_directory()) . '</td></tr>';
-
-        $system_info .= '</table>';
-        $system_info .= '</div>';
-
-        // Get a list of other plugins you want to check compatibility with.
-        $other_plugins = array(
-            'plugin-folder/plugin-file.php', // Replace with the actual plugin slug
-            // Add more plugins as needed.
-        );
-        $active_plugins = get_option('active_plugins', array());
-        // Network Active Plugins.
-        if (is_multisite()) {
-            $network_active_plugins = get_site_option('active_sitewide_plugins', array());
-            if (!empty($network_active_plugins)) {
-                $system_info .= '<div class="mb-20 mt-20"><button id="show-netplug-info-button" class="info-button">Network Active plugins<span class="dashicons dashicons-arrow-down"></span></div>';
-                $system_info .= '<div id="netplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">';
-                $system_info .= '<table>';
-                foreach ($network_active_plugins as $plugin => $plugin_data) {
-                    $plugin_data = get_plugin_data(WP_PLUGIN_DIR . '/' . $plugin);
-                    $system_info .= '<tr><td>' . $plugin_data['Name'] . '</td><td>' . $plugin_data['Version'] . '</td></tr>';
-                }
-                // Add more network active plugin statuses here...
-                $system_info .= '</table>';
-                $system_info .= '</div>';
-            }
-        }
-        // Active plugins.
-        // Total active plugins count
-        $total_active_plugins = is_array($active_plugins) ? count($active_plugins) : 0;
-
-        $system_info .= '<div class="mb-20 mt-20">
-    <button id="show-acplug-info-button" class="info-button">'
-            . esc_html__('Active Plugins', 'gsheetconnector-for-fluentform') .
-            ' (' . esc_html($total_active_plugins) . ')
-    <span class="dashicons dashicons-arrow-down"></span>
-    </button>
-</div>';
-
-        $system_info .= '<div id="acplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">';
-        $system_info .= '<table>';
-
-        // Retrieve all active plugins data.
-        $active_plugins_data = array();
-        $active_plugins = get_option('active_plugins', array());
-
-        // Include the necessary WordPress file.
-        require_once ABSPATH . 'wp-admin/includes/plugin.php';
-
-        $all_plugins = get_plugins();
-        foreach ($active_plugins as $plugin) {
-            if (isset($all_plugins[$plugin])) {
-                $plugin_data = $all_plugins[$plugin];
-                $active_plugins_data[$plugin] = array(
-                    'name' => $plugin_data['Name'],
-                    'version' => $plugin_data['Version'],
-                    'count' => 0, // Initialize the count to zero.
-                );
-            }
-        }
-
-        // Count the number of active installations for each plugin.
-        foreach ($all_plugins as $plugin_file => $plugin_data) {
-            if (array_key_exists($plugin_file, $active_plugins_data)) {
-                ++$active_plugins_data[$plugin_file]['count'];
-            }
-        }
-
-        // Sort plugins based on the number of active installations (descending order).
-        uasort(
-            $active_plugins_data,
-            function ($a, $b) {
-                return $b['count'] - $a['count'];
-            }
+        // Add the action link to the plugin page with green color styling
+        $links['go_pro'] = sprintf(
+            '<a href="%s" target="_blank" class="gsheetconnector-pro-link" style="color: green;">%s</a>',
+            esc_url('https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro'),
+            $go_pro_text
         );
 
-        // Display the top 5 most used plugins.
-        $counter = 0;
-        foreach ($active_plugins_data as $plugin_data) {
-            $system_info .= '<tr><td>' . $plugin_data['name'] . '</td><td class="fw-600 common-badge-table info-name-blue">' . $plugin_data['version'] . '</td></tr>';
-            // ++$counter;
-            // if ( $counter >= 5 ) {
-            // break;
-            // }
-        }
-
-        $system_info .= '</table>';
-        $system_info .= '</div>';
-
-        /* ===============================
-   Webserver Configuration
-================================= */
-
-        $system_info .= '<div class="mb-20 mt-20">
-    <button id="show-server-info-button" class="info-button">'
-            . esc_html__('Server', 'gsheetconnector-for-fluentform') .
-            '<span class="dashicons dashicons-arrow-down"></span>
-    </button>
-</div>';
-
-        $system_info .= '<div id="server-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">';
-
-        $system_info .= '<p class="text-dark"><b>' .
-            esc_html__(
-                'The options shown below relate to your server setup. If changes are required, you may need your web host’s assistance.',
-                'gsheetconnector-for-fluentform'
-            ) .
-            '</b></p>';
-
-        $system_info .= '<table>';
-        // Add Server information.
-        $system_info .= '<tr>
-<td>' . esc_html__('Server Architecture', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(php_uname('s')) . '</td>
-</tr>';
-
-        $server_software = isset($_SERVER['SERVER_SOFTWARE'])
-            ? sanitize_text_field(wp_unslash($_SERVER['SERVER_SOFTWARE']))
-            : '';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Web Server', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($server_software) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('PHP Version', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-blue">' . esc_html(PHP_VERSION) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('PHP SAPI', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(php_sapi_name()) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('PHP Max Input Variables', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(ini_get('max_input_vars')) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('PHP Time Limit', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(ini_get('max_execution_time')) . ' ' . esc_html__('seconds', 'gsheetconnector-for-fluentform') . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('PHP Memory Limit', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(ini_get('memory_limit')) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Max Input Time', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(ini_get('max_input_time')) . ' ' . esc_html__('seconds', 'gsheetconnector-for-fluentform') . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Upload Max Filesize', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(ini_get('upload_max_filesize')) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('PHP Post Max Size', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(ini_get('post_max_size')) . '</td>
-</tr>';
-
-        /* cURL Safe Check */
-        $curl_version = function_exists('curl_version') ? curl_version() : array();
-        $curl_display = isset($curl_version['version']) ? $curl_version['version'] : esc_html__('Not Installed', 'gsheetconnector-for-fluentform');
-
-        $system_info .= '<tr>
-<td>' . esc_html__('cURL Version', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($curl_display) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Is SUHOSIN Installed?', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' .
-            esc_html(extension_loaded('suhosin') ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Is the Imagick Library Available?', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' .
-            esc_html(extension_loaded('imagick') ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Are Pretty Permalinks Supported?', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' .
-            esc_html(get_option('permalink_structure') ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td>
-</tr>';
-
-        global $wp_filesystem;
-
-        if (empty($wp_filesystem)) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            WP_Filesystem();
-        }
-
-        $htaccess_path = ABSPATH . '.htaccess';
-
-        $is_writable = (isset($wp_filesystem) && $wp_filesystem->exists($htaccess_path) && $wp_filesystem->is_writable($htaccess_path));
-
-        $system_info .= '<tr>
-<td>' . esc_html__('.htaccess Rules', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' .
-            esc_html($is_writable ? __('Writable', 'gsheetconnector-for-fluentform') : __('Not Writable', 'gsheetconnector-for-fluentform')) .
-            '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Current Time', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(current_time('mysql')) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Current UTC Time', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(current_time('mysql', true)) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Current Server Time', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html(gmdate('Y-m-d H:i:s')) . '</td>
-</tr>';
-
-        $system_info .= '</table>';
-        $system_info .= '</div>';
-
-
-        /* ===============================
-   Database Configuration
-================================= */
-
-        $system_info .= '<div class="mb-20 mt-20">
-<button id="show-database-info-button" class="info-button">'
-            . esc_html__('Database', 'gsheetconnector-for-fluentform') .
-            '<span class="dashicons dashicons-arrow-down"></span>
-</button>
-</div>';
-
-        $system_info .= '<div id="database-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">';
-        $system_info .= '<table>';
-        $database_extension = 'mysqli';
-        $database_server_version = $wpdb->get_var('SELECT VERSION() as version');
-        $database_client_version = $wpdb->db_version();
-        $database_username = DB_USER;
-        $database_host = DB_HOST;
-        $database_name = DB_NAME;
-        $table_prefix = $wpdb->prefix;
-        $database_charset = $wpdb->charset;
-        $database_collation = $wpdb->collate;
-        $max_allowed_packet_size = $wpdb->get_var("SHOW VARIABLES LIKE 'max_allowed_packet'");
-        $max_connections_number = $wpdb->get_var("SHOW VARIABLES LIKE 'max_connections'");
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Extension', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($database_extension) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Server Version', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-blue">' . esc_html($database_server_version) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Client Version', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-blue">' . esc_html($database_client_version) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Database Username', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($database_username) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Database Host', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-yellow">' . esc_html($database_host) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Database Name', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600 common-badge-table info-name-blue">' . esc_html($database_name) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Table Prefix', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($table_prefix) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Database Charset', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($database_charset) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Database Collation', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($database_collation) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Max Allowed Packet Size', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($max_allowed_packet_size) . '</td>
-</tr>';
-
-        $system_info .= '<tr>
-<td>' . esc_html__('Max Connections Number', 'gsheetconnector-for-fluentform') . '</td>
-<td class="fw-600">' . esc_html($max_connections_number) . '</td>
-</tr>';
-
-        $system_info .= '</table>';
-        $system_info .= '</div>';
-        // WordPress constants.
-        $system_info .= '<div class="mb-20 mt-20">
-    <button id="show-wrcons-info-button" class="info-button">'
-            . esc_html__('WordPress Constants', 'gsheetconnector-for-fluentform') .
-            '<span class="dashicons dashicons-arrow-down"></span>
-    </button>
-</div>';
-
-        $system_info .= '<div id="wrcons-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">';
-        $system_info .= '<table>';
-
-        $system_info .= '<tr><td>ABSPATH</td><td class="fw-600">' . esc_html(ABSPATH) . '</td></tr>';
-
-        $system_info .= '<tr><td>WP_HOME</td><td class="fw-600 common-badge-table info-name-blue">' . esc_url(home_url()) . '</td></tr>';
-
-        $system_info .= '<tr><td>WP_SITEURL</td><td class="fw-600">' . esc_url(site_url()) . '</td></tr>';
-
-        $system_info .= '<tr><td>WP_CONTENT_DIR</td><td class="fw-600">' . esc_html(WP_CONTENT_DIR) . '</td></tr>';
-
-        $system_info .= '<tr><td>WP_PLUGIN_DIR</td><td class="fw-600">' . esc_html(WP_PLUGIN_DIR) . '</td></tr>';
-
-        $system_info .= '<tr><td>WP_MEMORY_LIMIT</td><td class="fw-600">' . esc_html(WP_MEMORY_LIMIT) . '</td></tr>';
-
-        $system_info .= '<tr><td>WP_MAX_MEMORY_LIMIT</td><td class="fw-600">' . esc_html(WP_MAX_MEMORY_LIMIT) . '</td></tr>';
-
-        $system_info .= '<tr><td>WP_DEBUG</td><td class="fw-600">' .
-            esc_html((defined('WP_DEBUG') && WP_DEBUG) ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td></tr>';
-
-        $system_info .= '<tr><td>WP_DEBUG_DISPLAY</td><td class="fw-600">' .
-            esc_html((defined('WP_DEBUG_DISPLAY') && WP_DEBUG_DISPLAY) ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td></tr>';
-
-        $system_info .= '<tr><td>SCRIPT_DEBUG</td><td class="fw-600">' .
-            esc_html((defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td></tr>';
-
-        $system_info .= '<tr><td>WP_CACHE</td><td class="fw-600">' .
-            esc_html((defined('WP_CACHE') && WP_CACHE) ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td></tr>';
-
-        $system_info .= '<tr><td>CONCATENATE_SCRIPTS</td><td class="fw-600">' .
-            esc_html((defined('CONCATENATE_SCRIPTS') && CONCATENATE_SCRIPTS) ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td></tr>';
-
-        $system_info .= '<tr><td>COMPRESS_SCRIPTS</td><td class="fw-600">' .
-            esc_html((defined('COMPRESS_SCRIPTS') && COMPRESS_SCRIPTS) ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td></tr>';
-
-        $system_info .= '<tr><td>COMPRESS_CSS</td><td class="fw-600">' .
-            esc_html((defined('COMPRESS_CSS') && COMPRESS_CSS) ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td></tr>';
-
-        /* Proper Environment Type (WordPress way) */
-        $environment_type = function_exists('wp_get_environment_type')
-            ? wp_get_environment_type()
-            : 'production';
-
-        $system_info .= '<tr><td>WP_ENVIRONMENT_TYPE</td><td class="fw-600">' .
-            esc_html($environment_type) .
-            '</td></tr>';
-
-        $system_info .= '<tr><td>WP_DEVELOPMENT_MODE</td><td class="fw-600">' .
-            esc_html((defined('WP_DEVELOPMENT_MODE') && WP_DEVELOPMENT_MODE) ? __('Yes', 'gsheetconnector-for-fluentform') : __('No', 'gsheetconnector-for-fluentform')) .
-            '</td></tr>';
-
-        $system_info .= '<tr><td>DB_CHARSET</td><td class="fw-600">' . esc_html(DB_CHARSET) . '</td></tr>';
-
-        $system_info .= '<tr><td>DB_COLLATE</td><td class="fw-600">' . esc_html(DB_COLLATE) . '</td></tr>';
-
-        $system_info .= '</table>';
-        $system_info .= '</div>';
-
-        /* ===============================
-   Filesystem Permission
-================================= */
-
-        $system_info .= '<div class="mb-20 mt-20">
-    <button id="show-ftps-info-button" class="info-button">'
-            . esc_html__('Filesystem Permission', 'gsheetconnector-for-fluentform') .
-            ' <span class="dashicons dashicons-arrow-down"></span>
-    </button>
-</div>';
-
-        $system_info .= '<div id="ftps-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">';
-
-        $system_info .= '<p class="text-dark"><b>' .
-            esc_html__(
-                'Shows whether WordPress is able to write to the directories it needs access to.',
-                'gsheetconnector-for-fluentform'
-            ) .
-            '</b></p>';
-
-        $system_info .= '<table>';
-
-        global $wp_filesystem;
-
-        if (empty($wp_filesystem)) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            WP_Filesystem();
-        }
-
-        /* Safer uploads directory */
-        $upload_dir = wp_get_upload_dir();
-        $uploads_path = isset($upload_dir['basedir']) ? $upload_dir['basedir'] : '';
-
-        $paths = array(
-            __('The main WordPress directory', 'gsheetconnector-for-fluentform') => ABSPATH,
-            __('The wp-content directory', 'gsheetconnector-for-fluentform')     => WP_CONTENT_DIR,
-            __('The uploads directory', 'gsheetconnector-for-fluentform')        => $uploads_path,
-            __('The plugins directory', 'gsheetconnector-for-fluentform')        => WP_PLUGIN_DIR,
-            __('The themes directory', 'gsheetconnector-for-fluentform')         => get_theme_root(),
-        );
-
-        foreach ($paths as $label => $path) {
-
-            $writable = (
-                isset($wp_filesystem) &&
-                $wp_filesystem->exists($path) &&
-                $wp_filesystem->is_writable($path)
-            );
-
-            $system_info .= '<tr>
-        <td>' . esc_html($label) . '</td>
-        <td>' . esc_html($path) . '</td>
-        <td class="fw-600">' .
-                esc_html(
-                    $writable
-                        ? __('Writable', 'gsheetconnector-for-fluentform')
-                        : __('Not Writable', 'gsheetconnector-for-fluentform')
-                ) .
-                '</td>
-    </tr>';
-        }
-
-        $system_info .= '</table>';
-        $system_info .= '</div>';
-
-        return $system_info;
-    }
-
-    /**
-     * Display the last 100 lines from the WordPress debug.log file in a textarea.
-     *
-     * @since 1.0.9
-     */
-
-    public function gscfff_display_error_log()
-    {
-        if (!current_user_can('manage_options')) {
-            return;
-        }
-
-        $debug_log_file = WP_CONTENT_DIR . '/debug.log';
-
-        if (!file_exists($debug_log_file)) {
-            echo '<p>Debug log file not found.</p>';
-            return;
-        }
-
-        $log_lines = file($debug_log_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-
-        // Reverse and limit to last 100
-        $log_lines = array_slice(array_reverse($log_lines), 0, 100);
-
-        echo '<div style="max-height:500px; overflow:auto;">';
-        echo '<table class="widefat striped mt-30">';
-        echo '<thead>
-            <tr>
-                <th>Date</th>
-                <th>Type</th>
-                <th>Message</th>
-                <th>File</th>
-            </tr>
-          </thead>';
-        echo '<tbody>';
-
-        foreach ($log_lines as $line) {
-
-            if (preg_match('/\[(.*?)\]\s(.*?):\s(.*)/', $line, $matches)) {
-
-                $date    = str_replace(' UTC', '', $matches[1]);
-                $type    = str_replace('PHP ', '', $matches[2]);
-                $message = $matches[3];
-
-                $file = '-';
-                if (preg_match('/in (.*?) on line/', $message, $file_match)) {
-                    $file = $file_match[1];
-                }
-
-                echo '<tr>';
-                echo '<td>' . esc_html($date) . '</td>';
-                echo '<td>' . esc_html($type) . '</td>';
-                echo '<td>' . esc_html($message) . '</td>';
-                echo '<td>' . esc_html($file) . '</td>';
-                echo '</tr>';
-            }
-        }
-
-        echo '</tbody>';
-        echo '</table>';
-        echo '</div>';
-    }
-
-    /**
-     * AJAX function - clear log file for system status tab
-     *
-     * @since 1.0.9
-     */
-
-    public function gscfff_clear_logs()
-    {
-        // nonce check
-        check_ajax_referer('gscfff-ajax-nonce', 'security');
-
-        // Initialize the WP_Filesystem global
-        global $wp_filesystem;
-        if (empty($wp_filesystem)) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            WP_Filesystem();
-        }
-
-        // Define log path
-        $debug_file = WP_CONTENT_DIR . '/debug.log';
-
-        // If file exists and is writable, clear it; otherwise create an empty file
-        if ($wp_filesystem->exists($debug_file)) {
-            if ($wp_filesystem->is_writable($debug_file)) {
-                $result = $wp_filesystem->put_contents($debug_file, '', FS_CHMOD_FILE);
-            } else {
-                wp_send_json_error('Debug log is not writable', 403);
-            }
-        } else {
-            // Create the file if it doesn’t exist
-            $result = $wp_filesystem->put_contents($debug_file, '', FS_CHMOD_FILE);
-        }
-
-        if (false === $result) {
-            wp_send_json_error('Failed to clear debug log', 500);
-        }
-
-        wp_send_json_success();
+        return $links;
     }
 }
 // Initialize the google sheet connector class
-$init = new GSCFFF_FluentForm_Connector_Init();
+$gscfff_init = new GSCFFF_FluentForm_Connector_Init();

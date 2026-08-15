@@ -55,13 +55,20 @@ class GSCFFF_Fluentform_Connector_Utility
 
     public function logger($message)
     {
-        if (defined('WP_DEBUG') && WP_DEBUG === true) {
-            if (is_array($message) || is_object($message)) {
-                GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log($message->getMessage());
-            } else {
-                GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log($message->getMessage());
-            }
+        if (!defined('WP_DEBUG') || WP_DEBUG !== true) {
+            return;
         }
+
+        // Accept exceptions, arrays/objects, or plain strings without fataling.
+        if (is_object($message) && method_exists($message, 'getMessage')) {
+            $text = $message->getMessage();
+        } elseif (is_array($message) || is_object($message)) {
+            $text = wp_json_encode($message);
+        } else {
+            $text = (string) $message;
+        }
+
+        self::gscfff_debug_log($text);
     }
 
     /**
@@ -99,7 +106,7 @@ class GSCFFF_Fluentform_Connector_Utility
                 $admin_notice = "<div id=\"message\" class=\"error\">\n";
                 break;
         }
-        $admin_notice .= "    <p>" . esc_html($message, 'gsheetconnector-for-fluentform') . "</p>\n";
+        $admin_notice .= "    <p>" . esc_html($message) . "</p>\n";
         $admin_notice .= "</div>\n";
         return $admin_notice;
     }
@@ -117,12 +124,28 @@ class GSCFFF_Fluentform_Connector_Utility
 
     public function get_current_user_role()
     {
+        // P8: memoize per user for the request so we don't re-scan every role on
+        // each call (e.g. repeated menu/permission checks in one render).
+        static $role_cache = array();
+
+        $user_id = get_current_user_id();
+        if (array_key_exists($user_id, $role_cache)) {
+            return $role_cache[$user_id];
+        }
+
+        $found = null;
         global $wp_roles;
-        foreach ($wp_roles->role_names as $role => $name):
-            if (current_user_can($role)) {
-                return $role;
+        if (isset($wp_roles->role_names) && is_array($wp_roles->role_names)) {
+            foreach ($wp_roles->role_names as $role => $name) {
+                if (current_user_can($role)) {
+                    $found = $role;
+                    break;
+                }
             }
-        endforeach;
+        }
+
+        $role_cache[$user_id] = $found;
+        return $found;
     }
 
     /**
@@ -181,126 +204,131 @@ class GSCFFF_Fluentform_Connector_Utility
         }
     }
 
-    /**
-     * Write debug logs for FluentForm Google Sheet Connector.
-     *
-     * - Initializes WP Filesystem if not already.
-     * - Creates `logs` directory if missing.
-     * - Deletes default log file (`log.txt`) if it exists.
-     * - Appends error to existing unique log file, or creates a new one.
-     * - Supports logging arrays and plain strings.
-     *
-     * @param mixed $error Error data to log (string or array).
-     *
-     * @access public
-     * @since 1.0.0 Initial version
-     */
 
-    // public static function gscfff_debug_log($error)
-    // {
-    //     if (!function_exists('WP_Filesystem')) {
-    //         require_once ABSPATH . 'wp-admin/includes/file.php';
-    //     }
-    //     global $wp_filesystem;
-    //     if (!WP_Filesystem()) {
-    //         return;
-    //     }
-    //     $upload_dir = wp_upload_dir();
-    //     $log_dir = trailingslashit($upload_dir['basedir']) . 'gsc-fluent-logs/';
-    //     $log_file = get_option('gscfff_debug_log_file');
-    //     $timestamp = gmdate('Y-m-d H:i:s') . "\t PHP " . phpversion() . "\t";
-    //     try {
-    //         if (!$wp_filesystem->is_dir($log_dir)) {
-    //             $wp_filesystem->mkdir($log_dir, FS_CHMOD_DIR);
-    //         }
-    //         // Protect directory with .htaccess
-    //         $wp_filesystem->put_contents($log_dir . '.htaccess', "Deny from all\n", FS_CHMOD_FILE);
-    //         $old_file = $log_dir . 'log.txt';
-    //         if ($wp_filesystem->exists($old_file)) {
-    //             $wp_filesystem->delete($old_file);
-    //         }
-    //         $log_message = is_array($error) || is_object($error)
-    //             ? $timestamp . wp_json_encode($error) . "\r\n"
-    //             : $timestamp . $error . "\r\n";
-    //         if (!empty($log_file) && $wp_filesystem->exists($log_file)) {
-    //             $existing = $wp_filesystem->get_contents($log_file);
-    //             $wp_filesystem->put_contents($log_file, $existing . $log_message, FS_CHMOD_FILE);
-    //         } else {
-    //             $new_log_file = $log_dir . 'log-' . uniqid() . '.txt';
-    //             $log_content = "Log created at " . gmdate('Y-m-d H:i:s') . "\r\n" . $log_message;
-    //             if ($wp_filesystem->put_contents($new_log_file, $log_content, FS_CHMOD_FILE)) {
-    //                 update_option('gscfff_debug_log_file', $new_log_file);
-    //             }
-    //         }
-    //     } catch (Exception $e) {
-    //         GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log(" Exception in gscfff_debug_log: " . $e);
-    //     }
-    // }
     public static function gscfff_debug_log($error)
     {
-        // ===============================
-        // FILE LOG (ORIGINAL CODE)
-        // ===============================
-        if (!function_exists('WP_Filesystem')) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-        }
 
-        global $wp_filesystem;
-        if (!WP_Filesystem()) {
-            return;
-        }
-
-        $upload_dir = wp_upload_dir();
-        $log_dir = trailingslashit($upload_dir['basedir']) . 'gsc-fluent-logs/';
-        $log_file = get_option('gscfff_debug_log_file');
-        $timestamp = gmdate('Y-m-d H:i:s') . "\t PHP " . phpversion() . "\t";
-
-
-        try {
-            if (!$wp_filesystem->is_dir($log_dir)) {
-                $wp_filesystem->mkdir($log_dir, FS_CHMOD_DIR);
-            }
-
-            $wp_filesystem->put_contents(
-                $log_dir . '.htaccess',
-                "Deny from all\n",
-                FS_CHMOD_FILE
-            );
-
-            $old_file = $log_dir . 'log.txt';
-            if ($wp_filesystem->exists($old_file)) {
-                $wp_filesystem->delete($old_file);
-            }
-
-            $log_message = (is_array($error) || is_object($error))
-                ? $timestamp . wp_json_encode($error) . "\r\n"
-                : $timestamp . (string) $error . "\r\n";
-
-            if (!empty($log_file) && $wp_filesystem->exists($log_file)) {
-                $existing = $wp_filesystem->get_contents($log_file);
-                $wp_filesystem->put_contents(
-                    $log_file,
-                    $existing . $log_message,
-                    FS_CHMOD_FILE
-                );
-            } else {
-                $new_log_file = $log_dir . 'log-' . uniqid() . '.txt';
-                $log_content  = "Log created at " . gmdate('Y-m-d H:i:s') . "\r\n" . $log_message;
-
-                if ($wp_filesystem->put_contents($new_log_file, $log_content, FS_CHMOD_FILE)) {
-                    update_option('gscfff_debug_log_file', $new_log_file);
-                }
-            }
-        } catch (Exception $e) {
-            error_log('Exception in gscfff_debug_log: ' . $e->getMessage());
-        }
-
-        // ===============================
-        // 🔥 DATABASE LOG (ADD ONLY THIS)
-        // ===============================
+        // DATABASE LOG
         if (class_exists('gsff_error_logs')) {
             gsff_error_logs::log_from_debug($error);
         }
+    }
+
+    /**
+     * Build a machine-name => human-label map from a Fluent Forms field config.
+     *
+     * Handles direct fields, composite sub-fields, and fields nested inside
+     * container columns. Centralizing this avoids duplicating the traversal
+     * logic across the submission sync and the feed editor.
+     *
+     * @since 1.1.1
+     * @param array $form_config Decoded `form_fields` config (with a 'fields' key).
+     * @return array Map of field name => label (always includes 'Submission ID').
+     */
+    public static function build_field_label_map($form_config)
+    {
+        $field_labels = array('Submission ID' => 'Submission ID');
+
+        if (empty($form_config['fields']) || !is_array($form_config['fields'])) {
+            return $field_labels;
+        }
+
+        foreach ($form_config['fields'] as $field) {
+            self::extract_field_label($field, $field_labels);
+
+            // Composite sub-fields (e.g. name / address).
+            if (!empty($field['fields']) && is_array($field['fields'])) {
+                foreach ($field['fields'] as $sub_field) {
+                    self::extract_field_label($sub_field, $field_labels);
+                }
+            }
+
+            // Fields nested inside container columns.
+            if (!empty($field['columns']) && is_array($field['columns'])) {
+                foreach ($field['columns'] as $column) {
+                    if (!empty($column['fields']) && is_array($column['fields'])) {
+                        foreach ($column['fields'] as $col_field) {
+                            self::extract_field_label($col_field, $field_labels);
+                        }
+                    }
+                }
+            }
+        }
+
+        return $field_labels;
+    }
+
+    /**
+     * Resolve and store a single field's label into the provided map.
+     *
+     * Label priority: admin_field_label > label > editor title > machine name.
+     *
+     * @since 1.1.1
+     * @param array $field  A single Fluent Forms field definition.
+     * @param array $labels Label map passed by reference.
+     * @return void
+     */
+    private static function extract_field_label($field, &$labels)
+    {
+        $name = isset($field['attributes']['name']) ? $field['attributes']['name'] : '';
+        if (!$name) {
+            return;
+        }
+
+        $admin_label = isset($field['settings']['admin_field_label']) ? $field['settings']['admin_field_label'] : '';
+        $label       = isset($field['settings']['label']) ? $field['settings']['label'] : '';
+        $title       = isset($field['editor_options']['title']) ? $field['editor_options']['title'] : '';
+
+        $labels[$name] = $admin_label ?: ($label ?: ($title ?: $name));
+    }
+
+    /**
+     * Decode a stored feed `sheet_details` value into an array.
+     *
+     * New values are stored as JSON. For backward compatibility, legacy
+     * PHP-serialized values are still read, but with object instantiation
+     * disabled (`allowed_classes => false`) to remove any object-injection
+     * risk. Anything unrecognized decodes to an empty array.
+     *
+     * @since 1.1.2
+     * @param mixed $raw Stored value (JSON string, legacy serialized string, or array).
+     * @return array Decoded details.
+     */
+    public static function decode_sheet_details($raw)
+    {
+        if (is_array($raw)) {
+            return $raw;
+        }
+
+        if (!is_string($raw) || '' === $raw) {
+            return array();
+        }
+
+        // Preferred (new) format: JSON.
+        $json = json_decode($raw, true);
+        if (is_array($json)) {
+            return $json;
+        }
+
+        // Legacy format: PHP-serialized (read-only). Never instantiate objects.
+        if (function_exists('is_serialized') && is_serialized($raw)) {
+            $data = @unserialize($raw, array('allowed_classes' => false));
+            return is_array($data) ? $data : array();
+        }
+
+        return array();
+    }
+
+    /**
+     * Encode feed `sheet_details` for storage as JSON.
+     *
+     * @since 1.1.2
+     * @param array $data Details to store.
+     * @return string JSON string ('[]'/'{}' safe default on bad input).
+     */
+    public static function encode_sheet_details($data)
+    {
+        return wp_json_encode(is_array($data) ? $data : array());
     }
     /**
      * Get all editable system roles.
@@ -342,45 +370,59 @@ class GSCFFF_Fluentform_Connector_Utility
         $checked = '';
         $roles = array();
         $system_roles = $this->get_system_roles();
+
         if (!empty($selected_roles)) {
             foreach ($selected_roles as $role => $display_name) {
                 array_push($roles, $role);
             }
         }
 
+        // Whitelist: only these roles will be displayed, in this order
+        $allowed_roles = array(
+            'editor'      => __('Editor', 'gsheetconnector-for-fluentform'),
+            'author'      => __('Author', 'gsheetconnector-for-fluentform'),
+            'contributor' => __('Contributor', 'gsheetconnector-for-fluentform'),
+        );
+
         $selected_row = '';
-        $selected_row  .= "<div class='gsc-access-wrapper mt-30'>";
+        $selected_row .= "<div class='gsc-access-wrapper mt-30'>";
         $selected_row .= "<div class='gsc-access-box bg-white pt-15 pb-15 pl-15 pr-15'> 
-        <div class='para-heading fw-600 mb-20'>" . esc_html__('Allowed Roles', 'gsheetconnector-for-fluentform') . "</div>";
+    <div class='para-heading fw-600 mb-20'>" . esc_html__('Allowed Roles', 'gsheetconnector-for-fluentform') . "</div>";
 
-
+        // Administrator - always checked, disabled
         $selected_row .= "<div class='gsc-role-card mb-10'>
-        <div class='custom-check d-flex justify-between alien-center'>
-        <label class='role-label gsc-switch'> ";
+    <div class='custom-check d-flex justify-between alien-center'>
+    <label class='role-label gsc-switch'> ";
         $selected_row .= __("Administrator", 'gsheetconnector-for-fluentform');
         $selected_row .= "</label>";
         $selected_row .= "<input type='checkbox' class='check-toggle' disabled='disabled' checked='checked'/><label class='button-toggle'></label>";
         $selected_row .= "</div>";
         $selected_row .= "</div>";
-        foreach ($system_roles as $role => $display_name) {
-            if ($role === "administrator") {
+
+        // Only loop through whitelisted roles, and only if they actually exist in the system
+        foreach ($allowed_roles as $role => $display_name) {
+
+            // Make sure the role actually exists on this site
+            if (!array_key_exists($role, $system_roles)) {
                 continue;
             }
-            if (!empty($roles) && is_array($roles) && in_array(esc_attr($role), $roles)) { // preselect specified role
+
+            if (!empty($roles) && in_array($role, $roles, true)) {
                 $checked = " checked='checked'";
             } else {
                 $checked = '';
             }
 
             $selected_row .= "<div class='gsc-role-card mb-10'><div class='custom-check d-flex justify-between alien-center'><label class='role-label gsc-switch'>";
-            $selected_row .= esc_html($display_name, 'gsheetconnector-for-fluentform');
-            $selected_row .= "</label><input type='checkbox' class=''check-toggle'
-            name='" . esc_attr($setting_name) . "[]' value='" . esc_attr($role) . "'" . $checked . "/>";
+            $selected_row .= esc_html($display_name);
+            $selected_row .= "</label><input type='checkbox' class='check-toggle'
+    name='" . esc_attr($setting_name) . "[]'
+    value='" . esc_attr($role) . "'" . $checked . " />";
             $selected_row .= "<label class='button-toggle'></label>";
             $selected_row .= "</div></div>";
         }
 
-
+        $selected_row .= "";
 
         echo wp_kses($selected_row, array(
             'div' => array('class' => array()),

@@ -11,6 +11,34 @@
     min-width: auto;
   }
   /**End Tab Panel Section**/
+  .gsff-free .header-styling-sheet {
+    display: unset;
+  }
+  .gsff-free .edit-gs-pro-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /**End Tab Panel Section**/
+  /**Start Dashboard Section**/
+  .gsff-free .dashboard-pro-features {
+    grid-template-columns: 6fr 6fr;
+  }
+  .gsff-free .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gsff-free .gsc-support-card {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .gsff-free .gsc-support-right {
+    border-left: unset;
+    padding-left: 0;
+  }
+  /**End Dashboard Section**/
+  /**Start Form Feed Tab Panel Section**/
+  .gsff-free .form-fields-list .ui-sortable {
+    grid-template-columns: 12fr !important;
+  }
+  /**End Form Feed Tab Panel Section**/
 }
 @media (max-width: 1125px) {
   /***START NOTICE SLIDER***/
@@ -151,6 +179,11 @@
     justify-content: center;
   }
   /**End Footer Section**/
+  /**Start Dashboard Section**/
+  .gsff-free .dashboard-pro-features {
+    grid-template-columns: 12fr;
+  }
+  /**End Dashboard Section**/
 }
 @media (max-width: 767px) {
   /***START NOTICE SLIDER***/
@@ -285,6 +318,17 @@
   .gsff-free .responsive-text-center {
     text-align: center;
   }
+  .gsff-free .addon-item-header-meta {
+    text-align: center;
+  }
+  .gsff-free .addon-item-meta-title {
+    height: unset;
+    min-height: unset;
+  }
+  .gsff-free .addon-item-header-meta-excerpt {
+    height: unset;
+    min-height: unset;
+  }
   /**End Extension Tab Panel**/
   /**Start Footer Section**/
   .gsc-admin-footer-bar {
@@ -294,6 +338,15 @@
     bottom: 95px;
   }
   /**End Footer Section**/
+  .gsff-free .d-flex-responsiveness .w-50 {
+    width: 100%;
+  }
+  .gsff-free .d-flex-responsiveness {
+    flex-direction: column;
+  }
+  .gsff-free .plugin-category-section {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
 }
 @media (max-width: 600px) {
   /**Start Form Feed Tab Panel Section**/

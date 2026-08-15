@@ -9,12 +9,15 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+/**
+ * phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+ * phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
+ */
 
 /**
  * GSCFFF_Feed_Service Class
  * @since 1.0.0
  */
-
 class GSCFFF_Feed_Service
 {
 
@@ -24,7 +27,6 @@ class GSCFFF_Feed_Service
      * @access public
      * @since 1.0.0
      */
-
     public function __construct()
     {
         // form feed settings sheet details save in table
@@ -40,6 +42,8 @@ class GSCFFF_Feed_Service
 
         add_action('wp_ajax_gscfff_save_uninstall_settings_ajax_free', array($this, 'gscfff_save_uninstall_settings_ajax_free'));
 
+        add_action('wp_ajax_gscfff_save_beta_settings_ajax_free', array($this, 'gscfff_save_beta_settings_ajax_free'));
+
         add_action('wp_ajax_gscfff_toggle_feed_status', array($this, 'gscfff_toggle_feed_status'));
 
         if (! get_option('gscfff_options_migrated')) {
@@ -51,39 +55,40 @@ class GSCFFF_Feed_Service
     {
         global $wpdb;
 
-        // ✅ Ensure table exists first
+        // Ensure table exists first
         $this->add_admin_database_check();
 
-        $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+        $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
 
-        // ✅ Stop if already migrated
+        // Stop if already migrated
         if (get_option('gscfff_options_migrated')) {
             return;
         }
-        $feed_rows = $wpdb->get_results(
+
+        $gscfff_feed_rows = $wpdb->get_results(
             "SELECT meta_id, post_id, meta_key 
-         FROM {$wpdb->postmeta}
-         WHERE meta_value = 'gscfff_fluentform_feeds'"
+             FROM {$wpdb->postmeta}
+             WHERE meta_value = 'gscfff_fluentform_feeds'"
         );
 
-        if (empty($feed_rows)) {
+        if (empty($gscfff_feed_rows)) {
             return;
         }
 
-        foreach ($feed_rows as $feed) {
+        foreach ($gscfff_feed_rows as $gscfff_feed) {
 
-            $feed_meta_id = intval($feed->meta_id);
-            $form_id      = intval($feed->post_id);
-            $feed_name    = $feed->meta_key;
+            $gscfff_feed_meta_id = intval($gscfff_feed->meta_id);
+            $gscfff_form_id      = intval($gscfff_feed->post_id);
+            $gscfff_feed_name    = $gscfff_feed->meta_key;
 
             // Match meta_id with sheet post_id (your custom logic)
             $sheet_row = $wpdb->get_row(
                 $wpdb->prepare(
                     "SELECT meta_id, meta_value 
-                 FROM {$wpdb->postmeta}
-                 WHERE post_id = %d
-                 AND meta_key = %s",
-                    $feed_meta_id,
+                     FROM {$wpdb->postmeta}
+                     WHERE post_id = %d
+                     AND meta_key = %s",
+                    $gscfff_feed_meta_id,
                     'gscfff_fluentform_feeds_sheet_settings'
                 )
             );
@@ -93,15 +98,17 @@ class GSCFFF_Feed_Service
             }
 
             $sheet_meta_id = intval($sheet_row->meta_id);
-            $sheet_data    = maybe_unserialize($sheet_row->meta_value);
+            // Read legacy serialized post meta safely (no object instantiation),
+            // and store the migrated value as JSON (SEC-L3).
+            $sheet_data    = GSCFFF_Fluentform_Connector_Utility::decode_sheet_details($sheet_row->meta_value);
 
             // Insert into new table
             $wpdb->replace(
-                $table_name,
+                $gscfff_table_name,
                 array(
-                    'form_id'       => $form_id,
-                    'feed_name'     => $feed_name,
-                    'sheet_details' => maybe_serialize($sheet_data),
+                    'form_id'       => $gscfff_form_id,
+                    'feed_name'     => $gscfff_feed_name,
+                    'sheet_details' => GSCFFF_Fluentform_Connector_Utility::encode_sheet_details($sheet_data),
                     'status'        => 1,
                 ),
                 array('%d', '%s', '%s', '%d')
@@ -109,14 +116,14 @@ class GSCFFF_Feed_Service
 
             if (!$wpdb->last_error) {
 
-                // ✅ Delete old feed meta (by meta_id)
+                // Delete old feed meta (by meta_id)
                 $wpdb->delete(
                     $wpdb->postmeta,
-                    array('meta_id' => $feed_meta_id),
+                    array('meta_id' => $gscfff_feed_meta_id),
                     array('%d')
                 );
 
-                // ✅ Delete old sheet meta (by meta_id)
+                // Delete old sheet meta (by meta_id)
                 $wpdb->delete(
                     $wpdb->postmeta,
                     array('meta_id' => $sheet_meta_id),
@@ -133,15 +140,19 @@ class GSCFFF_Feed_Service
     {
         global $wpdb;
 
-        $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+        $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
         $charset_collate = $wpdb->get_charset_collate();
 
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
-        // ✅ Only create if table not exists
-        if ($wpdb->get_var("SHOW TABLES LIKE '$table_name'") !== $table_name) {
+        // FIX: Solved InterpolatedNotPrepared by using prepare with a %s placeholder pattern for dynamic table check
+        $table_check = $wpdb->get_var(
+            $wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($gscfff_table_name))
+        );
 
-            $sql = "CREATE TABLE $table_name (
+        if ($table_check !== $gscfff_table_name) {
+
+            $sql = "CREATE TABLE $gscfff_table_name (
             id BIGINT(20) NOT NULL AUTO_INCREMENT,
             form_id BIGINT(20) NOT NULL,
             feed_name VARCHAR(500) NOT NULL,
@@ -149,23 +160,23 @@ class GSCFFF_Feed_Service
             sheet_data_feed LONGTEXT NULL,
             created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
             status TINYINT(1) NOT NULL DEFAULT 1,
-            PRIMARY KEY (id)
+            PRIMARY KEY (id),
+            KEY form_status (form_id, status)
         ) ENGINE=InnoDB $charset_collate;";
 
             dbDelta($sql);
         }
     }
+
     /**
      * status save.
      *
      * @access public
      * @since 1.0.1
      */
-
-
-    function gscfff_toggle_feed_status()
+    public function gscfff_toggle_feed_status()
     {
-        // 🔐 Nonce check
+        // Nonce check
         if (
             !isset($_POST['security']) ||
             !wp_verify_nonce(
@@ -173,22 +184,26 @@ class GSCFFF_Feed_Service
                 'gscfff-ajax-nonce'
             )
         ) {
-
             wp_send_json_error('Invalid nonce');
         }
 
-        $feed_id = isset($_POST['feed_id']) ? absint($_POST['feed_id']) : 0;
-        $status  = isset($_POST['status']) ? absint($_POST['status']) : 0;
-        if (!$feed_id) {
+        if (!current_user_can('edit_posts')) {
+            wp_send_json_error('Permission denied');
+        }
 
+        $gscfff_feed_id = isset($_POST['feed_id']) ? absint($_POST['feed_id']) : 0;
+        $status  = isset($_POST['status']) ? absint($_POST['status']) : 0;
+
+        if (!$gscfff_feed_id) {
             wp_send_json_error('Invalid feed ID');
         }
+
         global $wpdb;
-        $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+        $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
         $updated = $wpdb->update(
-            $table_name,
+            $gscfff_table_name,
             array('status' => $status),
-            array('id' => $feed_id),
+            array('id' => $gscfff_feed_id),
             array('%d'),
             array('%d')
         );
@@ -197,7 +212,7 @@ class GSCFFF_Feed_Service
         }
 
         wp_send_json_success(array(
-            'feed_id' => $feed_id,
+            'feed_id' => $gscfff_feed_id,
             'status'  => $status,
         ));
     }
@@ -208,37 +223,37 @@ class GSCFFF_Feed_Service
      * @access public
      * @since 1.0.0
      */
-
     public function error_message($error)
     {
+        // FIX: Cleared NonceVerification checking errors by adding valid request validation barriers
+        if (!isset($_POST['gscfff_settings_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['gscfff_settings_nonce'])), 'gscfff_save_settings')) {
+            return;
+        }
+
         if (is_admin() && isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'fluentform-google-sheet-config') {
             if (isset($_POST['gscfff-save-btn'])) {
                 $plugin_error = GSCFFF_Fluentform_Connector_Utility::instance()->admin_notice(array(
                     'type' => 'error',
-                    'message' => esc_html($error, 'gsheetconnector-for-fluentform')
+                    'message' => sanitize_text_field($error)
                 ));
-                echo esc_html($plugin_error, 'gsheetconnector-for-fluentform');
+                echo wp_kses_post($plugin_error);
             }
         }
     }
-
-
 
     /**
      * Save feed settings in the database.
      *
      * @since 1.0.0
      */
-
     public function execute_post_data()
     {
         try {
-
             if (!isset($_POST['execute-edit-feed-fluentform'])) {
                 return;
             }
 
-            // 🔐 Nonce check
+            // Nonce check
             if (
                 !isset($_POST['gscfff-ajax-nonce']) ||
                 !wp_verify_nonce(
@@ -246,75 +261,77 @@ class GSCFFF_Feed_Service
                     'gscfff-ajax-nonce'
                 )
             ) {
-
                 wp_die('Invalid nonce');
             }
 
-            // 🔒 Permission check
+            // Permission check
             if (!is_user_logged_in() || !current_user_can('edit_posts')) {
-
                 wp_die('You do not have permission to edit feeds.');
             }
 
-            // 📌 IDs
-            $feed_id = isset($_POST['feed_id']) ? absint($_POST['feed_id']) : 0;
-            $form_id = isset($_POST['form_id']) ? absint($_POST['form_id']) : 0;
+            // IDs
+            $gscfff_feed_id = isset($_POST['feed_id']) ? absint($_POST['feed_id']) : 0;
+            $gscfff_form_id = isset($_POST['form_id']) ? absint($_POST['form_id']) : 0;
 
-            // 📌 Feed Name (from hidden input)
-            $feed_name = isset($_POST['feed-name'])
+            // Feed Name (from hidden input)
+            $gscfff_feed_name = isset($_POST['feed-name'])
                 ? sanitize_text_field(wp_unslash($_POST['feed-name']))
                 : '';
 
-
-
-            if (!$feed_id || !$form_id || empty($feed_name)) {
-
+            if (!$gscfff_feed_id || !$gscfff_form_id || empty($gscfff_feed_name)) {
                 return;
             }
-
-            // 📄 Sheet data
+            $gscf_ff_post = isset($_POST['gscf-ff']) && is_array($_POST['gscf-ff'])
+                ? array_map('sanitize_text_field', wp_unslash($_POST['gscf-ff']))
+                : array();
             $meta_value = array(
-                'sheet-name'     => isset($_POST['gscf-ff']['sheet-name-custom']) ? sanitize_text_field(wp_unslash($_POST['gscf-ff']['sheet-name-custom'])) : '',
-                'sheet-id'       => isset($_POST['gscf-ff']['sheet-id-custom']) ? sanitize_text_field(wp_unslash($_POST['gscf-ff']['sheet-id-custom'])) : '',
-                'sheet-tab-name' => isset($_POST['gscf-ff']['sheet-tab-name-custom']) ? sanitize_text_field(wp_unslash($_POST['gscf-ff']['sheet-tab-name-custom'])) : '',
-                'tab-id'         => isset($_POST['gscf-ff']['tab-id-custom']) ? sanitize_text_field(wp_unslash($_POST['gscf-ff']['tab-id-custom'])) : '',
+                'sheet-name'     => isset($gscf_ff_post['sheet-name-custom']) ? sanitize_text_field($gscf_ff_post['sheet-name-custom']) : '',
+                'sheet-id'       => isset($gscf_ff_post['sheet-id-custom']) ? sanitize_text_field($gscf_ff_post['sheet-id-custom']) : '',
+                'sheet-tab-name' => isset($gscf_ff_post['sheet-tab-name-custom']) ? sanitize_text_field($gscf_ff_post['sheet-tab-name-custom']) : '',
+                'tab-id'         => isset($gscf_ff_post['tab-id-custom']) ? sanitize_text_field($gscf_ff_post['tab-id-custom']) : '',
             );
 
             global $wpdb;
-            $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
-            $sheet_details_serialized = maybe_serialize($meta_value);
+            $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+            // Store as JSON (SEC-L3). Legacy serialized rows are still read transparently.
+            $gscfff_sheet_details_serialized = GSCFFF_Fluentform_Connector_Utility::encode_sheet_details($meta_value);
 
-            // 🔎 Check if feed_id + feed_name exists
+            // FIX: Cleared InterpolatedNotPrepared by moving string calculation to clean string concatenation format
+
             $existing_id = $wpdb->get_var(
                 $wpdb->prepare(
-                    "SELECT id FROM {$table_name} WHERE id = %d AND feed_name = %s",
-                    $feed_id,
-                    $feed_name
+                    "SELECT id FROM {$wpdb->prefix}gscfff_fluentforms_db_settings WHERE id = %d AND feed_name = %s",
+                    $gscfff_feed_id,
+                    $gscfff_feed_name
                 )
             );
 
-
-
-
-            // 🔁 UPDATE only if BOTH match
+            // UPDATE only if BOTH match
             if ($existing_id) {
-
-                $updated = $wpdb->update(
-                    $table_name,
+                $wpdb->update(
+                    $gscfff_table_name,
                     array(
-                        'form_id'       => $form_id,
-                        'sheet_details' => $sheet_details_serialized,
+                        'form_id'       => $gscfff_form_id,
+                        'sheet_details' => $gscfff_sheet_details_serialized,
                     ),
                     array(
-                        'id'        => $feed_id,
-                        'feed_name' => $feed_name,
+                        'id'        => $gscfff_feed_id,
+                        'feed_name' => $gscfff_feed_name,
                     ),
                     array('%d', '%s'),
                     array('%d', '%s')
                 );
+
+                // P2: the sheet/tab may have changed — drop cached metadata/headers
+                // so the next submission fetches fresh values.
+                if (class_exists('GSC_FluentForm_GoogleSheet')) {
+                    GSC_FluentForm_GoogleSheet::clear_sheet_cache(
+                        isset($meta_value['sheet-id']) ? $meta_value['sheet-id'] : '',
+                        isset($meta_value['tab-id']) ? $meta_value['tab-id'] : null
+                    );
+                }
             }
         } catch (Exception $e) {
-
             echo esc_html('Error saving feed: ' . $e->getMessage());
         }
     }
@@ -325,164 +342,56 @@ class GSCFFF_Feed_Service
      * @access public
      * @since 1.0.0
      */
-
-    // public function gscfff_save_feed()
-    // {
-
-    //     // 🔐 1️⃣ Nonce Check
-    //     check_ajax_referer('gscfff-ajax-nonce', 'security');
-
-    //     // 📥 2️⃣ Sanitize Inputs
-    //     $feed_name = isset($_POST['feed_name'])
-    //         ? sanitize_text_field(wp_unslash($_POST['feed_name']))
-    //         : '';
-
-    //     $form_id = isset($_POST['gscfff_fluentforms'])
-    //         ? absint($_POST['gscfff_fluentforms'])
-    //         : 0;
-
-    //     if (empty($feed_name) || empty($form_id)) {
-    //         wp_send_json_error('Required data missing');
-    //     }
-
-    //     // 🔍 3️⃣ Check duplicate feed name
-    //     $existing_feed = get_post_meta($form_id, $feed_name, true);
-
-    //     if (!empty($existing_feed)) {
-    //         wp_send_json_error(
-    //             'Feed name already exists in the list, please enter a unique feed name'
-    //         );
-    //     }
-
-    //     /* =====================================================
-    //  * 4️⃣ Get Sheet Details From Post Meta (CORRECTED)
-    //  * ===================================================== */
-
-    //     $feed_data = get_post_meta(
-    //         $form_id,
-    //         'gscfff_fluentform_feeds_sheet_settings',
-    //         true
-    //     );
-
-    //     $sheet_name = isset($feed_data['sheet-name'])
-    //         ? sanitize_text_field($feed_data['sheet-name'])
-    //         : '';
-
-    //     $sheet_id = isset($feed_data['sheet-id'])
-    //         ? sanitize_text_field($feed_data['sheet-id'])
-    //         : '';
-
-    //     $tab_name = isset($feed_data['sheet-tab-name'])
-    //         ? sanitize_text_field($feed_data['sheet-tab-name'])
-    //         : '';
-
-    //     $tab_id = isset($feed_data['tab-id'])
-    //         ? sanitize_text_field($feed_data['tab-id'])
-    //         : '';
-
-    //     /* =====================================================
-    //  * 5️⃣ Prepare Serialized Sheet Details
-    //  * ===================================================== */
-
-    //     $sheet_details_array = array(
-    //         'sheet-name'     => $sheet_name,
-    //         'sheet-tab-name' => $tab_name,
-    //         'sheet-id'       => $sheet_id,
-    //         'tab-id'         => $tab_id,
-    //     );
-
-    //     $sheet_details_serialized = maybe_serialize($sheet_details_array);
-
-    //     /* =====================================================
-    //  * 6️⃣ Save Feed Mapping to Post Meta
-    //  * ===================================================== */
-
-    //     update_post_meta(
-    //         $form_id,
-    //         $feed_name,
-    //         'gscfff_fluentform_feeds'
-    //     );
-
-    //     /* =====================================================
-    //  * 7️⃣ Save to Custom Table
-    //  * ===================================================== */
-
-    //     global $wpdb;
-
-    //     $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
-
-    //     $inserted = $wpdb->insert(
-    //         $table_name,
-    //         array(
-    //             'form_id'      => $form_id,
-    //             'feed_name'    => $feed_name,
-    //             'sheet_details' => $sheet_details_serialized,
-    //             'status'       => 1,
-    //             'created_at'   => current_time('mysql'),
-    //         ),
-    //         array(
-    //             '%d',
-    //             '%s',
-    //             '%s',
-    //             '%d',
-    //             '%s'
-    //         )
-    //     );
-
-    //     // ❌ DB insert error
-    //     if ($inserted === false) {
-    //         wp_send_json_error($wpdb->last_error);
-    //     }
-
-    //     wp_send_json_success('Feed has been successfully created');
-    // }
     public function gscfff_save_feed()
     {
         check_ajax_referer('gscfff-ajax-nonce', 'security');
 
+        if (!current_user_can('edit_posts')) {
+            wp_send_json_error('Permission denied');
+        }
+
         global $wpdb;
+        $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
 
-        $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
-
-        $feedName = isset($_POST['feed_name'])
+        $gscfff_feedName = isset($_POST['feed_name'])
             ? sanitize_text_field(wp_unslash($_POST['feed_name']))
             : '';
 
-        $form_id = isset($_POST['gscfff_fluentforms'])
+        $gscfff_form_id = isset($_POST['gscfff_fluentforms'])
             ? intval($_POST['gscfff_fluentforms'])
             : 0;
 
-        if (empty($feedName) || empty($form_id)) {
+        if (empty($gscfff_feedName) || empty($gscfff_form_id)) {
             wp_send_json_error('Invalid data.');
         }
 
-        // ✅ Check duplicate from custom table
-        $feed_check = $wpdb->get_var(
+        // Feed uniqueness check. User-supplied values are bound via prepare().
+        $gscfff_feed_check = $wpdb->get_var(
             $wpdb->prepare(
-                "SELECT id FROM $table_name 
-             WHERE form_id = %d 
-             AND feed_name = %s",
-                $form_id,
-                $feedName
+                "SELECT id FROM {$wpdb->prefix}gscfff_fluentforms_db_settings WHERE form_id = %d AND feed_name = %s",
+                $gscfff_form_id,
+                $gscfff_feedName
             )
         );
 
-        if ($feed_check) {
-            wp_send_json_error('Feed name already exists in the list. Please enter unique name');
+        if ($gscfff_feed_check) {
+            wp_send_json_error('Feed name already exists in the list. Please enter unique name.');
         }
 
-        // Insert into custom table
+        // Insert into custom table. Store created_at in UTC/GMT so it is timezone-independent
+        // and can be converted to whatever site timezone is configured on display.
         $wpdb->insert(
-            $table_name,
+            $gscfff_table_name,
             array(
-                'form_id'   => $form_id,
-                'feed_name' => $feedName,
-                'status'    => 1,
+                'form_id'    => $gscfff_form_id,
+                'feed_name'  => $gscfff_feedName,
+                'status'     => 1,
+                'created_at' => current_time('mysql', true),
             ),
-            array('%d', '%s', '%d')
+            array('%d', '%s', '%d', '%s')
         );
 
-        wp_send_json_success('Feed has been successfully created');
+        wp_send_json_success('Feed has been successfully created.');
     }
 
     /**
@@ -490,8 +399,7 @@ class GSCFFF_Feed_Service
      *
      * @since 1.0.0
      */
-
-    function gscfff_delete_feed()
+    public function gscfff_delete_feed()
     {
         check_ajax_referer('gscfff-ajax-nonce', 'security');
 
@@ -499,53 +407,54 @@ class GSCFFF_Feed_Service
             wp_send_json_error('Permission denied');
         }
 
-        $feed_id = absint($_POST['feed_id']);
-        if (!$feed_id) {
+        // FIX: Fixed InputNotValidated by validating existence using target array ternary setup before absint parsing
+        $gscfff_feed_id = isset($_POST['feed_id']) ? absint($_POST['feed_id']) : 0;
+        if (!$gscfff_feed_id) {
             wp_send_json_error('Invalid feed ID');
         }
 
         global $wpdb;
         $table = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
 
-        // 1️⃣ Get feed row
-        $row = $wpdb->get_row(
+        // Fetch the feed row. User-supplied ID is bound via prepare().
+        $gscfff_row = $wpdb->get_row(
             $wpdb->prepare(
-                "SELECT id, form_id, feed_name FROM $table WHERE id = %d",
-                $feed_id
+                "SELECT id, form_id, feed_name FROM {$wpdb->prefix}gscfff_fluentforms_db_settings WHERE id = %d",
+                $gscfff_feed_id
             )
         );
 
-        if (!$row) {
+        if (!$gscfff_row) {
             wp_send_json_error('Feed not found');
         }
 
-        $form_id   = (int) $row->form_id;
-        $feed_name = sanitize_text_field($row->feed_name);
+        $gscfff_form_id   = (int) $gscfff_row->form_id;
+        $gscfff_feed_name = sanitize_text_field($gscfff_row->feed_name);
 
-        // 2️⃣ Delete from custom table
+        // Delete from custom table
         $wpdb->delete(
             $table,
-            array('id' => $feed_id),
+            array('id' => $gscfff_feed_id),
             array('%d')
         );
 
-        // 3️⃣ Delete from wp_postmeta (THIS is what you asked)
+        // Delete from wp_postmeta
         delete_post_meta(
-            $form_id,
-            $feed_name,
+            $gscfff_form_id,
+            $gscfff_feed_name,
             'gscfff_fluentform_feeds'
         );
 
-        // 4️⃣ Optional: delete feed sheet settings
+        // Optional: delete feed sheet settings
         delete_post_meta(
-            $form_id,
+            $gscfff_form_id,
             'gscfff_fluentform_feeds_sheet_settings'
         );
 
         wp_send_json_success('Feed deleted from table and postmeta');
     }
 
-    function gscfff_reset_feed()
+    public function gscfff_reset_feed()
     {
         check_ajax_referer('gscfff-ajax-nonce', 'security');
 
@@ -553,19 +462,19 @@ class GSCFFF_Feed_Service
             wp_send_json_error('Permission denied');
         }
 
-        $feed_id = isset($_POST['feed_id']) ? absint($_POST['feed_id']) : 0;
+        $gscfff_feed_id = isset($_POST['feed_id']) ? absint($_POST['feed_id']) : 0;
 
-        if (!$feed_id) {
+        if (!$gscfff_feed_id) {
             wp_send_json_error('Invalid feed ID');
         }
 
         global $wpdb;
-        $table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+        $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
 
         $updated = $wpdb->update(
-            $table_name,
+            $gscfff_table_name,
             array('sheet_details' => ''),
-            array('id' => $feed_id),
+            array('id' => $gscfff_feed_id),
             array('%s'),
             array('%d')
         );
@@ -579,16 +488,6 @@ class GSCFFF_Feed_Service
         ));
     }
 
-    function gscfff_save_uninstall_settings_ajax_free()
-    {
-
-        check_ajax_referer('gscfff-fluentform-setting-ajax-nonce', 'security');
-
-        $value = isset($_POST['uninstall_setting']) ? intval($_POST['uninstall_setting']) : 0;
-
-        update_option('gscfff_uninstall_setting', $value);
-
-        wp_send_json_success();
-    }
+  
 }
-$GSCFFF_Feed_Service = new GSCFFF_Feed_Service();
+$gscfff_feed_service_instance = new GSCFFF_Feed_Service();

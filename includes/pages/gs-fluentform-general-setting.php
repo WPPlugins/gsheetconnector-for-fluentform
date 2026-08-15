@@ -26,13 +26,15 @@ if (!defined('ABSPATH')) {
                      </div>
                      <div>
 
+                        <?php $gscfff_uninstall_checked = (int) get_option('gscfff_uninstall_setting', 0); ?>
                         <input type="hidden" name="gscfff_fluentform_uninstall_settings_free" value="No">
                         <div class="custom-check">
                            <input type="checkbox"
                               class="check-toggle"
                               id="gscfff_fluentform_uninstall_settings_free"
                               name="gscfff_fluentform_uninstall_settings_free"
-                              value="Yes">
+                              value="Yes"
+                              <?php checked($gscfff_uninstall_checked, 1); ?>>
 
                            <label for="gscfff_fluentform_uninstall_settings_free" class="button-toggle"></label>
                         </div>
@@ -62,6 +64,27 @@ if (!defined('ABSPATH')) {
                   value="<?php echo esc_attr(wp_create_nonce('gscfff-fluentform-setting-ajax-nonce')); ?>" />
             </div>
          </form>
+      </div>
+   </div>
+   <div id="gscff_uninstall-free" class="gscfff-popup-overlay d-none">
+      <div class="gscfff-popup text-center free-to-pro-data">
+
+         <div class="gsc-modal-title  gsc-uninstall-modal-title"><?php echo esc_html__('Confirm Data Deletion', 'gsheetconnector-for-fluentform'); ?></div>
+         <p class="gsc-modal-text"><?php echo esc_html__('Enabling this option will permanently delete all plugin data, including settings and integrations, when the plugin is uninstalled.', 'gsheetconnector-for-fluentform'); ?>
+         </p>
+         <p class="gsc-modal-text"><?php echo esc_html__('If you plan to upgrade from Free to Pro, you may lose your existing configuration data.', 'gsheetconnector-for-fluentform'); ?>
+         </p>
+
+         <p class="gsc-modal-text"><?php echo esc_html__('Proceed only if you want a complete cleanup. This action cannot be undone.', 'gsheetconnector-for-fluentform'); ?>
+         </p>
+         <div class="popup-actions d-flex justify-center gap-10">
+            <button class="btn deactivate-btn uninstall-cancel">
+               <?php esc_html_e('Cancel', 'gsheetconnector-for-fluentform'); ?>
+            </button>
+            <button class="btn btn-primary uninstall-confirm">
+               <?php esc_html_e('Enable Deletion', 'gsheetconnector-for-fluentform'); ?>
+            </button>
+         </div>
       </div>
    </div>
 </div>

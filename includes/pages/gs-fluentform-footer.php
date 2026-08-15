@@ -15,12 +15,9 @@ if (!defined('ABSPATH')) {
  * @since 1.0.0 Initial version
  */
 
-function remove_footer_admin()
+function gscfff_remove_footer_admin()
 {
 ?>
-
-
-
       <!---Start Footer Section--->
       <div class="gsff-free">
             <!--NEW FOOTER ONE--->
@@ -31,7 +28,7 @@ function remove_footer_admin()
                         <?php echo esc_html__('Please rate', 'gsheetconnector-for-fluentform'); ?>
 
                         <strong>
-                              <?php echo esc_html__('GSheetConnector for FluentForm', 'gsheetconnector-for-fluentform'); ?>
+                              <?php echo esc_html__('GSheetConnector for Fluent Forms', 'gsheetconnector-for-fluentform'); ?>
                         </strong>
 
                         <span class="gsc-stars">★★★★★</span>
@@ -151,7 +148,7 @@ function remove_footer_admin()
                                     </svg>
                               </span><?php echo esc_html__('Plugins', 'gsheetconnector-for-fluentform'); ?>
                         </a>
-                        <a href="https://www.gsheetconnector.com/support" target="_blank" class="menu-item d-flex align-center gap-10 fw-500">
+                        <a href="https://wordpress.org/support/plugin/gsheetconnector-for-fluentform/" target="_blank" class="menu-item d-flex align-center gap-10 fw-500">
                               <span class="menu-icon">
                                     <!-- Support Icon -->
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -188,6 +185,6 @@ function remove_footer_admin()
 
 <?php
 }
-add_filter('admin_footer_text', 'remove_footer_admin');
+add_filter('admin_footer_text', 'gscfff_remove_footer_admin');
 
 ?>
