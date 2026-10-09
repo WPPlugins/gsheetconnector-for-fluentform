@@ -7,7 +7,7 @@ Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: fluentform
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ This plugin connects Fluent Forms with Google Sheets using Google APIs.
 
 
 == Changelog ==
+
+= 1.1.2 (09-10-2026) =
+* Updated: Updated Freemius integration code and related files.
 
 = 1.1.1 (05-08-2026) =
 * Added: Introduced a Connected Feeds table in the Dashboard for quick feed management.

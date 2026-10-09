@@ -3946,7 +3946,7 @@
 
             $this->_storage->connectivity_test = array(
                 'is_connected' => $is_connected,
-                'host'         => $_SERVER['HTTP_HOST'],
+                'host'         => isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '',
                 'server_ip'    => WP_FS__REMOTE_ADDR,
                 'is_active'    => $is_active,
                 'timestamp'    => WP_FS__SCRIPT_START_TIME,
@@ -4228,8 +4228,8 @@
 
                         // Insert new rows under the current section or replace the default rows.
                         if ( isset( $custom_section['rows'] ) && is_array( $custom_section['rows'] ) && ! empty( $custom_section['rows'] ) ) {
-                            foreach ( $custom_section['rows'] as $gscfff_row_id => $gscfff_row ) {
-                                $current_section['rows'][ $gscfff_row_id ] = $gscfff_row;
+                            foreach ( $custom_section['rows'] as $row_id => $row ) {
+                                $current_section['rows'][ $row_id ] = $row;
                             }
                         }
 
@@ -6558,10 +6558,7 @@
             $next_schedule = $this->next_sync_cron();
 
             // The event is properly scheduled, so no need to reschedule it.
-            if (
-                is_numeric( $next_schedule ) &&
-                $next_schedule > time()
-            ) {
+            if ( is_numeric( $next_schedule ) ) {
                 return;
             }
 
@@ -6800,38 +6797,38 @@
                 $email_address = $current_user->user_email;
             }
 
-            $gscfff_formatted_message_args = array(
+            $formatted_message_args = array(
                 "<b>{$this->get_plugin_name()}</b>",
                 "<b>{$email_address}</b>",
             );
 
             if ( ! $has_upgrade_context || ! fs_is_network_admin() ) {
                 /* translators: %3$s: action (e.g.: "start the trial" or "complete the opt-in") */
-                $gscfff_formatted_message = $this->get_text_inline( 'You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s.', 'pending-activation-message' );
+                $formatted_message = $this->get_text_inline( 'You should receive a confirmation email for %1$s to your mailbox at %2$s. Please make sure you click the button in that email to %3$s.', 'pending-activation-message' );
 
-                $gscfff_formatted_message_args[] = $is_pending_trial ?
+                $formatted_message_args[] = $is_pending_trial ?
                     $this->get_text_inline( 'start the trial', 'start-the-trial' ) :
                     $this->get_text_inline( 'complete the opt-in', 'complete-the-opt-in' );
 
                 $notice_title = $this->get_text_inline( 'Thanks!', 'thanks' );
             } else {
                 /* translators: %3$s: What the user is expected to receive via email (e.g.: "the installation instructions" or "a license key") */
-                $gscfff_formatted_message = $this->get_text_inline( 'You should receive %3$s for %1$s to your mailbox at %2$s in the next 5 minutes.' );
+                $formatted_message = $this->get_text_inline( 'You should receive %3$s for %1$s to your mailbox at %2$s in the next 5 minutes.' );
 
                 if ( $this->has_release_on_freemius() ) {
-                    $gscfff_formatted_message_args[] = $this->get_text_x_inline(
+                    $formatted_message_args[] = $this->get_text_x_inline(
                         'the installation instructions',
                         'Part of the message telling the user what they should receive via email.',
                         'the-installation-instructions-phrase'
                     );
                 } else {
-                    $gscfff_formatted_message_args[] = $this->get_text_x_inline(
+                    $formatted_message_args[] = $this->get_text_x_inline(
                         'a license key',
                         'Part of the message telling the user what they should receive via email.',
                         'a-license-key-phrase'
                     );
 
-                    $gscfff_formatted_message .= ( ' ' . sprintf(
+                    $formatted_message .= ( ' ' . sprintf(
                         /* translators: %s: activation link (e.g.: <a>Click here</a>) */
                         $this->get_text_inline( '%s to activate the license once you get it.', 'license-activation-link-message' ),
                         sprintf(
@@ -6846,7 +6843,7 @@
                     ) );
                 }
 
-                $gscfff_formatted_message_args[] = ( ! empty( $support_email_address ) ) ?
+                $formatted_message_args[] = ( ! empty( $support_email_address ) ) ?
                     ( "<b>{$support_email_address}</b>" ) :
                     $this->get_text_x_inline(
                         "the product's support email address",
@@ -6854,13 +6851,13 @@
                         'product-support-email-address-phrase'
                     );
 
-                $gscfff_formatted_message .= ( ' ' . $this->get_text_inline( 'If you didn\'t get the email, try checking your spam folder or search for emails from %4$s.', 'check-spam-folder-message' ) );
+                $formatted_message .= ( ' ' . $this->get_text_inline( 'If you didn\'t get the email, try checking your spam folder or search for emails from %4$s.', 'check-spam-folder-message' ) );
 
                 $notice_title = $this->get_text_inline( 'Thanks for upgrading.', 'after-upgrade-thank-you-message' );
             }
 
             $this->_admin_notices->add_sticky(
-                vsprintf( $gscfff_formatted_message, $gscfff_formatted_message_args ),
+                vsprintf( $formatted_message, $formatted_message_args ),
                 'activation_pending',
                 $notice_title
             );
@@ -7098,7 +7095,6 @@
          */
         function _enqueue_connect_essentials() {
             wp_enqueue_script( 'jquery' );
-            wp_enqueue_script( 'json2' );
 
             fs_enqueue_local_script( 'postmessage', 'nojquery.ba-postmessage.js' );
             fs_enqueue_local_script( 'fs-postmessage', 'postmessage.js' );
@@ -14034,6 +14030,10 @@
                 $result['next_page'] = $next_page;
             }
 
+            if ( $result['success'] ) {
+                $this->do_action( 'after_license_activation' );
+            }
+
             return $result;
         }
 
@@ -15416,11 +15416,11 @@
          * @since  2.0.0
          *
          * @param int $limit  Default to 1,000
-         * @param int $gscfff_offset Default to 0
+         * @param int $offset Default to 0
          *
          * @return array Active & public sites collection.
          */
-        static function get_sites( $limit = 1000, $gscfff_offset = 0 ) {
+        static function get_sites( $limit = 1000, $offset = 0 ) {
             if ( ! is_multisite() ) {
                 return array();
             }
@@ -15443,7 +15443,7 @@
                 'spam'     => 0,
                 'deleted'  => 0,
                 'number'   => $limit,
-                'offset'   => $gscfff_offset,
+                'offset'   => $offset,
             );
 
             return get_sites( $args );
@@ -17432,7 +17432,7 @@
                 FS_User_Lock::instance()->unlock();
             }
 
-            if ( 1 < count( $installs ) ) {
+            if ( 1 < count( $installs ) || fs_is_network_admin() ) {
                 // Only network level opt-in can have more than one install.
                 $is_network_level_opt_in = true;
             }
@@ -17653,6 +17653,31 @@
         /**
          * Install plugin with new user.
          *
+         * You can use this method to sync activation with the Freemius WP SDK where the activation happened outside of the regular opt-in flow, for example if you're using an external licensing server with our api:
+         *
+         * https://docs.freemius.com/api/licenses/activate
+         *
+         * In that case you can call this method like following:
+         *
+         * ```
+         *
+         * my_fs()->install_with_new_user(
+         *     $result['user_id'],
+         *     $result['user_public_key'],
+         *     $result['user_secret_key'],
+         *     $result['is_marketing_allowed'],
+         *     null,
+         *     true,
+         *     $result['install_id'],
+         *     $result['install_public_key'],
+         *     $result['install_secret_key'],
+         *     false
+         * );
+         *
+         * ```
+         *
+         * Here `$result` represents the object returned by the API endpoint.
+         *
          * @author Vova Feldman (@svovaf)
          * @since  1.1.7.4
          *
@@ -17670,7 +17695,7 @@
          *
          * @return string If redirect is `false`, returns the next page the user should be redirected to.
          */
-        private function install_with_new_user(
+        public function install_with_new_user(
             $user_id,
             $user_public_key,
             $user_secret_key,
@@ -17829,11 +17854,11 @@
 
             $items_per_request = 25;
             $left              = count( $install_ids );
-            $gscfff_offset            = 0;
+            $offset            = 0;
 
             $installs = array();
             while ( $left > 0 ) {
-                $result = $this->get_api_user_scope()->get( "/plugins/{$this->_module_id}/installs.json?ids=" . implode( ',', array_slice( $install_ids, $gscfff_offset, $items_per_request ) ) );
+                $result = $this->get_api_user_scope()->get( "/plugins/{$this->_module_id}/installs.json?ids=" . implode( ',', array_slice( $install_ids, $offset, $items_per_request ) ) );
 
                 if ( ! $this->is_api_result_object( $result, 'installs' ) ) {
                     // @todo Handle API error.
@@ -17842,7 +17867,7 @@
                 $installs = array_merge( $installs, $result->installs );
 
                 $left   -= $items_per_request;
-                $gscfff_offset += $items_per_request;
+                $offset += $items_per_request;
             }
 
             foreach ( $installs as &$install ) {
@@ -21667,6 +21692,8 @@
                 return;
             }
 
+            $this->do_action( 'after_license_activation' );
+
             $premium_license = new FS_Plugin_License( $license );
 
             // Updated site plan.
@@ -21746,6 +21773,8 @@
                     'error'
                 );
 
+                $this->do_action( 'after_license_deactivation', $license );
+
                 return;
             }
 
@@ -21765,6 +21794,8 @@
             $this->_update_site_license( null );
 
             $this->_store_account();
+
+            $this->do_action( 'after_license_deactivation', $license );
 
             if ( $show_notice ) {
                 $this->_admin_notices->add(
@@ -24798,7 +24829,7 @@
          * @param array       $request
          * @param int         $success_cache_expiration
          * @param int         $failure_cache_expiration
-         * @param bool        $gscfff_maybe_enrich_request_for_debug
+         * @param bool        $maybe_enrich_request_for_debug
          *
          * @return WP_Error|array
          */
@@ -24807,7 +24838,7 @@
             $request,
             $success_cache_expiration = 0,
             $failure_cache_expiration = 0,
-            $gscfff_maybe_enrich_request_for_debug = true
+            $maybe_enrich_request_for_debug = true
         ) {
             $should_cache = ($success_cache_expiration + $failure_cache_expiration > 0);
 
@@ -24818,7 +24849,7 @@
                 false;
 
             if ( false === $response ) {
-                if ( $gscfff_maybe_enrich_request_for_debug ) {
+                if ( $maybe_enrich_request_for_debug ) {
                     FS_DebugManager::enrich_request_for_debug( $url, $request );
                 }
 

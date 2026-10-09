@@ -67,7 +67,7 @@ if ($gscfff_auth_method === '0') {
 				<div class="heading mt-0"><?php esc_html_e('System Information', 'gsheetconnector-for-fluentform'); ?></div>
 				<p><?php esc_html_e('View detailed information about your plugin, server, and WordPress setup for troubleshooting and support.', 'gsheetconnector-for-fluentform'); ?></p>
 				<div class="text-right d-flex justify-end">
-					<button class="btn btn-primary d-flex align-center gap-10 gsdf-copy-icon" id="copy-system-info-free">
+					<button class="btn btn-primary d-flex align-center gap-10 gsdf-copy-icon" id="gscfff-copy-system-info-free">
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"></rect>
 							<rect x="2" y="2" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"></rect>
@@ -76,16 +76,16 @@ if ($gscfff_auth_method === '0') {
 					</button>
 				</div>
 
-				<div class="system-statuswc">
+				<div class="system-statuswc" id="gscfff-info">
 
 					<!-- ===== GSheetConnector ===== -->
 					<div class="mb-20 mt-20">
-						<button id="show-info-button" class="info-button">
+						<button id="gscfff-show-info-button" class="info-button">
 							<?php esc_html_e('GSheetConnector', 'gsheetconnector-for-fluentform'); ?>
 							<span class="dashicons dashicons-arrow-down"></span>
 						</button>
 					</div>
-					<div id="info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+					<div id="gscfff-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
 						<table>
 							<tr>
 								<td><?php esc_html_e('Plugin name', 'gsheetconnector-for-fluentform'); ?></td>
@@ -120,12 +120,12 @@ if ($gscfff_auth_method === '0') {
 
 					<!-- ===== WordPress Info ===== -->
 					<div class="mb-20 mt-20">
-						<button id="show-wordpress-info-button" class="info-button">
+						<button id="gscfff-show-wordpress-info-button" class="info-button">
 							<?php esc_html_e('WordPress Info', 'gsheetconnector-for-fluentform'); ?>
 							<span class="dashicons dashicons-arrow-down"></span>
 						</button>
 					</div>
-					<div id="wordpress-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+					<div id="gscfff-wordpress-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
 						<table>
 							<tr>
 								<td><?php esc_html_e('Version', 'gsheetconnector-for-fluentform'); ?></td>
@@ -197,12 +197,12 @@ if ($gscfff_auth_method === '0') {
 					<!-- ===== Active Theme ===== -->
 					<?php $gscfff_active_theme = wp_get_theme(); ?>
 					<div class="mb-20 mt-20">
-						<button id="show-active-info-button" class="info-button">
+						<button id="gscfff-show-active-info-button" class="info-button">
 							<?php esc_html_e('Active Theme', 'gsheetconnector-for-fluentform'); ?>
 							<span class="dashicons dashicons-arrow-down"></span>
 						</button>
 					</div>
-					<div id="active-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+					<div id="gscfff-active-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
 						<table>
 							<tr>
 								<td><?php esc_html_e('Name', 'gsheetconnector-for-fluentform'); ?></td>
@@ -232,7 +232,7 @@ if ($gscfff_auth_method === '0') {
 						$gscfff_network_active_plugins = get_site_option('active_sitewide_plugins', array());
 						if (!empty($gscfff_network_active_plugins)) : ?>
 							<div class="mb-20 mt-20">
-								<button id="show-netplug-info-button" class="info-button">
+								<button id="gscfff-show-netplug-info-button" class="info-button">
 									<?php esc_html_e('Network Active Plugins', 'gsheetconnector-for-fluentform'); ?>
 									<span class="dashicons dashicons-arrow-down"></span>
 								</button>
@@ -253,7 +253,7 @@ if ($gscfff_auth_method === '0') {
 
 					<!-- ===== Active Plugins ===== -->
 					<div class="mb-20 mt-20">
-						<button id="show-acplug-info-button" class="info-button">
+						<button id="gscfff-show-acplug-info-button" class="info-button">
 							<?php
 							$gscfff_active_plugins_count = count(get_option('active_plugins', array()));
 							esc_html_e('Active Plugins', 'gsheetconnector-for-fluentform');
@@ -262,7 +262,7 @@ if ($gscfff_auth_method === '0') {
 							<span class="dashicons dashicons-arrow-down"></span>
 						</button>
 					</div>
-					<div id="acplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+					<div id="gscfff-acplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
 						<?php
 						$gscfff_server_software = '';
 						if (isset($_SERVER['SERVER_SOFTWARE'])) {
@@ -301,12 +301,12 @@ if ($gscfff_auth_method === '0') {
 
 					<!-- ===== Server ===== -->
 					<div class="mb-20 mt-20">
-						<button id="show-server-info-button" class="info-button">
+						<button id="gscfff-show-server-info-button" class="info-button">
 							<?php esc_html_e('Server', 'gsheetconnector-for-fluentform'); ?>
 							<span class="dashicons dashicons-arrow-down"></span>
 						</button>
 					</div>
-					<div id="server-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+					<div id="gscfff-server-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
 						<p><?php esc_html_e("The options shown below relate to your server setup. If changes are required, you may need your web host's assistance.", 'gsheetconnector-for-fluentform'); ?></p>
 						<table>
 							<tr>
@@ -409,7 +409,7 @@ if ($gscfff_auth_method === '0') {
 
 					<!-- ===== Database ===== -->
 					<div class="mb-20 mt-20">
-						<button id="show-database-info-button" class="info-button">
+						<button id="gscfff-show-database-info-button" class="info-button">
 							<?php esc_html_e('Database', 'gsheetconnector-for-fluentform'); ?>
 							<span class="dashicons dashicons-arrow-down"></span>
 						</button>
@@ -474,12 +474,12 @@ if ($gscfff_auth_method === '0') {
 
 					<!-- ===== WordPress Constants ===== -->
 					<div class="mb-20 mt-20">
-						<button id="show-wrcons-info-button" class="info-button">
+						<button id="gscfff-show-wrcons-info-button" class="info-button">
 							<?php esc_html_e('WordPress Constants', 'gsheetconnector-for-fluentform'); ?>
 							<span class="dashicons dashicons-arrow-down"></span>
 						</button>
 					</div>
-					<div id="wrcons-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+					<div id="gscfff-wrcons-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
 						<table>
 							<tr>
 								<td>ABSPATH</td>
@@ -558,53 +558,158 @@ if ($gscfff_auth_method === '0') {
 
 					<!-- ===== Filesystem Permission ===== -->
 					<div class="mb-20 mt-20">
-						<button id="show-ftps-info-button" class="info-button">
+						<button id="gscfff-show-ftps-info-button" class="info-button">
 							<?php esc_html_e('Filesystem Permission', 'gsheetconnector-for-fluentform'); ?>
 							<span class="dashicons dashicons-arrow-down"></span>
 						</button>
 					</div>
-					<div id="ftps-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+					<div id="gscfff-ftps-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
 						<p><?php esc_html_e('Shows whether WordPress is able to write to the directories it needs access to.', 'gsheetconnector-for-fluentform'); ?></p>
+
 						<?php
 						global $gscfff_wp_filesystem;
-						if (!function_exists('WP_Filesystem')) {
+
+						if (! function_exists('WP_Filesystem')) {
 							require_once ABSPATH . 'wp-admin/includes/file.php';
 						}
-						WP_Filesystem();
-						$gscfff_upload_dir       = wp_upload_dir();
-						$gscfff_abspath_writable = $gscfff_wp_filesystem ? $gscfff_wp_filesystem->is_writable(ABSPATH) : false;
-						$gscfff_content_writable = $gscfff_wp_filesystem ? $gscfff_wp_filesystem->is_writable(WP_CONTENT_DIR) : false;
-						$gscfff_uploads_writable = $gscfff_wp_filesystem ? $gscfff_wp_filesystem->is_writable($gscfff_upload_dir['basedir']) : false;
-						$gscfff_plugins_writable = $gscfff_wp_filesystem ? $gscfff_wp_filesystem->is_writable(WP_PLUGIN_DIR) : false;
-						$gscfff_themes_writable  = $gscfff_wp_filesystem ? $gscfff_wp_filesystem->is_writable(get_theme_root()) : false;
+
+						if (! function_exists('wp_is_writable')) {
+							require_once ABSPATH . WPINC . '/functions.php';
+						}
+
+						// Get upload directory.
+						$gscfff_upload_dir = wp_upload_dir();
+
+						// Define directories to check.
+						$gscfff_directories = array(
+							'abspath' => array(
+								'label' => __('The main WordPress directory', 'gsheetconnector-for-fluentform'),
+								'path'  => ABSPATH,
+							),
+							'content' => array(
+								'label' => __('The wp-content directory', 'gsheetconnector-for-fluentform'),
+								'path'  => WP_CONTENT_DIR,
+							),
+							'uploads' => array(
+								'label' => __('The uploads directory', 'gsheetconnector-for-fluentform'),
+								'path'  => $gscfff_upload_dir['basedir'],
+							),
+							'plugins' => array(
+								'label' => __('The plugins directory', 'gsheetconnector-for-fluentform'),
+								'path'  => WP_PLUGIN_DIR,
+							),
+							'themes' => array(
+								'label' => __('The themes directory', 'gsheetconnector-for-fluentform'),
+								'path'  => get_theme_root(),
+							),
+						);
+
+						// Check directory existence and write permissions.
+						$gscfff_directory_status = array();
+
+						foreach ($gscfff_directories as $gscfff_key => $gscfff_directory) {
+							$gscfff_path = $gscfff_directory['path'];
+
+							clearstatcache(true, $gscfff_path);
+
+							$gscfff_exists = is_dir($gscfff_path);
+
+							$gscfff_directory_status[$gscfff_key] = array(
+								'exists'   => $gscfff_exists,
+								'writable' => $gscfff_exists && wp_is_writable($gscfff_path),
+							);
+						}
+
+						// Maintain the existing status variables.
+						$gscfff_abspath_writable = $gscfff_directory_status['abspath']['writable'];
+						$gscfff_content_writable = $gscfff_directory_status['content']['writable'];
+						$gscfff_uploads_writable = $gscfff_directory_status['uploads']['writable'];
+						$gscfff_plugins_writable = $gscfff_directory_status['plugins']['writable'];
+						$gscfff_themes_writable  = $gscfff_directory_status['themes']['writable'];
+
 						?>
 						<table>
 							<tr>
 								<td><?php esc_html_e('The main WordPress directory', 'gsheetconnector-for-fluentform'); ?></td>
 								<td><?php echo esc_html(ABSPATH); ?></td>
-								<td class="fw-600"><?php echo $gscfff_abspath_writable ? esc_html__('Writable', 'gsheetconnector-for-fluentform') : esc_html__('Not Writable', 'gsheetconnector-for-fluentform'); ?></td>
+								<td class="fw-600">
+									<?php
+									if (! $gscfff_directory_status['abspath']['exists']) {
+										esc_html_e('Directory Not Found', 'gsheetconnector-for-fluentform');
+									} else {
+										echo $gscfff_abspath_writable
+											? esc_html__('Writable', 'gsheetconnector-for-fluentform')
+											: esc_html__('Not Writable', 'gsheetconnector-for-fluentform');
+									}
+									?>
+								</td>
 							</tr>
+
 							<tr>
 								<td><?php esc_html_e('The wp-content directory', 'gsheetconnector-for-fluentform'); ?></td>
 								<td><?php echo esc_html(WP_CONTENT_DIR); ?></td>
-								<td class="fw-600"><?php echo $gscfff_content_writable ? esc_html__('Writable', 'gsheetconnector-for-fluentform') : esc_html__('Not Writable', 'gsheetconnector-for-fluentform'); ?></td>
+								<td class="fw-600">
+									<?php
+									if (! $gscfff_directory_status['content']['exists']) {
+										esc_html_e('Directory Not Found', 'gsheetconnector-for-fluentform');
+									} else {
+										echo $gscfff_content_writable
+											? esc_html__('Writable', 'gsheetconnector-for-fluentform')
+											: esc_html__('Not Writable', 'gsheetconnector-for-fluentform');
+									}
+									?>
+								</td>
 							</tr>
+
 							<tr>
 								<td><?php esc_html_e('The uploads directory', 'gsheetconnector-for-fluentform'); ?></td>
 								<td><?php echo esc_html($gscfff_upload_dir['basedir']); ?></td>
-								<td class="fw-600"><?php echo $gscfff_uploads_writable ? esc_html__('Writable', 'gsheetconnector-for-fluentform') : esc_html__('Not Writable', 'gsheetconnector-for-fluentform'); ?></td>
+								<td class="fw-600">
+									<?php
+									if (! $gscfff_directory_status['uploads']['exists']) {
+										esc_html_e('Directory Not Found', 'gsheetconnector-for-fluentform');
+									} else {
+										echo $gscfff_uploads_writable
+											? esc_html__('Writable', 'gsheetconnector-for-fluentform')
+											: esc_html__('Not Writable', 'gsheetconnector-for-fluentform');
+									}
+									?>
+								</td>
 							</tr>
+
 							<tr>
 								<td><?php esc_html_e('The plugins directory', 'gsheetconnector-for-fluentform'); ?></td>
 								<td><?php echo esc_html(WP_PLUGIN_DIR); ?></td>
-								<td class="fw-600"><?php echo $gscfff_plugins_writable ? esc_html__('Writable', 'gsheetconnector-for-fluentform') : esc_html__('Not Writable', 'gsheetconnector-for-fluentform'); ?></td>
+								<td class="fw-600">
+									<?php
+									if (! $gscfff_directory_status['plugins']['exists']) {
+										esc_html_e('Directory Not Found', 'gsheetconnector-for-fluentform');
+									} else {
+										echo $gscfff_plugins_writable
+											? esc_html__('Writable', 'gsheetconnector-for-fluentform')
+											: esc_html__('Not Writable', 'gsheetconnector-for-fluentform');
+									}
+									?>
+								</td>
 							</tr>
+
 							<tr>
 								<td><?php esc_html_e('The themes directory', 'gsheetconnector-for-fluentform'); ?></td>
 								<td><?php echo esc_html(get_theme_root()); ?></td>
-								<td class="fw-600"><?php echo $gscfff_themes_writable ? esc_html__('Writable', 'gsheetconnector-for-fluentform') : esc_html__('Not Writable', 'gsheetconnector-for-fluentform'); ?></td>
+								<td class="fw-600">
+									<?php
+									if (! $gscfff_directory_status['themes']['exists']) {
+										esc_html_e('Directory Not Found', 'gsheetconnector-for-fluentform');
+									} else {
+										echo $gscfff_themes_writable
+											? esc_html__('Writable', 'gsheetconnector-for-fluentform')
+											: esc_html__('Not Writable', 'gsheetconnector-for-fluentform');
+									}
+									?>
+								</td>
 							</tr>
 						</table>
+
 					</div>
 
 				</div><!-- .system-statuswc -->

@@ -585,10 +585,6 @@ class GSC_FluentForm_GoogleSheet
     public function add_row_feed($spreadsheet_id, $sheet_title, $data, $append = true)
     {
         try {
-            if (empty($spreadsheet_id) || empty($data)) {
-                return false;
-            }
-
 
             $token = $this->get_active_token();
             if (!$token) {

@@ -4,7 +4,7 @@
  * Plugin Name: GSheetConnector for FluentForm
  * Plugin URI: https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro
  * Description: Send your Fluent Forms data to your Google Sheets.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Requires at least: 6.0   
  * Author: GSheetConnector
  * Author URI: https://www.gsheetconnector.com/
@@ -47,6 +47,7 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
                     'is_premium'          => false,
                     'has_addons'          => false,
                     'has_paid_plans'      => false,
+                    'is_org_compliant'    => true,
                     'menu'                => array(
                         'slug'           => 'fluentform-google-sheet-config',
                         'first-path'     => 'admin.php?page=fluentform-google-sheet-config',
@@ -74,8 +75,8 @@ if (is_plugin_active('gsheetconnector-for-fluentform-pro/gsheetconnector-for-flu
 
 // Declare some global constants
 
-define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.1.1');
-define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.1.1');
+define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.1.2');
+define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.1.2');
 define('GSCFFF_FLUENTFORM_CONNECTOR_ROOT', __DIR__);
 define('GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME', plugin_basename(__FILE__));
 define('GSCFFF_FLUENTFORM_CONNECTOR_PATH', plugin_dir_path(__FILE__));
@@ -389,7 +390,7 @@ class GSCFFF_FluentForm_Connector_Init
                 $doc = new GSC_FluentForm_GoogleSheet();
                 $doc->setSpreadsheetId($spreadsheet_id);
                 $doc->setWorkTabId($gscfff_tab_id);
-
+                
                 $gscfff_success = $doc->add_row_feed($spreadsheet_id, $gscfff_tab_name, $mapped_data, false);
 
                 // Record the outcome in the activity log.

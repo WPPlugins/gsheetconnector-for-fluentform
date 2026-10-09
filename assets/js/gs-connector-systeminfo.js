@@ -5,34 +5,87 @@
  */
 jQuery(document).ready(function ($) {
   function copySystemInfo() {
-    const systemInfoContainer = document.querySelector(".system-statuswc");
+    const systemInfoContainer = document.querySelector("#gscfff-info");
+
     if (!systemInfoContainer) return;
 
     let systemInfoText = "";
 
-    // દરેક section (button + table) loop karo
+    // textContent works even when a section is collapsed (slideUp / display:none),
+    // and the regex collapses extra spaces and new lines into one space
+    function clean(el) {
+      return el.textContent.replace(/\s+/g, " ").trim();
+    }
+
+    // Loop every section (button + content)
     const sections = systemInfoContainer.querySelectorAll(".info-button");
 
     sections.forEach(function (btn) {
-      // Section heading (button text, arrow icon વગર)
-      const heading = btn.cloneNode(true);
-      const arrow = heading.querySelector(".dashicons");
-      if (arrow) arrow.remove();
-      systemInfoText += "\n### " + heading.innerText.trim() + " ###\n";
-
       // Next sibling div (info-content)
       const contentDiv = btn.closest("div").nextElementSibling;
       if (!contentDiv) return;
 
-      const rows = contentDiv.querySelectorAll("tr");
-      rows.forEach(function (row) {
+      // ===== SECTION BODY =====
+      let sectionText = "";
+
+      // Case 1: table rows - label + every other column ("Writable" etc.)
+      contentDiv.querySelectorAll("tr").forEach(function (row) {
         const cells = row.querySelectorAll("td");
+
         if (cells.length >= 2) {
-          const label = cells[0].innerText.trim();
-          const value = cells[1].innerText.trim();
-          systemInfoText += label + ": " + value + "\n";
+          const label = clean(cells[0]);
+
+          const values = [];
+          for (let i = 1; i < cells.length; i++) {
+            const cellText = clean(cells[i]);
+            if (cellText !== "") {
+              values.push(cellText);
+            }
+          }
+
+          sectionText += label + ": " + values.join(" - ") + "\n";
+        } else if (cells.length === 1) {
+          const single = clean(cells[0]);
+          if (single !== "") {
+            sectionText += single + "\n";
+          }
         }
       });
+
+      // Case 2: no table rows (e.g. the Active Plugins list)
+      if (sectionText === "") {
+        const items = contentDiv.querySelectorAll("li");
+
+        if (items.length) {
+          items.forEach(function (item) {
+            const line = clean(item);
+            if (line !== "") {
+              sectionText += "- " + line + "\n";
+            }
+          });
+        } else {
+          // Anything else: one line per text block (blocks inside blocks are skipped)
+          contentDiv.querySelectorAll("p, div").forEach(function (block) {
+            if (block.querySelector("p, div")) return;
+
+            const line = clean(block);
+            if (line !== "") {
+              sectionText += line + "\n";
+            }
+          });
+        }
+      }
+
+      // Nothing found: leave the section out (no empty heading)
+      if (sectionText === "") return;
+
+      // Section heading (button text, arrow icon removed)
+      const heading = btn.cloneNode(true);
+      const arrow = heading.querySelector(".dashicons");
+      if (arrow) arrow.remove();
+
+      systemInfoText += "\n### " + clean(heading) + " ###\n";
+      systemInfoText += sectionText;
     });
 
     systemInfoText = systemInfoText.trim();
@@ -58,7 +111,7 @@ jQuery(document).ready(function ($) {
     const msgDiv = document.createElement("div");
     msgDiv.className = "gsc-copy-msg";
     msgDiv.innerText = "Copied successfully!";
-    $("#copy-system-info-free").after(msgDiv);
+    $("#gscfff-copy-system-info-free").after(msgDiv);
 
     setTimeout(function () {
       $(msgDiv).fadeOut(300, function () {
@@ -67,11 +120,11 @@ jQuery(document).ready(function ($) {
     }, 3000);
   }
 
-  $(document).on("click", "#copy-system-info-free", function () {
+  $(document).on("click", "#gscfff-copy-system-info-free", function () {
     copySystemInfo();
   });
   //  Ensure first section open on page load
-  $("#info-container").show();
+  $("#gscfff-info-container").show();
 
   function accordionToggle(button, container) {
     $(button).on("click", function () {
@@ -86,16 +139,40 @@ jQuery(document).ready(function ($) {
     });
   }
 
-  accordionToggle("#show-info-button", "#info-container");
-  accordionToggle("#show-wordpress-info-button", "#wordpress-info-container");
-  accordionToggle("#show-Drop-info-button", "#Drop-info-container");
-  accordionToggle("#show-active-info-button", "#active-info-container");
-  accordionToggle("#show-netplug-info-button", "#netplug-info-container");
-  accordionToggle("#show-acplug-info-button", "#acplug-info-container");
-  accordionToggle("#show-server-info-button", "#server-info-container");
-  accordionToggle("#show-database-info-button", "#database-info-container");
-  accordionToggle("#show-wrcons-info-button", "#wrcons-info-container");
-  accordionToggle("#show-ftps-info-button", "#ftps-info-container");
+  accordionToggle("#gscfff-show-info-button", "#gscfff-info-container");
+  accordionToggle(
+    "#gscfff-show-wordpress-info-button",
+    "#gscfff-wordpress-info-container",
+  );
+  accordionToggle("#show-Drop-info-button", "#gscfff-Drop-info-container");
+  accordionToggle(
+    "#gscfff-show-active-info-button",
+    "#gscfff-active-info-container",
+  );
+  accordionToggle(
+    "#gscfff-show-netplug-info-button",
+    "#netplug-info-container",
+  );
+  accordionToggle(
+    "#gscfff-show-acplug-info-button",
+    "#gscfff-acplug-info-container",
+  );
+  accordionToggle(
+    "#gscfff-show-server-info-button",
+    "#gscfff-server-info-container",
+  );
+  accordionToggle(
+    "#gscfff-show-database-info-button",
+    "#database-info-container",
+  );
+  accordionToggle(
+    "#gscfff-show-wrcons-info-button",
+    "#gscfff-wrcons-info-container",
+  );
+  accordionToggle(
+    "#gscfff-show-ftps-info-button",
+    "#gscfff-ftps-info-container",
+  );
 });
 /**
  * Adds event listener to the copy button to trigger error log copying
