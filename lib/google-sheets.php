@@ -22,9 +22,12 @@ class GSC_FluentForm_GoogleSheet
      */
     private static function creds()
     {
-        return is_multisite()
-            ? get_site_option('gscfff_fluentform_free_api_creds')
-            : get_option('gscfff_fluentform_free_api_creds');
+        // Stored encrypted since 1.1.3; plaintext from older versions passes through.
+        return GSCFFF_Credential_Crypto::decrypt_array(
+            is_multisite()
+                ? get_site_option('gscfff_fluentform_free_api_creds')
+                : get_option('gscfff_fluentform_free_api_creds')
+        );
     }
 
     /**
@@ -261,8 +264,9 @@ class GSC_FluentForm_GoogleSheet
     private function token()
     {
         try {
-            $tokenJson = get_option('gscfff_fluentform_token');
-            $tokenData = json_decode($tokenJson, true);
+            // Stored encrypted since 1.1.3; plaintext from older versions passes through.
+            $tokenJson = GSCFFF_Credential_Crypto::decrypt(get_option('gscfff_fluentform_token'));
+            $tokenData = json_decode((string) $tokenJson, true);
 
             if (empty($tokenData)) {
                 return false;
@@ -374,7 +378,7 @@ class GSC_FluentForm_GoogleSheet
 
             update_option(
                 'gscfff_fluentform_token',
-                wp_json_encode($tokenData),
+                GSCFFF_Credential_Crypto::encrypt(wp_json_encode($tokenData)),
                 false
             );
 
@@ -428,7 +432,7 @@ class GSC_FluentForm_GoogleSheet
             }
             $tokenJson = wp_json_encode($tokenData);
             // Non-autoloaded storage for the sensitive token value (SEC-I1).
-            update_option('gscfff_fluentform_token', $tokenJson, false);
+            update_option('gscfff_fluentform_token', GSCFFF_Credential_Crypto::encrypt($tokenJson), false);
         } catch (Exception $e) {
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log($e->getMessage());
             return;

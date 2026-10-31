@@ -94,49 +94,10 @@ if (!defined('ABSPATH')) {
 
                                     </div>
                                     <?php
-
-                                    $gscfff_connector_service = new GSCFFF_Integration_Service();
-                                    $gscfff_forms_list = $gscfff_connector_service->gscfff_get_forms_connected_to_sheet();
-                                    if (!empty($gscfff_forms_list)) {
-                                        $gscfff_per_page = 3;
+                                    // Same table the WordPress dashboard widget renders.
+                                    echo GSCFFF_Free_Feed_Table::render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                     ?>
-                                        <div class="gscfff-feed-table-wrap">
-                                            <table class="widefat gscfff-feed-list-table" id="gscfff-feed-table" data-page="1" cellspacing="0">
-                                                <thead>
-                                                    <tr>
-                                                        <th><?php echo esc_html__("Form Name", 'gsheetconnector-for-fluentform'); ?></th>
-                                                        <th><?php echo esc_html__("Feed Name", 'gsheetconnector-for-fluentform'); ?></th>
-                                                        <th><?php echo esc_html__("Sheet Name", 'gsheetconnector-for-fluentform'); ?></th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="gscfff-feed-table-body">
-                                                    <tr class="gscfff-feed-loading-row">
-                                                        <td colspan="3">
-                                                            <span class="gscfff-loader"></span>
-                                                            <span class="gscfff-loader-text"><?php echo esc_html__("Loading feeds...", 'gsheetconnector-for-fluentform'); ?></span>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-
-                                            <div class="gscfff-pagination d-flex justify-center gap-10 mt-15" id="gscfff-pagination-wrap">
-                                                <!-- page links injected via AJAX -->
-                                            </div>
-
-                                            <input type="hidden" id="gscfff-ajax-nonce-pagination" value="<?php echo esc_attr(wp_create_nonce('gscfff-pagination-nonce')); ?>" />
-                                        </div>
-                                    <?php } else { ?>
-                                        <div class="gscfff-feed-empty">
-                                            <div class="heading">
-                                                <?php echo esc_html__('No Form Feeds Created Yet', 'gsheetconnector-for-fluentform'); ?>
-                                            </div>
-                                            <p> <?php echo esc_html__('Connect your form to Google Sheets to automatically sync submissions in real time. Create a feed to start sending data to your spreadsheet.', 'gsheetconnector-for-fluentform'); ?></p>
-                                            <a class="btn btn-primary link-hover-white mt-20" href="<?php echo esc_url(admin_url('admin.php?page=fluentform-google-sheet-config&tab=google-sheet')); ?>">
-                                                <?php echo esc_html__("Connect a Form", 'gsheetconnector-for-fluentform'); ?>
-                                            </a>
-                                        </div>
-                                    <?php }
-                                } else { ?>
+                                <?php } else { ?>
                                     <a class="btn btn-primary link-hover-white" href="<?php echo esc_html(admin_url('admin.php?page=fluentform-google-sheet-config&tab=integration')); ?>">
                                         <?php echo esc_html__("Let's Connect", 'gsheetconnector-for-fluentform'); ?>
                                     </a>
@@ -202,7 +163,7 @@ if (!defined('ABSPATH')) {
                             <?php echo esc_html__('Find the perfect connector for your WordPress workflow.', 'gsheetconnector-for-fluentform'); ?>
                         </p>
                         <div class="plugin-category-section mt-30">
-                            <a href="https://www.gsheetconnector.com/plugins#contactform" target="_blank" class="plugin-category-box text-decoration-none">
+                            <a href="https://www.gsheetconnector.com/plugins" target="_blank" class="plugin-category-box text-decoration-none">
                                 <div class="plugin-category-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text w-6 h-6 text-emerald-600" aria-hidden="true">
                                         <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
@@ -228,7 +189,7 @@ if (!defined('ABSPATH')) {
                                 </div>
                             </a>
 
-                            <a href="https://www.gsheetconnector.com/plugins#ecommerce" target="_blank" class="plugin-category-box text-decoration-none">
+                            <a href="https://www.gsheetconnector.com/plugins" target="_blank" class="plugin-category-box text-decoration-none">
                                 <div class="plugin-category-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart w-6 h-6 text-emerald-600" aria-hidden="true">
                                         <circle cx="8" cy="21" r="1"></circle>
@@ -252,7 +213,7 @@ if (!defined('ABSPATH')) {
                                 </div>
                             </a>
 
-                            <a href="https://www.gsheetconnector.com/plugins#pagebuilderform" target="_blank" class="plugin-category-box text-decoration-none">
+                            <a href="https://www.gsheetconnector.com/plugins" target="_blank" class="plugin-category-box text-decoration-none">
                                 <div class="plugin-category-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panels-top-left w-6 h-6 text-emerald-600" aria-hidden="true">
                                         <rect width="18" height="18" x="3" y="3" rx="2"></rect>
@@ -302,7 +263,7 @@ if (!defined('ABSPATH')) {
                                 </div>
                             </a>
 
-                            <a href="https://profiles.wordpress.org/gsheetconnector/" target="_blank" class="plugin-category-box text-decoration-none">
+                            <a href="https://profiles.wordpress.org/westerndeal/" target="_blank" class="plugin-category-box text-decoration-none">
                                 <div class="plugin-category-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift w-6 h-6 text-emerald-600" aria-hidden="true">
                                         <rect x="3" y="8" width="18" height="4" rx="1"></rect>
@@ -375,6 +336,11 @@ if (!defined('ABSPATH')) {
                 </div>
             </div>
 
+            <?php
+            if (!empty($GLOBALS['gscfff_entries_analytics'])) {
+                $GLOBALS['gscfff_entries_analytics']->gscfff_render_entries_dashboard();
+            }
+            ?>
 
             <!---Start PRO FEATURE--->
             <div class="pro-container mt-30 welcome-wrapper">

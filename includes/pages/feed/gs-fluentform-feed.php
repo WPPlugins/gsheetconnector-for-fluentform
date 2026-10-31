@@ -123,8 +123,8 @@ if ($gscfff_show_setting == 1) { ?>
         <div class="inner-wrap  w-100 bg-white p-40">
             <!-- Feed message display block -->
             <div class="feed-error-message feed-error-message gsc-msg gsc-error d-block fw-400 text-dark text-center pt-10 pb-10 d-none"></div>
-            <div class="feed-success-message gsc-msg gsc-success d-block fw-400 text-dark text-center pt-10 pb-10 d-none"></div>
-            <div class="card-wp">
+           <div class="feed-success-message gsc-msg gsc-success d-block fw-400 text-dark text-center pt-10 pb-10 d-none"></div>
+             <div class="card-wp">
                 <div class="gscfff-main">
                     <div class="heading mt-0"> <?php echo esc_html(__('Sheet Sync Feeds', 'gsheetconnector-for-fluentform')); ?></div>
                     <p><?php echo esc_html(__("Create, connect, manage, and monitor how your form submissions are automatically synced to Google Sheets in real time.", 'gsheetconnector-for-fluentform')); ?>
@@ -172,7 +172,8 @@ if ($gscfff_show_setting == 1) { ?>
                                                         }
                                                         ?>
                                                     </select>
-                                                    <div class="input-msg d-none"><?php echo esc_html('Please fill out this field', 'gsheetconnector-for-fluentform'); ?></div>
+                                                    <div class="input-msg d-none"><?php echo esc_html('Please Select Form field
+', 'gsheetconnector-for-fluentform'); ?></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -332,6 +333,7 @@ if ($gscfff_show_setting == 1) { ?>
                                                 class="delete gscfff-gs-btn delete-feed"
                                                 aria-label="<?php echo esc_attr__('Delete feed', 'gsheetconnector-for-fluentform'); ?>"
                                                 data-feed-id="<?php echo esc_attr($gscfff_feed_id); ?>"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></a>
+                                                <div class="gscfff-delete"></div>
                                         </td>
                                         <td class="pt-15 pb-15 pl-20 pr-20 text-left">
                                             <?php

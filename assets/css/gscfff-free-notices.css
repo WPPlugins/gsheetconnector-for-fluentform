@@ -1,0 +1,126 @@
+.gsff-free .gscfff-activate-banner {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: linear-gradient(90deg, #eff6ff, #ffffff);
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 5px 18px;
+  margin: 20px;
+  position: relative;
+}
+
+.gsff-free .gscfff-upgrade-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(90deg, #ecfdf5, #ffffff);
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  position: relative;
+  margin: 20px;
+}
+
+.gsff-free .gscfff-activate-logo img {
+  width: 100%;
+  max-width: 240px;
+  object-fit: contain;
+}
+.gsff-free .gscfff-activate-content-header {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e3a8a;
+  line-height: normal;
+}
+.gsff-free .gscfff-upgrade-heading {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #065f46;
+  line-height: normal;
+}
+.gsff-free .gscfff-btn-later {
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+}
+.gsff-free .gscfff-btn-later:hover {
+  text-decoration: underline;
+}
+.gsff-free .gscfff-dismiss-btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+.gsff-free .gscfff-activate-actions,
+.gsff-free .gscfff-upgrade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.gsff-free .gscfff-btn-activate {
+  background: #2563eb;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+.gscfff-btn-upgrade {
+  background: #199436;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+.gsff-free .gscfff-btn-upgrade:hover {
+  background: #15803d;
+  color: white;
+}
+
+.gsff-free .gscfff-btn-activate:hover {
+  background: #1d4ed8;
+  color: white;
+}
+.gsff-free .gscfff-btn-secondary:hover {
+  text-decoration: underline;
+  color: #000;
+}
+
+.gsff-free .gscfff-btn-secondary {
+  text-decoration: underline;
+  color: #000;
+}
+
+.gsff-free .gscfff-dismiss-btn {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gsff-free .gscfff-upgrade-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 16px;
+  color: #787c82;
+}

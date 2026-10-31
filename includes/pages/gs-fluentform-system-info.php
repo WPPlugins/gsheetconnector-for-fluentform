@@ -228,29 +228,45 @@ if ($gscfff_auth_method === '0') {
 					</div>
 
 					<!-- ===== Network Active Plugins (Multisite only) ===== -->
-					<?php if (is_multisite()) :
-						$gscfff_network_active_plugins = get_site_option('active_sitewide_plugins', array());
-						if (!empty($gscfff_network_active_plugins)) : ?>
-							<div class="mb-20 mt-20">
-								<button id="gscfff-show-netplug-info-button" class="info-button">
-									<?php esc_html_e('Network Active Plugins', 'gsheetconnector-for-fluentform'); ?>
-									<span class="dashicons dashicons-arrow-down"></span>
-								</button>
-							</div>
-							<div id="netplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+					<?php
+					if (is_multisite()) :
+						$gscfff_network_active_plugins = (array) get_site_option('active_sitewide_plugins', array());
+
+						// Keep only plugins whose files still exist
+						$gscfff_network_list = array();
+						foreach ($gscfff_network_active_plugins as $gscfff_plugin => $gscfff_time) {
+							$gscfff_plugin_path = WP_PLUGIN_DIR . '/' . $gscfff_plugin;
+							if (file_exists($gscfff_plugin_path)) {
+								$gscfff_network_list[] = get_plugin_data($gscfff_plugin_path);
+							}
+						}
+						$gscfff_network_count = count($gscfff_network_list);
+					?>
+						<div class="mb-20 mt-20">
+							<button id="gscfff-show-netplug-info-button" class="info-button">
+								<?php esc_html_e('Network Active Plugins', 'gsheetconnector-for-fluentform'); ?>
+								(<?php echo esc_html($gscfff_network_count); ?>)
+								<span class="dashicons dashicons-arrow-down"></span>
+							</button>
+						</div>
+
+						<div id="netplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+							<?php if ($gscfff_network_count > 0) : ?>
 								<table>
-									<?php foreach ($gscfff_network_active_plugins as $gscfff_plugin => $gscfff_plugin_data) :
-										$gscfff_plugin_data = get_plugin_data(WP_PLUGIN_DIR . '/' . $gscfff_plugin); ?>
+									<?php foreach ($gscfff_network_list as $gscfff_plugin_data) : ?>
 										<tr>
 											<td><?php echo esc_html($gscfff_plugin_data['Name']); ?></td>
 											<td class="fw-600 common-badge-table info-name-blue"><?php echo esc_html($gscfff_plugin_data['Version']); ?></td>
 										</tr>
 									<?php endforeach; ?>
 								</table>
-							</div>
-					<?php endif;
-					endif; ?>
-
+							<?php else : ?>
+								<p class="mb-0">
+									<?php esc_html_e('No plugins are network active.', 'gsheetconnector-for-fluentform'); ?>
+								</p>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
 					<!-- ===== Active Plugins ===== -->
 					<div class="mb-20 mt-20">
 						<button id="gscfff-show-acplug-info-button" class="info-button">
@@ -295,10 +311,53 @@ if ($gscfff_auth_method === '0') {
 									<td><?php echo esc_html($gscfff_plugin_info['name']); ?></td>
 									<td class="fw-600 common-badge-table info-name-blue"><?php echo esc_html($gscfff_plugin_info['version']); ?></td>
 								</tr>
-							<?php endforeach; ?>
+								<?php endforeach; ?><?php
+													if ($gscfff_active_plugins_count == 0) {
+														echo esc_html__('No one plugins Activated', 'gsheetconnector-for-fluentform');
+													} ?>
 						</table>
 					</div>
 
+					<!-- ===== Inactive Plugins ===== -->
+					<?php
+					$gscfff_inactive_plugins = array();
+					$gscfff_active_list      = (array) get_option('active_plugins', array());
+					$gscfff_network_list     = is_multisite() ? array_keys((array) get_site_option('active_sitewide_plugins', array())) : array();
+
+					foreach (get_plugins() as $gscfff_plugin_file => $gscfff_plugin_info) {
+						if (in_array($gscfff_plugin_file, $gscfff_active_list, true) || in_array($gscfff_plugin_file, $gscfff_network_list, true)) {
+							continue;
+						}
+						$gscfff_inactive_plugins[$gscfff_plugin_file] = array(
+							'name'    => $gscfff_plugin_info['Name'],
+							'version' => $gscfff_plugin_info['Version'],
+						);
+					}
+
+					uasort(
+						$gscfff_inactive_plugins,
+						function ($a, $b) {
+							return strcasecmp($a['name'], $b['name']);
+						}
+					);
+					?>
+					<div class="mb-20 mt-20">
+						<button id="gscfff-show-inplug-info-button" class="info-button">
+							<?php esc_html_e('Inactive Plugins', 'gsheetconnector-for-fluentform'); ?>
+							(<?php echo esc_html(count($gscfff_inactive_plugins)); ?>)
+							<span class="dashicons dashicons-arrow-down"></span>
+						</button>
+					</div>
+					<div id="gscfff-inplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+						<table>
+							<?php foreach ($gscfff_inactive_plugins as $gscfff_plugin_info) : ?>
+								<tr>
+									<td><?php echo esc_html($gscfff_plugin_info['name']); ?></td>
+									<td class="fw-600 common-badge-table info-name-blue"><?php echo esc_html($gscfff_plugin_info['version']); ?></td>
+								</tr>
+							<?php endforeach; ?>
+						</table>
+					</div>
 					<!-- ===== Server ===== -->
 					<div class="mb-20 mt-20">
 						<button id="gscfff-show-server-info-button" class="info-button">
@@ -777,7 +836,7 @@ if ($gscfff_auth_method === '0') {
 							<button type="button" class="button btn-logs" id="gscfff-copy-logs-info">
 								<?php esc_html_e('Copy Logs', 'gsheetconnector-for-fluentform'); ?>
 							</button>
-							<div class="gsdf-gsc-copy-msg d-none"><?php esc_html_e('Copied successfully.', 'gsheetconnector-for-fluentform'); ?></div>
+							<div class="gsc-copy-msg gsdf-gsc-copy-msg d-none"><?php esc_html_e('Copied successfully.', 'gsheetconnector-for-fluentform'); ?></div>
 						</div>
 					<?php endif; ?>
 				</div>

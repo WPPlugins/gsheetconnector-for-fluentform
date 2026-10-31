@@ -49,9 +49,11 @@ class GSCFFF_Feed_Service
         if (! get_option('gscfff_options_migrated')) {
             $this->maybe_migrate_old_postmeta();
         }
+        if (! get_option('gscfff_feed_fields_migrated')) {
+            $this->migrate_feed_settings();
+        }
     }
-
-    private function maybe_migrate_old_postmeta()
+      private function maybe_migrate_old_postmeta()
     {
         global $wpdb;
 
@@ -135,7 +137,105 @@ class GSCFFF_Feed_Service
         // Mark migration complete
         update_option('gscfff_options_migrated', 1);
     }
+    /**
+     * One migration for ALL feeds:
+     *  - creates every missing setting field with its default value
+     *  - keeps every value the user already saved
+     *  - turns "manual-field" ON
+     *
+     * Runs once (option flag). Call it AFTER maybe_migrate_old_postmeta(), for example:
+     *
+     *     $this->maybe_migrate_old_postmeta();
+     *     $this->migrate_feed_settings();
+     */
+    private function migrate_feed_settings()
+    {
+        global $wpdb;
 
+        // Run only once.
+        if (get_option('gscfff_feed_fields_migrated')) {
+            return;
+        }
+
+        // Make sure the table exists first.
+        $this->add_admin_database_check();
+
+        $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
+
+        // All fields with their default values.
+        $defaults = array(
+            'manual-field'                        => 'on',
+            'sheet_headers'                       => array(),
+            'sheet_header_names'                  => array(),
+            'freeze_header'                       => '',
+            'enable_sheet_formatting_header'      => '',
+            'sheet_formatting_header_font_size'   => '12',
+            'sheet_formatting_header_font_color'  => '#000000',
+            'header_color'                        => '#ffffff',
+            'sheet_formatting_header_font_styles' => array('normal'),
+            'enable_sheet_formatting_row'         => '',
+            'sheet_formatting_row_font_size'      => '12',
+            'sheet_formatting_row_font_color'     => '#000000',
+            'sheet_formatting_row_font_styles'    => array('normal'),
+            'odd_color'                           => '#ffffff',
+            'even_color'                          => '#ffffff',
+            'enable_sheet_sorting'                => 0,
+            'sort_column'                         => '',
+            'sort_order'                          => 'ASCENDING',
+            'download_spreadsheet'                => 0,
+            'conditional_logic'                   => array(
+                'enabled' => 0,
+                'type'    => 'all',
+                'rules'   => array(),
+            ),
+        );
+
+        $rows = $wpdb->get_results(
+            "SELECT id, sheet_data_feed FROM {$wpdb->prefix}gscfff_fluentforms_db_settings"
+        );
+        if (! empty($rows)) {
+            foreach ($rows as $row) {
+                $feed_data = maybe_unserialize($row->sheet_data_feed);
+                if (! is_array($feed_data)) {
+                    $feed_data = array();
+                }
+                // Values the user already saved win. Only missing fields get the defaults.
+                $feed_data = wp_parse_args($feed_data, $defaults);
+
+                // Turn manual-field ON.
+                $feed_data['manual-field'] = 'on';
+
+                // Keep these two as arrays.
+                foreach (array('sheet_headers', 'sheet_header_names') as $key) {
+                    if (! is_array($feed_data[$key])) {
+                        $feed_data[$key] = array();
+                    }
+                }
+                // Font styles must be arrays too (older rows may hold a plain string).
+                foreach (array('sheet_formatting_header_font_styles', 'sheet_formatting_row_font_styles') as $key) {
+                    if (! is_array($feed_data[$key])) {
+                        $feed_data[$key] = array((string) $feed_data[$key]);
+                    }
+                }
+                // With manual-field ON only fields in "sheet_headers" are sent to the sheet.
+                // If nothing is selected but column names exist, select all of those columns.
+                if (empty($feed_data['sheet_headers']) && ! empty($feed_data['sheet_header_names'])) {
+                    foreach ($feed_data['sheet_header_names'] as $field_label => $column_name) {
+                        $feed_data['sheet_headers'][$field_label] = '1';
+                    }
+                }
+                $wpdb->update(
+                    $gscfff_table_name,
+                    array('sheet_data_feed' => maybe_serialize($feed_data)),
+                    array('id' => (int) $row->id),
+                    array('%s'),
+                    array('%d')
+                );
+            }
+        }
+        // Mark migration complete.
+        update_option('gscfff_feed_fields_migrated', 1);
+    }
     public function add_admin_database_check()
     {
         global $wpdb;
@@ -168,6 +268,31 @@ class GSCFFF_Feed_Service
         }
     }
 
+    /**
+     * AJAX: save the "Delete Plugin Data on Uninstall" preference.
+     *
+     * Stored as '1' / '0' in gscfff_uninstall_setting, which the uninstall
+     * routine in the main plugin file reads.
+     *
+     * @since 1.1.3
+     * @return void
+     */
+    public function gscfff_save_uninstall_settings_ajax_free()
+    {
+        check_ajax_referer('gscfff-fluentform-setting-ajax-nonce', 'security');
+
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Permission denied.', 'gsheetconnector-for-fluentform')));
+        }
+
+        $setting = isset($_POST['uninstall_setting'])
+            ? sanitize_text_field(wp_unslash($_POST['uninstall_setting']))
+            : '0';
+
+        update_option('gscfff_uninstall_setting', '1' === $setting ? '1' : '0');
+
+        wp_send_json_success();
+    }
     /**
      * status save.
      *
@@ -293,32 +418,44 @@ class GSCFFF_Feed_Service
 
             global $wpdb;
             $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
-            // Store as JSON (SEC-L3). Legacy serialized rows are still read transparently.
-            $gscfff_sheet_details_serialized = GSCFFF_Fluentform_Connector_Utility::encode_sheet_details($meta_value);
 
-            // FIX: Cleared InterpolatedNotPrepared by moving string calculation to clean string concatenation format
+            // Plain WordPress serialization (utility encode removed).
+            $gscfff_sheet_details_serialized = maybe_serialize($meta_value);
 
-            $existing_id = $wpdb->get_var(
+            // Get the existing row (id + feed name must both match), including its current feed settings.
+            $existing_row = $wpdb->get_row(
                 $wpdb->prepare(
-                    "SELECT id FROM {$wpdb->prefix}gscfff_fluentforms_db_settings WHERE id = %d AND feed_name = %s",
+                    "SELECT id, sheet_data_feed FROM {$wpdb->prefix}gscfff_fluentforms_db_settings WHERE id = %d AND feed_name = %s",
                     $gscfff_feed_id,
                     $gscfff_feed_name
                 )
             );
 
             // UPDATE only if BOTH match
-            if ($existing_id) {
+            if ($existing_row) {
+
+                // Keep every other saved setting (formatting, sorting, headers ...) and only turn
+                // "manual-field" ON, because this feed uses manually entered sheet details.
+                $feed_data = maybe_unserialize($existing_row->sheet_data_feed);
+
+                if (! is_array($feed_data)) {
+                    $feed_data = array();
+                }
+
+                $feed_data['manual-field'] = 'on';
+
                 $wpdb->update(
                     $gscfff_table_name,
                     array(
-                        'form_id'       => $gscfff_form_id,
-                        'sheet_details' => $gscfff_sheet_details_serialized,
+                        'form_id'         => $gscfff_form_id,
+                        'sheet_details'   => $gscfff_sheet_details_serialized,
+                        'sheet_data_feed' => maybe_serialize($feed_data),
                     ),
                     array(
                         'id'        => $gscfff_feed_id,
                         'feed_name' => $gscfff_feed_name,
                     ),
-                    array('%d', '%s'),
+                    array('%d', '%s', '%s'),
                     array('%d', '%s')
                 );
 
@@ -487,7 +624,5 @@ class GSCFFF_Feed_Service
             'updated' => $updated,
         ));
     }
-
-  
 }
 $gscfff_feed_service_instance = new GSCFFF_Feed_Service();

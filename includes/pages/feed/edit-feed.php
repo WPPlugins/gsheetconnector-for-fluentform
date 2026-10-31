@@ -302,7 +302,13 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                             <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
                                         </svg>
                                     </a>
-
+                                    <span class="sheet-url-fluentform common-sheet-url text-dark fw-700 download-spreadsheet ml-20" hover-tooltip="Spreadsheet Download (PRO)">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 4V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                            <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            <path d="M5 20H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                        </svg>
+                                    </span>
                                 </div>
                             <?php
                             }
@@ -415,7 +421,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                             <div class="auto-section shadow-box mt-40 p-30" id="auto-googlesheet-configuration" name="auto-googlesheet-configuration" style="display:block;">
                                 <div class="gsc-fields">
                                     <div class="sheet-details">
-                                        <div class="heading mt-0"> <?php echo esc_html(__('Automatic Google Sheets Configurationn', 'gsheetconnector-for-fluentform')); ?>
+                                        <div class="heading mt-0"> <?php echo esc_html(__('Automatic Google Sheets Configuration', 'gsheetconnector-for-fluentform')); ?>
                                             <span class="pro-ver"><?php esc_html_e('PRO', 'gsheetconnector-for-fluentform'); ?></span>
                                         </div>
                                         <p><?php echo esc_html(__("Automatically configure your Google Sheets and start syncing form submissions in real time.", 'gsheetconnector-for-fluentform')); ?></P>
@@ -726,6 +732,16 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                                         </label>
                                                     </div>
                                                 </div>
+                                                <div class="gscfrmnt-cards gscfrmnt-card setting-row">
+                                                    <div class="toggle-button freeze-column-toggle d-flex align-items-center justify-between mb-15">
+                                                        <span class="label-text fw-400"><?php echo esc_html(__('Freeze Column', 'gsheetconnector-for-fluentform')); ?></span>
+                                                        <label class="switch">
+                                                            <input type="checkbox" id="freeze-column-checkbox" name="gscf-ff[freeze_column]"
+                                                                value="true" checked disabled>
+                                                            <span class="slider round button-toggle"></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
                                                 <div class="sheet_sorting sheet_formatting">
                                                     <div class="gscfrmnt-cards">
                                                         <div class="toggle-button sheet-sorting-toggle d-flex align-items-center justify-between">
@@ -796,6 +812,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                                                 <input type="color" id="font-color" name="gscf-ff[font_color]" class="bg-color-set-input"
                                                                     value="" disabled>
                                                             </div>
+
                                                             <div class="gscfrmnt-cards-sbg gscfrmnt-cards-sbg form-group">
 
                                                                 <label for="gscfrmnt-header-color" class="button-gscfrmnt-toggle-color"></label>
@@ -803,7 +820,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                                                     <?php echo esc_html__('Header Background', 'gsheetconnector-for-fluentform'); ?>
                                                                 </label>
                                                                 <input type="color" id="header-color" name="gscf-ff[header-color]" class="bg-color-set-input"
-                                                                    value="">
+                                                                    value="" disabled>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -850,7 +867,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                                                 <label
                                                                     for="font-color-row"><?php echo esc_html__('Font Color', 'gsheetconnector-for-fluentform'); ?></label>
                                                                 <input type="color" id="font-color-row" name="gscf-ff[font_color_row]" class="bg-color-set-input"
-                                                                    value="">
+                                                                    value="" disabled>
                                                             </div>
                                                             <div class="gscfrmnt-cards-sbg gscfrmnt-cards-sbg form-group">
 
@@ -859,7 +876,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                                                     <?php echo esc_html__('Odd Row Color', 'gsheetconnector-for-fluentform'); ?>
                                                                 </label>
                                                                 <input type="color" id="odd-color" name="gscf-ff[odd-color]" class="bg-color-set-input" disabled
-                                                                    value="">
+                                                                    value="" disabled>
                                                             </div>
                                                             <div class="gscfrmnt-cards-sbg gscfrmnt-cards-sbg form-group">
                                                                 <label for="gscfrmnt-even-color" class="button-gscfrmnt-toggle-color"></label>
@@ -867,31 +884,12 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                                                     <?php echo esc_html__('Even Row Color', 'gsheetconnector-for-fluentform'); ?>
                                                                 </label>
                                                                 <input type="color" id="even-color" name="gscf-ff[even-color]" class="bg-color-set-input"
-                                                                    value="">
+                                                                    value="" disabled>
                                                             </div>
                                                         </div>
                                                     </div>
 
-                                                    <div class="settings-card mb-20 w-100 bg-white">
-                                                        <div class="toggle-button sheet-sorting-toggle d-flex align-items-center justify-between" id="downloads-toggle-checkbox">
-                                                            <span class="label-text  fw-400"><?php echo esc_html(__('Spreadsheet Download', 'gsheetconnector-for-fluentform')); ?></span>
-                                                            <label class="switch" for="download-toggle-checkbox">
-                                                                <input type="checkbox"
-                                                                    id="download-toggle-checkbox"
-                                                                    name="gscf-ff[download_spreadsheet]"
-                                                                    value="1" checked disabled>
-                                                                <span class="slider round button-toggle"></span>
-                                                            </label>
-                                                        </div>
-                                                        <div id="download-button-wrapper" class="mt-15">
-                                                            <!-- style="display:none;"> -->
-                                                            <a href="#"
-                                                                class="gselef-free-sheet-url-elementorform gselef-free-common-sheet-url text-dark fw-700 download-spreadsheet"
-                                                                hover-tooltip="Spreadsheet Download">
-                                                                <i class="fa-regular fa-file-zipper text-dark fw-500 mr-5"></i><?php echo esc_html(__('Download', 'gsheetconnector-for-fluentform')); ?>
-                                                            </a>
-                                                        </div>
-                                                    </div>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -900,7 +898,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
 
                                             <div class="d-flex justify-between align-center mb-20">
 
-                                                <div class="heading mt-0"><?php echo esc_html(__('Google Sheets Data Sync', 'gsheetconnector-for-fluentform')); ?>
+                                                <div class="heading mt-0"><?php echo esc_html(__('Google Sheets Data Sync', 'gsheetconnector-for-fluentform')); ?><span class="pro-ver"><?php esc_html_e('PRO', 'gsheetconnector-for-fluentform'); ?></span>
                                                 </div>
                                                 <div class="custom-check d-flex align-center gap-10">
                                                     <input type="checkbox" id="gscfff-enable-sync-options" checked disabled>
@@ -950,6 +948,68 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
 
                                                 </div>
                                             </form>
+                                        </div>
+                                        <div class="google-sheet-sync shadow-box mt-40 p-30">
+                                            <div class="current-toggle-wrapper d-flex justify-between align-center mb-20">
+                                                <div class="heading mt-0 mb-0"><?php esc_html_e('Cron Schedule', 'gsheetconnector-for-fluentform'); ?><span class="pro-ver"><?php esc_html_e('PRO', 'gsheetconnector-for-fluentform'); ?></span></div>
+                                                <label class="switch" for="sheet_cron-checkbox">
+                                                    <input type="checkbox" id="sheet_cron-checkbox" name="gscf-ff[sheet_cron]" value="1" checked="checked" disabled>
+                                                    <span class="slider round button-toggle"></span>
+                                                </label>
+                                            </div>
+                                            <p><?php esc_html_e('Enable automatic background sync to insert any entries that failed to reach your connected Google Sheet, without clicking Sync manually.', 'gsheetconnector-for-fluentform'); ?></p>
+
+                                            <div class="cron-settings-row mt-20" id="cron-settings-row">
+                                                <div class="radio-group d-flex gap-20 mb-20">
+                                                    <label><input type="radio" name="gscf-ff[schedule_type]" value="auto" checked="checked"> <?php esc_html_e('Automatic Scheduling', 'gsheetconnector-for-fluentform'); ?></label>
+                                                    <label><input type="radio" name="gscf-ff[schedule_type]" value="none" disabled> <?php esc_html_e('Not Scheduled', 'gsheetconnector-for-fluentform'); ?></label>
+                                                </div>
+
+                                                <div id="automatic-options" class="sub-section" style="">
+                                                    <div class="sub-radio-group d-flex gap-20 mb-20 flex-wrap">
+                                                        <label><input type="radio" name="gscf-ff[auto_option]" value="recurrence" checked="checked" checked disabled> <?php esc_html_e('Schedule Recurrence', 'gsheetconnector-for-fluentform'); ?></label>
+                                                        <label><input type="radio" name="gscf-ff[auto_option]" value="weekly" disabled> <?php esc_html_e('Every week on…', 'gsheetconnector-for-fluentform'); ?></label>
+                                                        <label><input type="radio" name="gscf-ff[auto_option]" value="once" disabled> <?php esc_html_e('One time run at…', 'gsheetconnector-for-fluentform'); ?></label>
+                                                    </div>
+
+                                                    <div id="recurrence-options" class="form-group ">
+                                                        <label></label>
+                                                        <select name="gscf-ff[recurrence_frequency]" disabled class="select-cron">
+                                                            <option value="10min" selected="selected"><?php esc_html_e('Every Ten Minutes', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="30min"><?php esc_html_e('Every Thirty Minutes', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="daily"><?php esc_html_e('Once Daily', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="twicedaily"><?php esc_html_e('Twice Daily', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="15days"><?php esc_html_e('Every Fifteen Days', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="monthly"><?php esc_html_e('Monthly', 'gsheetconnector-for-fluentform'); ?></option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div id="weekly-options" class="form-group" style="display:none;">
+                                                        <select name="gscf-ff[weekly_day]">
+                                                            <option value="sun"><?php esc_html_e('Sunday', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="mon" selected="selected"><?php esc_html_e('Monday', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="tue"><?php esc_html_e('Tuesday', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="wed"><?php esc_html_e('Wednesday', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="thu"><?php esc_html_e('Thursday', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="fri"><?php esc_html_e('Friday', 'gsheetconnector-for-fluentform'); ?></option>
+                                                            <option value="sat"><?php esc_html_e('Saturday', 'gsheetconnector-for-fluentform'); ?></option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div id="once-options" class="form-group d-flex gap-10 flex-wrap" style="display:none;">
+                                                        <div class="d-flex align-center gap-10 cron-one-time-run">
+                                                            <div class="form-group w-100">
+                                                                <label for="gscfff-one-time-date"><?php esc_html_e('Pick Date', 'gsheetconnector-for-fluentform'); ?></label>
+                                                                <input type="date" id="gscfff-one-time-date" name="gscf-ff[one_time_date]" value="2026-10-19" data-min="2026-10-19">
+                                                            </div>
+                                                            <div class="form-group w-100">
+                                                                <label for="gscfff-one-time-time"><?php esc_html_e('Pick Time', 'gsheetconnector-for-fluentform'); ?></label>
+                                                                <input type="time" id="gscfff-one-time-time" name="gscf-ff[one_time_time]" value="00:00">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

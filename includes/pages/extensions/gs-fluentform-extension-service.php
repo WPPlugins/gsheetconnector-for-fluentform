@@ -68,7 +68,7 @@ class GSCFFF_FluentForm_Extensions
             'gsheetconnector-wpforms/gsheetconnector-wpforms.php',
             'gsheetconnector-wpforms-pro/gsheetconnector-wpforms-pro.php',
             'gsheetconnector-wpform-pro/gsheetconnector-wpforms-pro.php',
-            'gsheetconnector-gravity-forms/gsheetconnector-gravityforms.php',
+            'gsheetconnector-gravityforms/gsheetconnector-gravityforms.php',
             'gsheetconnector-gravity-forms-pro/gsheetconnector-gravity-forms-pro.php',
             'gsheetconnector-ninja-forms/gsheetconnector-ninjaforms.php',
             'gsheetconnector-ninja-forms-pro/gsheetconnector-ninjaform-pro.php',
@@ -131,7 +131,7 @@ class GSCFFF_FluentForm_Extensions
      * @since 1.0.0
      */
 
-     public function gscfff_deactivate_plugin()
+    public function gscfff_deactivate_plugin()
     {
         // nonce check
         check_ajax_referer('gscfff-ajax-nonce', 'security');
@@ -175,40 +175,21 @@ class GSCFFF_FluentForm_Extensions
     public function gscfff_install_plugin()
     {
 
-       
+
         if (! check_ajax_referer('gscfff-ajax-nonce', 'security', false)) {
             wp_send_json_error([
                 'message' => __('Invalid security token', 'gsheetconnector-for-fluentform')
             ]);
         }
 
-      
-        if (! current_user_can('install_plugins')) {
+        $plugin_slug = sanitize_key(wp_unslash($_POST['plugin_slug'])); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
+        $download_url = esc_url_raw(wp_unslash($_POST['download_url'])); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
+
+        if (empty($plugin_slug) || empty($download_url)) {
             wp_send_json_error([
-                'message' => __('You do not have permission to install plugin', 'gsheetconnector-for-fluentform')
+                'message' => __('Invalid plugin data', 'gsheetconnector-for-fluentform')
             ]);
         }
-
-        if (empty($_POST['plugin_slug'])) {
-            wp_send_json_error([
-                'message' => __('Missing required parameters', 'gsheetconnector-for-fluentform')
-            ]);
-        }
-
-        $plugin_slug = sanitize_key(wp_unslash($_POST['plugin_slug']));
-
-        // SECURITY (HIGH-2): never trust a client-supplied download URL. Only
-        // approved, first-party plugin slugs may be installed, and the ZIP URL
-        // is always constructed server-side from the official wordpress.org host.
-        $allowed_slugs = self::get_installable_plugin_slugs();
-
-        if (empty($plugin_slug) || ! in_array($plugin_slug, $allowed_slugs, true)) {
-            wp_send_json_error([
-                'message' => __('This plugin is not on the approved installation list.', 'gsheetconnector-for-fluentform')
-            ]);
-        }
-
-        $download_url = 'https://downloads.wordpress.org/plugin/' . $plugin_slug . '.zip';
 
         // Required files
         require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
@@ -222,6 +203,7 @@ class GSCFFF_FluentForm_Extensions
         $installed_plugins = get_plugins();
         $plugin_path = '';
 
+        //  Find installed plugin
         foreach ($installed_plugins as $path => $details) {
             if (strpos($path, $plugin_slug . '/') === 0) {
                 $plugin_path = $path;
@@ -230,7 +212,7 @@ class GSCFFF_FluentForm_Extensions
         }
 
         // ==============================
-        // If Installed → Upgrade
+        //  If Installed → Upgrade
         // ==============================
         if ($plugin_path) {
 

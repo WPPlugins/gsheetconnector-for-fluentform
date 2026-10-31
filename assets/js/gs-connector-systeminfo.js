@@ -158,6 +158,10 @@ jQuery(document).ready(function ($) {
     "#gscfff-acplug-info-container",
   );
   accordionToggle(
+    "#gscfff-show-inplug-info-button",
+    "#gscfff-inplug-info-container",
+  );
+  accordionToggle(
     "#gscfff-show-server-info-button",
     "#gscfff-server-info-container",
   );
@@ -306,24 +310,57 @@ jQuery(document).ready(function ($) {
     link.click();
     document.body.removeChild(link);
   });
-  $(document).on(
-    "click",
-    ".gscfff-clear-content-logs, #gsc-clear-logs",
-    function () {
-      var $btn = $(this);
-      var ajaxUrl = window.gsc_vars ? gsc_vars.ajaxurl : ajaxurl;
-      $.post(
-        ajaxUrl,
-        {
-          action: "gscfff_clear_logs",
-          security: $("#gscfff-ajax-nonce").val(),
-        },
-        function (response) {
-          location.reload();
-        },
-      ).fail(function () {
-        location.reload();
-      });
-    },
-  );
+  /**
+   * Clear debug logs via AJAX: shows the loader, then a success / error
+   * message (reloads on success so the emptied table is shown).
+   */
+  $(document).on("click", ".gscfff-clear-content-logs, #gsc-clear-logs", function (e) {
+    e.preventDefault();
+
+    var $btn = $(this);
+    var $loader = $(".errorlog-loading");
+    var $msg = $(".gsdf-gsc-copy-msg");
+    var ajaxUrl = window.gsc_vars ? gsc_vars.ajaxurl : ajaxurl;
+
+    $msg.addClass("d-none").removeClass("error");
+    $loader.addClass("loading");
+    $btn.prop("disabled", true);
+
+    $.ajax({
+      url: ajaxUrl,
+      type: "POST",
+      dataType: "json",
+      data: {
+        action: "gscfff_clear_logs",
+        security: $("#gscfff-ajax-nonce").val(),
+      },
+      success: function (response) {
+        $loader.removeClass("loading");
+
+        if (response && response.success) {
+          $msg.text("Logs cleared successfully.").removeClass("d-none error");
+
+          setTimeout(function () {
+            location.reload();
+          }, 1000);
+        } else {
+          var errMsg =
+            (response && response.data && response.data.message) ||
+            (response && typeof response.data === "string" && response.data) ||
+            "Something went wrong. Please try again.";
+
+          $msg.text(errMsg).addClass("error").removeClass("d-none");
+          $btn.prop("disabled", false);
+        }
+      },
+      error: function () {
+        $loader.removeClass("loading");
+        $msg
+          .text("Request failed. Please try again.")
+          .addClass("error")
+          .removeClass("d-none");
+        $btn.prop("disabled", false);
+      },
+    });
+  });
 });

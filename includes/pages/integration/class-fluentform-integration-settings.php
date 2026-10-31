@@ -150,7 +150,11 @@ if (isset($_GET['code'])) {
                                                         'gsheetconnector-for-fluentform'
                                                     )
                                                 );
+
+                                                /* translators: %s: Google account email. */
+                                                GSCFFF_Fluentform_Connector_Utility::gscfff_render_connected_email(__('Last connected with %s.', 'gsheetconnector-for-fluentform'));
                                                 ?>
+
                                             </div>
                                             <?php } else {
                                             // If no permission issues, show connected email account or error message
@@ -183,6 +187,10 @@ if (isset($_GET['code'])) {
                                                 } else { ?>
                                                     <div class="gsc-msg gsc-error fw-400 text-dark text-center pt-10 pb-10 manual-margin">
                                                         <?php echo esc_html(__('Authentication failed. Your Google access token may be expired or invalid. Please re-authenticate your account with the required permissions.', 'gsheetconnector-for-fluentform')); ?>
+                                                        <?php
+                                                        /* translators: %s: Google account email. */
+                                                        GSCFFF_Fluentform_Connector_Utility::gscfff_render_connected_email(__('Last connected with %s.', 'gsheetconnector-for-fluentform'));
+                                                        ?>
                                                     </div>
                                         <?php
                                                 }
@@ -241,6 +249,10 @@ if (isset($_GET['code'])) {
                                                         <div class="gsc-google-auth-text">
                                                             <strong><?php echo esc_html__('Connect Your Google Account', 'gsheetconnector-for-fluentform'); ?></strong>
                                                             <p><?php echo esc_html__('Securely link your Google account to start syncing form entries automatically.', 'gsheetconnector-for-fluentform'); ?></p>
+                                                            <?php
+                                                            /* translators: %s: Google account email. */
+                                                            GSCFFF_Fluentform_Connector_Utility::gscfff_render_connected_email(__('Last connected with %s. Sign in with the same account so your existing sheets and feeds keep working.', 'gsheetconnector-for-fluentform'));
+                                                            ?>
                                                         </div>
                                                     </div>
                                                     <div class="gsc-google-auth-right">
@@ -644,6 +656,10 @@ if (isset($_GET['code'])) {
                 <p class="gsc-modal-text"><?php echo esc_html__('Are you sure you want to deactivate Google Sheets integration?
             This will stop syncing your form entries.', 'gsheetconnector-for-fluentform'); ?>
                 </p>
+                <?php
+                /* translators: %s: Google account email. */
+                GSCFFF_Fluentform_Connector_Utility::gscfff_render_connected_email(__('Currently connected as %s. Note this account, you will need to sign in with it again.', 'gsheetconnector-for-fluentform'), 'gsc-modal-text');
+                ?>
 
                 <div class="popup-actions d-flex justify-center gap-10">
                     <button type="button" class="btn deactivate-btn" id="gscfff-deactive-popup-free-cancel">

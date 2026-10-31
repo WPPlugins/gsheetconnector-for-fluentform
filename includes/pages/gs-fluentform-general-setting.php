@@ -56,10 +56,10 @@ if (!defined('ABSPATH')) {
 
             <div class="text-right mt-30">
                <span class="loading-uninstall-free"></span>
-               <input type="submit" class="btn btn-primary uninstall-settings-save-free"
+               <input type="button" class="btn btn-primary uninstall-settings-save-free common-disable"
                   name="gscfff_fluentform_save_uninstall_settings_free"
-                  value="<?php echo esc_html__("Save Settings", "gsheetconnector-for-fluentform"); ?>" />
-               <div id="gscfff-uninstall-msg-free" class="gsc-msg d-none fw-400 text-dark text-center pt-10 pb-10 manual-margin"></div>
+                  value="<?php echo esc_html__("Save Settings", "gsheetconnector-for-fluentform"); ?>" disabled />
+               <div id="gscfff-uninstall-msg-free" class="gsc-msg gsc-success d-none fw-400 text-dark text-center pt-10 pb-10 manual-margin"><?php echo esc_html__('Plugin preferences updated successfully', 'gsheetconnector-for-fluentform'); ?></div>
                <input type="hidden" name="gscfff-fluentform-setting-ajax-nonce" id="gscfff-fluentform-setting-ajax-nonce"
                   value="<?php echo esc_attr(wp_create_nonce('gscfff-fluentform-setting-ajax-nonce')); ?>" />
             </div>

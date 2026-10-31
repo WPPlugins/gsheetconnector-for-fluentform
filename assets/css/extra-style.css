@@ -823,3 +823,8 @@ html {
 }
 /*End Integration Debug LOG */
 /***End Extra CSS***/
+
+.gsff-free .gsc-copy-msg.error {
+  color: #b91c1c;
+  border-left-color: #b91c1c;
+}

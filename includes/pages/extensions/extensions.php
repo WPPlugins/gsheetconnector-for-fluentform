@@ -171,8 +171,27 @@ if (!defined('ABSPATH')) {
             <?php
             $gscfffall_plugins = get_plugins();
             $gscfffactive_theme = wp_get_theme();
-
+            $gscfff_hide_actions = is_multisite() && is_plugin_active_for_network(GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME);
             $plugins = [
+                'fluentform/fluentform.php' => [
+                    'connector' => 'gsheetconnector-for-fluentform/gsheetconnector-for-fluentform.php',
+                    'connector-pro' => 'gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro.php',
+                    'name' => __('Fluent Forms Google Sheet Connector', 'gsheetconnector-for-fluentform'),
+                    'link' => 'https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL) . '/assets/img/pro-fluent-forms-gsc.webp',
+                    'text' => __('Automatically sync Fluent Forms submissions to Google Sheets in real-time. Every form entry is instantly added to your selected spreadsheet, helping you manage leads, customer inquiries, and business data without manual export. Streamline your workflow, improve reporting accuracy, and keep all submissions organized with seamless Google Sheets integration.', 'gsheetconnector-for-fluentform'),
+                    'pro_plugin_active' => 'gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-fluentform/',
+                    'button' => __('Install', 'gsheetconnector-for-fluentform'),
+                    'badge' => __('Free', 'gsheetconnector-for-fluentform'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-fluentform/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-fluentform.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro',
+                    'mainPlugin' => ['fluentform/fluentform.php', 'fluentformpro/fluentformpro.php'],
+                    'theme' => '',
+                    'docs' => 'https://www.gsheetconnector.com/docs/fluent-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/fluent-gsheet-connector'
+                ],
                 'contact-form-7/wp-contact-form-7.php' => [
                     'connector' => 'cf7-google-sheets-connector/google-sheet-connector.php',
                     'connector-pro' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
@@ -205,7 +224,7 @@ if (!defined('ABSPATH')) {
                     'link' => 'https://www.gsheetconnector.com/wpforms-google-sheet-connector-pro',
                     'img' => esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL) . '/assets/img/pro-wpf-gsc.webp',
                     'text' => __('Integrate WPForms with Google Sheets and send form entries directly to your spreadsheet automatically. Track leads, manage customer data, and streamline reporting with seamless Google Sheets integration and real-time sync.', 'gsheetconnector-for-fluentform'),
-                    'pro_plugin_active' => 'gsheetconnector-wpform-pro/gsheetconnector-wpforms-pro.php',
+                    'pro_plugin_active' => 'gsheetconnector-wpforms-pro/gsheetconnector-wpforms-pro.php',
                     'url' => 'https://wordpress.org/plugins/gsheetconnector-wpforms/',
                     'button' => __('Install', 'gsheetconnector-for-fluentform'),
                     'badge' => __('PRO', 'gsheetconnector-for-fluentform'),
@@ -219,13 +238,13 @@ if (!defined('ABSPATH')) {
                 ],
 
                 'gravityforms/gravityforms.php' => [
-                    'connector' => 'gsheetconnector-gravity-forms/gsheetconnector-gravityforms.php',
-                    'connector-pro' => 'gsheetconnector-gravity-forms-pro/gsheetconnector-gravity-forms-pro.php',
+                    'connector' => 'gsheetconnector-gravityforms/gsheetconnector-gravityforms.php',
+                    'connector-pro' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
                     'name' => __('Gravity Forms Google Sheet Connector', 'gsheetconnector-for-fluentform'),
                     'link' => 'https://www.gsheetconnector.com/gravity-forms-google-sheet-connector',
                     'img' => esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL) . '/assets/img/pro-gravity-gsc.webp',
                     'text' => __('Connect Gravity Forms to Google Sheets and automatically push form submissions to your spreadsheet. Simplify data management, improve workflow automation, and keep all entries organized in one secure location.', 'gsheetconnector-for-fluentform'),
-                    'pro_plugin_active' => 'gsheetconnector-gravity-forms-pro/gsheetconnector-gravity-forms-pro.php',
+                    'pro_plugin_active' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
                     'url' => 'https://wordpress.org/plugins/gsheetconnector-gravity-forms/',
                     'button' => __('Install', 'gsheetconnector-for-fluentform'),
                     'badge' => __('PRO', 'gsheetconnector-for-fluentform'),
@@ -240,12 +259,12 @@ if (!defined('ABSPATH')) {
 
                 'ninja-forms/ninja-forms.php' => [
                     'connector' => 'gsheetconnector-ninja-forms/gsheetconnector-ninjaforms.php',
-                    'connector-pro' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninjaform-pro.php',
+                    'connector-pro' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninja-forms-pro.php',
                     'name' => __('Ninja Forms Google Sheet Connector', 'gsheetconnector-for-fluentform'),
                     'link' => 'https://www.gsheetconnector.com/ninja-forms-google-sheet-connector-pro',
                     'img' => esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL) . '/assets/img/pro-ninjaf-gsc.webp',
                     'text' => __('Automatically sync Ninja Forms submissions to Google Sheets with one-click integration. Capture leads, monitor responses, and manage data efficiently with instant spreadsheet updates and easy reporting.', 'gsheetconnector-for-fluentform'),
-                    'pro_plugin_active' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninjaforms-pro.php',
+                    'pro_plugin_active' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninja-forms-pro.php',
                     'url' => 'https://wordpress.org/plugins/gsheetconnector-ninjaforms/',
                     'button' => __('Install', 'gsheetconnector-for-fluentform'),
                     'badge' => __('PRO', 'gsheetconnector-for-fluentform'),
@@ -284,39 +303,18 @@ if (!defined('ABSPATH')) {
                     'link' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
                     'img' => esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL) . '/assets/img/formidable-addon.webp',
                     'text' => __('Automatically sync Formidable Forms entries to Google Sheets. Manage leads, track submissions, and simplify data reporting with real-time integration.', 'gsheetconnector-for-fluentform'),
-                    'pro_plugin_active' => 'gsheetconnector-forminator-pro/gsheetconnector-forminator-pro.php',
+                    'pro_plugin_active' => 'gsheetconnector-formidable-forms-pro/gsheetconnector-formidable-forms-pro.php',
                     'url' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
                     'button' => __('Install', 'gsheetconnector-for-fluentform'),
                     'badge' => __('Free', 'gsheetconnector-for-fluentform'),
                     'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
                     'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-formidable-forms.zip',
                     'buyLink' => 'https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro',
-                    'mainPlugin' => 'formidable/formidable.php',
+                    'mainPlugin' => ['formidable/formidable.php', 'formidable-pro/formidable-pro.php'],
                     'theme' => 'formidable',
                     'docs' => 'https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/formidable-forms-google-sheet-connector'
                 ],
-
-                'fluentform/fluentform.php' => [
-                    'connector' => 'gsheetconnector-for-fluentform/gsheetconnector-for-fluentform.php',
-                    'connector-pro' => 'gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro.php',
-                    'name' => __('Fluent Forms Google Sheet Connector', 'gsheetconnector-for-fluentform'),
-                    'link' => 'https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro',
-                    'img' => esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL) . '/assets/img/pro-fluent-forms-gsc.webp',
-                    'text' => __('Automatically sync Fluent Forms submissions to Google Sheets in real-time. Every form entry is instantly added to your selected spreadsheet, helping you manage leads, customer inquiries, and business data without manual export. Streamline your workflow, improve reporting accuracy, and keep all submissions organized with seamless Google Sheets integration.', 'gsheetconnector-for-fluentform'),
-                    'pro_plugin_active' => 'gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro.php',
-                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-fluentform/',
-                    'button' => __('Install', 'gsheetconnector-for-fluentform'),
-                    'badge' => __('Free', 'gsheetconnector-for-fluentform'),
-                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-fluentform/',
-                    'downloadLink' => '"https://downloads.wordpress.org/plugin/gsheetconnector-for-fluentform.1.0.8.zip"',
-                    'buyLink' => 'https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro',
-                    'mainPlugin' => 'fluentform/fluentform.php',
-                    'theme' => '',
-                    'docs' => 'https://www.gsheetconnector.com/docs/fluent-forms-gsheetconnector',
-                    'demo' => 'https://demo.gsheetconnector.com/fluent-gsheet-connector'
-                ],
-
                 'pro-elements/pro-elements.php' => [
                     'connector' => 'gsheetconnector-for-elementor-forms/gsheetconnector-for-elementor-forms.php',
                     'connector-pro' => 'gsheetconnector-for-elementor-forms-pro/gsheetconnector-for-elementor-forms-pro.php',
@@ -345,7 +343,7 @@ if (!defined('ABSPATH')) {
                     'text' => __('Connect Avada Forms to Google Sheets and automatically transfer form entries to your spreadsheet. Streamline lead management, automate data collection, and improve business reporting with seamless integration.', 'gsheetconnector-for-fluentform'),
                     'pro_plugin_active' => 'avada-gsheetconnector-pro/avada-gsheetconnector-pro.php',
                     'url' => '',
-                    'button' => __('Install', 'gsheetconnector-for-fluentform'),
+                    'button' => __('Get Pro', 'gsheetconnector-for-fluentform'),
                     'badge' => __('Available PRO Version', 'gsheetconnector-for-fluentform'),
                     'freeLink' => '',
                     'downloadLink' => '',
@@ -365,7 +363,7 @@ if (!defined('ABSPATH')) {
                     'text' => __('Integrate Divi Forms with Google Sheets and automatically sync submissions in real-time. Store customer data securely, track inquiries efficiently, and eliminate manual spreadsheet updates.', 'gsheetconnector-for-fluentform'),
                     'pro_plugin_active' => 'divi-db-gsheetconnector-pro/divi-db-gsheetconnector-pro.php',
                     'url' => '',
-                    'button' => __('Install', 'gsheetconnector-for-fluentform'),
+                    'button' => __('Get Pro', 'gsheetconnector-for-fluentform'),
                     'badge' => __('Available PRO Version', 'gsheetconnector-for-fluentform'),
                     'freeLink' => '',
                     'downloadLink' => '',
@@ -376,26 +374,25 @@ if (!defined('ABSPATH')) {
                     'demo' => 'https://demo.gsheetconnector.com/divi-forms-gsheetconnector-pro'
                 ],
 
-                'gsheetconnector-for-wp-core/gsheetconnector-for-wp-core.php' => [
-                    'connector' => 'gsheetconnector-easy-digital-downloads/gsheetconnector-easy-digital-downloads.php',
-                    'connector-pro' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
+                'gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php' => [
+                    'connector' => 'gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php',
+                    'connector-pro' => 'gsheetconnector-for-core-pro/gsheetconnector-for-core-pro.php',
                     'name' => __('WP Core Google Sheet Connector', 'gsheetconnector-for-fluentform'),
                     'link' => 'https://www.gsheetconnector.com/gsheetconnector-for-wp-core',
                     'img' => esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL) . '/assets/img/gsc-wp-core.webp',
                     'text' => __('Automatically send WordPress core data (like comments or custom submissions) to Google Sheets. Simplify website data tracking, automate record keeping, and centralize important information in one organized spreadsheet.', 'gsheetconnector-for-fluentform'),
-                    'pro_plugin_active' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
-                    'url' => 'https://wordpress.org/plugins/gsheetconnector-easy-digital-downloads/',
-                    'button' => __('Install', 'gsheetconnector-for-fluentform'),
+                    'pro_plugin_active' => 'gsheetconnector-for-core-pro/gsheetconnector-for-core-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-core-lite/',
+                    'button' => (''),
                     'badge' => __('PRO', 'gsheetconnector-for-fluentform'),
-                    'freeLink' => '',
-                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-easy-digital-downloads.zip',
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-core-lite/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-core-lite.zip',
                     'buyLink' => 'https://www.gsheetconnector.com/gsheetconnector-for-wp-core',
-                    'mainPlugin' => 'gsheetconnector-for-wp-core',
+                    'mainPlugin' =>  ['gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php', 'fluentform/fluentform.php', 'fluentformpro/fluentformpro.php'],
                     'theme' => 'gsheetconnector-for-wp-core',
                     'docs' => 'https://www.gsheetconnector.com/docs/gsheetconnector-for-wp-core',
                     'demo' => ''
                 ],
-
                 'woocommerce/woocommerce.php' => [
                     'connector' => 'wc-gsheetconnector/wc-gsheetconnector.php',
                     'connector-pro' => 'wc-gsheetconnector-pro/wc-gsheetconnector-pro.php',
@@ -415,7 +412,6 @@ if (!defined('ABSPATH')) {
                     'docs' => 'https://www.gsheetconnector.com/docs/woocommerce-gsheetconnector',
                     'demo' => 'https://woogsheets.gsheetconnector.com'
                 ],
-
                 'easy-digital-downloads/easy-digital-downloads.php' => [
                     'connector' => 'gsheetconnector-easy-digital-downloads/gsheetconnector-easy-digital-downloads.php',
                     'connector-pro' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
@@ -430,12 +426,14 @@ if (!defined('ABSPATH')) {
                     'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-easy-digital-downloads/',
                     'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-easy-digital-downloads.zip',
                     'buyLink' => 'https://www.gsheetconnector.com/edd-google-sheet-connector-pro',
-                    'mainPlugin' => 'easy-digital-downloads/easy-digital-downloads.php',
+                    'mainPlugin' => ['easy-digital-downloads/easy-digital-downloads.php', 'easy-digital-downloads-pro/easy-digital-downloads.php'],
                     'theme' => 'easy-digital-downloads',
                     'docs' => 'https://www.gsheetconnector.com/docs/edd-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/easydigitaldownloads-google-sheet-connector-pro'
                 ],
+
             ];
+
             ?>
             <div class="gsc-market-header">
                 <div class="extensions-sub-heading"><?php echo esc_html(__('Installed & Active Plugins', 'gsheetconnector-for-fluentform')); ?></div>
@@ -547,12 +545,15 @@ if (!defined('ABSPATH')) {
                                                 class="addon-link btn btn-default link-hover-white">
                                                 <?php esc_attr_e('View Docs', 'gsheetconnector-for-fluentform'); ?>
                                             </a>
-                                            <a href="javascript:void(0);"
-                                                class="btn deactivate-btn gscfff-deactivate-plugin"
-                                                data-download="<?php echo esc_attr($gscfff_details['connector-pro']); ?>"
-                                                data-plugin="<?php echo esc_attr($gscfff_details['connector-pro']); ?>">
-                                                <?php esc_html_e('Deactivate', 'gsheetconnector-for-fluentform'); ?>
-                                            </a>
+                                            <?php if (!$gscfff_hide_actions): ?>
+                                                <a href="javascript:void(0);"
+                                                    class="btn deactivate-btn gscfff-deactivate-plugin"
+                                                    data-download="<?php echo esc_attr($gscfff_details['connector-pro']); ?>"
+                                                    data-plugin="<?php echo esc_attr($gscfff_details['connector-pro']); ?>">
+                                                    <?php esc_html_e('Deactivate', 'gsheetconnector-for-fluentform'); ?>
+
+                                                </a>
+                                            <?php endif; ?>
                                             <span class="loading-sign-deactive mt-25"></span>
                                         </div>
                                     </div>
@@ -599,15 +600,16 @@ if (!defined('ABSPATH')) {
                                             <?php esc_attr_e('View Docs', 'gsheetconnector-for-fluentform'); ?>
 
                                         </a>
+                                        <?php if (!$gscfff_hide_actions): ?>
+                                            <a href="javascript:void(0);"
+                                                class="btn deactivate-btn gscfff-deactivate-plugin"
+                                                data-download="<?php echo esc_attr($gscfff_details['connector']); ?>"
+                                                data-plugin="<?php echo esc_attr($gscfff_details['connector']); ?>">
 
-                                        <a href="javascript:void(0);"
-                                            class="btn deactivate-btn gscfff-deactivate-plugin"
-                                            data-download="<?php echo esc_attr($gscfff_details['connector']); ?>"
-                                            data-plugin="<?php echo esc_attr($gscfff_details['connector']); ?>">
+                                                <?php esc_html_e('Deactivate', 'gsheetconnector-for-fluentform'); ?>
 
-                                            <?php esc_html_e('Deactivate', 'gsheetconnector-for-fluentform'); ?>
-
-                                        </a>
+                                            </a>
+                                        <?php endif; ?>
                                         <span class="loading-sign-deactive mt-25"></span>
 
                                     </div>
@@ -654,18 +656,28 @@ if (!defined('ABSPATH')) {
                     $gscfff_pro_active     = !empty($gscfffdata['pro_plugin_active']) && is_plugin_active($gscfffdata['pro_plugin_active']);
                     $gscfff_free_installed = !empty($gscfffdata['connector']) && isset($gscfffall_plugins[$gscfffdata['connector']]);
                     $gscfff_free_active    = !empty($gscfffdata['connector']) && is_plugin_active($gscfffdata['connector']);
-                    if (!$gscfff_theme_match) {
-                        if (!$gscfff_main_active)                        continue;
-                        if ($gscfff_pro_active)                          continue;
-                        if ($gscfff_free_active && !$gscfff_pro_installed)   continue;
-                    }
+
+
                     if ($gscfff_pro_active) {
                         continue;
                     }
+                    if (!$gscfff_theme_match) {
+                        if (!$gscfff_main_active) continue;
+                        if ($gscfff_free_active && !$gscfff_pro_installed) continue;
 
+                        // Hide card when the Install button would be empty
+                        $gscfff_will_show_install_btn = !$gscfff_pro_installed
+                            && !($gscfff_free_installed && !$gscfff_free_active);
+
+                        if (
+                            $gscfff_will_show_install_btn
+                            && trim((string) ($gscfffdata['button'] ?? '')) === ''
+                        ) {
+                            continue;
+                        }
+                    }
                 ?>
-                    <?php if ($gscfff_theme_match && $gscfff_pro_active): ?>
-
+                    <?php if ($gscfff_theme_match): ?>
                         <div class="gsheetconnector-list-item gsc-ext-card">
                             <div class="addon-item-header">
                                 <div class="extension-bg-color-set">
@@ -674,38 +686,46 @@ if (!defined('ABSPATH')) {
                                             <img src="<?php echo esc_url($gscfffdata['img']); ?>" class="gsc-ext-icon"
                                                 alt="<?php echo esc_attr($gscfffdata['name']); ?>">
                                         </a>
+
                                     </div>
                                 </div>
                                 <div class="addon-item-header-meta">
                                     <div class="plugin-premium gsc-ext-badge pro-badge">
-                                        <?php esc_html_e('Pro', 'gsheetconnector-for-fluentform'); ?>
+                                        <?php echo esc_html(__('Pro', 'gsheetconnector-for-fluentform')); ?>
                                     </div>
-
                                     <div class="addon-item-meta-title">
                                         <a href="<?php echo esc_url($gscfffdata['buyLink']); ?>" target="_blank" class="addon-link">
                                             <?php echo esc_html($gscfffdata['name']); ?>
                                         </a>
                                     </div>
-
                                     <div class="addon-item-header-meta-excerpt">
                                         <?php echo esc_html($gscfffdata['text']); ?>
                                     </div>
-
                                     <div class="addon-item-footer">
-                                        <div class="button-bar">
-                                            <div class="addon-item-meta-title gsc-ext-actions">
+                                        <div class="button-bar gsc-ext-actions">
+                                            <a href="<?php echo esc_url($gscfffdata['docs']); ?>" target="_blank"
+                                                class="addon-link btn btn-default link-hover-white">
+                                                <?php esc_html_e('View Docs', 'gsheetconnector-for-fluentform'); ?>
+                                            </a>
+                                            <?php if (!$gscfff_pro_installed): ?>
                                                 <a href="<?php echo esc_url($gscfffdata['link']); ?>" target="_blank" class="btn activate">
                                                     <?php echo esc_html($gscfffdata['button']); ?>
                                                 </a>
-                                            </div>
+                                            <?php else: ?>
+                                                 <?php if (!$gscfff_hide_actions): ?>
+                                                <button class="gscfff-activate-plugin-btn btn activate button-free"
+                                                    data-plugin="<?php echo esc_attr($gscfffdata['connector']); ?>">
+                                                    <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
+                                                </button>
+                                                <?php endif; ?>
+                                                <span class="loading-sign-active mt-25"></span>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
                     <?php else: ?>
-
                         <div class="gsheetconnector-list-item gsc-ext-card">
                             <div class="addon-item-header">
                                 <div class="extension-bg-color-set">
@@ -715,30 +735,26 @@ if (!defined('ABSPATH')) {
                                                 alt="<?php echo esc_attr($gscfffdata['name']); ?>"
                                                 class="gsc-ext-icon">
                                         </a>
-
-                                        <?php if ($gscfff_pro_installed): ?>
+                                        <?php if ($gscfff_pro_installed && !$gscfff_pro_active): ?>
                                             <div class="plugin-premium gsc-ext-badge pro-badge">
-                                                <?php esc_html_e('Pro', 'gsheetconnector-for-fluentform'); ?>
+                                                <?php echo esc_html(__('Pro', 'gsheetconnector-for-fluentform')); ?>
                                             </div>
                                         <?php else: ?>
                                             <div class="plugin-free gsc-ext-badge free-green">
-                                                <?php esc_html_e('Free', 'gsheetconnector-for-fluentform'); ?>
+                                                <?php echo esc_html(__('Free', 'gsheetconnector-for-fluentform')); ?>
                                             </div>
                                         <?php endif; ?>
                                     </div>
                                 </div>
-
                                 <div class="addon-item-header-meta">
                                     <div class="addon-item-meta-title">
                                         <a href="<?php echo esc_url($gscfffdata['url']); ?>" target="_blank" class="addon-link">
                                             <?php echo esc_html($gscfffdata['name']); ?>
                                         </a>
                                     </div>
-
                                     <div class="addon-item-header-meta-excerpt">
                                         <?php echo esc_html($gscfffdata['text']); ?>
                                     </div>
-
                                     <div class="addon-item-footer">
                                         <div class="button-bar gsc-ext-actions">
 
@@ -746,49 +762,46 @@ if (!defined('ABSPATH')) {
                                                 class="addon-link btn btn-default link-hover-white">
                                                 <?php esc_html_e('View Docs', 'gsheetconnector-for-fluentform'); ?>
                                             </a>
-
                                             <?php if ($gscfff_pro_installed && !$gscfff_pro_active): ?>
-
+                                                 <?php if (!$gscfff_hide_actions): ?>
                                                 <button class="gscfff-activate-plugin-btn btn activate button-pro"
                                                     data-plugin="<?php echo esc_attr($gscfffdata['pro_plugin_active']); ?>">
                                                     <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
                                                 </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
-
+                                                
                                             <?php elseif ($gscfff_free_installed && !$gscfff_free_active): ?>
-
+                                                 <?php if (!$gscfff_hide_actions): ?>
                                                 <button class="gscfff-activate-plugin-btn btn activate button-free"
                                                     data-plugin="<?php echo esc_attr($gscfffdata['connector']); ?>">
                                                     <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
                                                 </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
-
                                             <?php else: ?>
-
+                                                 <?php if (!$gscfff_hide_actions): ?>
                                                 <button class="gscfff-install-plugin-btn btn btn-default"
                                                     data-download="<?php echo esc_url($gscfffdata['downloadLink']); ?>"
                                                     data-plugin="<?php echo esc_attr($plugin); ?>">
                                                     <?php echo esc_html($gscfffdata['button']); ?>
                                                 </button>
-
+                                                 <?php endif; ?>
                                                 <span class="loading-sign-install mt-25"></span>
-
+                                                 <?php if (!$gscfff_hide_actions): ?>
                                                 <button class="gscfff-activate-plugin-btn btn activate button-free"
                                                     data-plugin="<?php echo esc_attr($gscfffdata['connector']); ?>"
                                                     style="display:none;">
                                                     <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
                                                 </button>
-
+                                                 <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
-
                                             <?php endif; ?>
-
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>
@@ -890,12 +903,12 @@ if (!defined('ABSPATH')) {
 
                                 <div class="addon-item-footer">
                                     <div class="button-bar gsc-ext-actions">
-                                        <?php  
+                                        <?php
                                         ?>
                                         <a href="<?php echo esc_url($gscfffdata['docs']); ?>" target="_blank"
                                             class="btn btn-default link-hover-white"><?php echo esc_html(__('View Docs', 'gsheetconnector-for-fluentform')); ?>
                                         </a>
-                                        <?php 
+                                        <?php
                                         ?>
                                         <?php if (!empty($gscfffdata['demo'])): ?>
                                             <a href="<?php echo esc_url($gscfffdata['demo']); ?>" target="_blank"

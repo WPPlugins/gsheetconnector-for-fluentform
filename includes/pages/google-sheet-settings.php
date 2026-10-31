@@ -30,6 +30,7 @@ if (isset($_GET['tab'])) {
         'google-sheet',
         'gsc_fluentform_settings',
         'system_status',
+        'gdpr-privacy-policy',
         'extension',
     );
 
@@ -51,6 +52,8 @@ if ($gscffff_active_tab == 'dashboard') {
     $gscffff_active_tab_name = 'Form Feeds';
 } elseif ($gscffff_active_tab == "system_status") {
     $gscffff_active_tab_name = 'System Status';
+} elseif ($gscffff_active_tab == 'gdpr-privacy-policy') {
+    $gscffff_active_tab_name = 'GDPR & Privacy Policy';
 }
 
 // Check plugin version and subscription plan
@@ -413,7 +416,7 @@ $gscffff_plugin_version = defined('GSCFFF_FLUENTFORM_CONNECTOR_VERSION') ? GSCFF
     <!--Start Breadcrumb Section-->
     <div class="breadcrumb-wrapper pt-13 pb-13 text-uppercase fw-500 text-gray">
         <div class="container">
-            <a href="<?php echo esc_html(admin_url('admin.php?page=fluentform-google-sheet-config')); ?>" class="text-primary text-decoration-none"><?php echo esc_html(__('Google Sheet', 'gsheetconnector-for-fluentform')); ?></a>
+            <a href="<?php echo esc_html(admin_url('admin.php?page=fluentform-google-sheet-config')); ?>" class="text-primary text-decoration-none"><?php echo esc_html(__('Google Sheets', 'gsheetconnector-for-fluentform')); ?></a>
             <span>/</span>
             <span><?php echo esc_html($gscffff_active_tab_name); ?></span>
         </div>
@@ -431,6 +434,7 @@ $gscffff_plugin_version = defined('GSCFFF_FLUENTFORM_CONNECTOR_VERSION') ? GSCFF
         'google-sheet' => esc_html__('Form Feeds', 'gsheetconnector-for-fluentform'),
         'gsc_fluentform_settings' => esc_html__('Settings', 'gsheetconnector-for-fluentform'),
         'system_status' => esc_html__('System Status', 'gsheetconnector-for-fluentform'),
+        'gdpr-privacy-policy' => esc_html__('GDPR & Privacy Policy', 'gsheetconnector-for-fluentform'),
         'extension' => esc_html__('Extensions', 'gsheetconnector-for-fluentform'),
 
     );
@@ -496,6 +500,9 @@ $gscffff_plugin_version = defined('GSCFFF_FLUENTFORM_CONNECTOR_VERSION') ? GSCFF
 
         case 'system_status':
             include(GSCFFF_FLUENTFORM_CONNECTOR_PATH . "includes/pages/gs-fluentform-system-info.php");
+            break;
+        case 'gdpr-privacy-policy':
+            include(GSCFFF_FLUENTFORM_CONNECTOR_PATH . "includes/pages/gs-fluentform-privacy-gdpr.php");
             break;
     }
     ?>

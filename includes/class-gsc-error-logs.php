@@ -6,38 +6,40 @@ if (!defined('ABSPATH')) {
  * phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
  * phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
  */
-/**
- * Create error log table
- * NOTE: Call this from main plugin file on activation
- * FIX: Renamed with correct uniform plugin namespace prefix to fix PrefixAllGlobals
- */
-function gscfff_create_error_log_table()
-{
-    global $wpdb;
 
-    $table = $wpdb->prefix . 'gsff_error_logs';
-    $charset = $wpdb->get_charset_collate();
-
-    $sql = "CREATE TABLE {$table} (
-        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-        error_id VARCHAR(191) NOT NULL,
-        code INT NOT NULL,
-        message TEXT NOT NULL,
-        details LONGTEXT NULL,
-        created_at DATETIME NOT NULL,
-        PRIMARY KEY (id),
-        KEY error_id (error_id),
-        KEY code (code)
-    ) {$charset};";
-
-    require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-    dbDelta($sql);
-}
 
 if (!class_exists('gsff_error_logs')) {
 
     class gsff_error_logs
     {
+
+        /**
+         * Create error log table
+         * NOTE: Call this from main plugin file on activation
+         * FIX: Renamed with correct uniform plugin namespace prefix to fix PrefixAllGlobals
+         */
+        public static function gscfff_create_error_log_table()
+        {
+            global $wpdb;
+
+            $table = $wpdb->prefix . 'gsff_error_logs';
+            $charset = $wpdb->get_charset_collate();
+
+            $sql = "CREATE TABLE {$table} (
+                id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+                error_id VARCHAR(191) NOT NULL,
+                code INT NOT NULL,
+                message TEXT NOT NULL,
+                details LONGTEXT NULL,
+                created_at DATETIME NOT NULL,
+                PRIMARY KEY (id),
+                KEY error_id (error_id),
+                KEY code (code)
+            ) {$charset};";
+
+            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+            dbDelta($sql);
+        }
 
         public function __construct()
         {
@@ -65,9 +67,16 @@ if (!class_exists('gsff_error_logs')) {
             $table_exists = $wpdb->get_var(
                 $wpdb->prepare('SHOW TABLES LIKE %s', $table_like)
             );
-
             if ($table_exists !== $table) {
-                return false;
+                self::gscfff_create_error_log_table();
+
+                $table_exists = $wpdb->get_var(
+                    $wpdb->prepare('SHOW TABLES LIKE %s', $table_like)
+                );
+
+                if ($table_exists !== $table) {
+                    return false;
+                }
             }
 
             if (is_string($details)) {
@@ -217,6 +226,8 @@ if (!class_exists('gsff_error_logs')) {
                     </div>
                     <?php if (!empty($logs)): ?>
                         <div class="errorlog-button-list">
+                            <div class="gsc-copy-msg clear-msg d-none"></div>
+                            <div class="gscfff-clear-loader mt-15"></div>
                             <button type="button" id="gscfff-clear-logs-btn" class="button btn-logs">
                                 <?php echo esc_html__("Clear Logs", 'gsheetconnector-for-fluentform'); ?>
                             </button>
@@ -306,7 +317,7 @@ if (!class_exists('gsff_error_logs')) {
                                 <?php endforeach;
                             else: ?>
                                 <tr>
-                                    <td colspan="5"><?php echo esc_html__("No logs found", 'gsheetconnector-for-fluentform'); ?></td>
+                                    <td colspan="5" class="text-center"><?php echo esc_html__("No logs found", 'gsheetconnector-for-fluentform'); ?></td>
                                 </tr>
 
                             <?php endif; ?>
