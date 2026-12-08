@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 18:38+0530\n"
-"PO-Revision-Date: 2026-10-31 18:50+0530\n"
+"POT-Creation-Date: 2026-11-19 11:08+0530\n"
+"PO-Revision-Date: 2026-11-19 12:09+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: ja <noreply@poforge.com>\n"
 "Language: ja\n"
@@ -11,13 +11,13 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
-msgid "No plugins are network active."
-msgstr "ネットワークでアクティブなプラグインはありません。"
+msgid "Last 30 Days"
+msgstr "過去30日"
 
-msgid "Last connected with %s."
-msgstr "最後に %s と接続しました。"
+msgid "Google Spreadsheet name"
+msgstr "Google スプレッドシート名"
 
 msgid "Fluent Forms - GSheetConnector"
 msgstr "Fluent Forms - GSheetConnector"
@@ -153,8 +153,8 @@ msgstr "すべてのフォーム (%s)"
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-msgid "Entries Over Time (Last 12 Months)"
-msgstr "時間推移に伴うエントリ（過去12ヶ月）"
+msgid "Entries Over Time (Last 30 Days)"
+msgstr "時間経過によるエントリ（過去30日間）"
 
 msgid "Entries by Status"
 msgstr "ステータス別のエントリ"
@@ -752,6 +752,18 @@ msgstr ""
 "ル製品の販売を追跡し、取引を監視し、リアルタイムのスプレッドシート統合で顧客データ"
 "を簡単に管理します。"
 
+msgid "Jetform Google Sheet Connector"
+msgstr "Jetform Google Sheet Connector"
+
+msgid ""
+"Automatically send JetFormBuilder form submissions to Google Sheets. Sync form "
+"entries, manage submitted data, and organize your form responses with smooth "
+"Google Sheets integration."
+msgstr ""
+"JetFormBuilderフォームの送信をGoogle Sheetsに自動的に送信します。フォームのエントリ"
+"を同期し、送信されたデータを管理し、スムーズなGoogle Sheets統合でフォームの応答を整"
+"理します。"
+
 msgid "Installed & Active Plugins"
 msgstr "インストール済み & アクティブなプラグイン"
 
@@ -881,22 +893,19 @@ msgstr "手動 Google Sheets 設定"
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "必要なシート情報を入力して、Google シートを接続します。"
 
-msgid "Sheet Name"
-msgstr "シート名"
-
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr ""
 "Google スプレッドシートの正確な名前を入力してください（Google シートに表示されてい"
 "る通り）。"
 
-msgid "Sheet ID"
-msgstr "シート ID"
+msgid "Google Spreadsheet ID"
+msgstr "GoogleスプレッドシートID"
 
 msgid "Paste the Spreadsheet ID from your Google Sheet URL. (Example: "
 msgstr "GoogleシートのURLからスプレッドシートIDを貼り付けてください。(例: "
 
-msgid "Tab Name"
-msgstr "タブ名"
+msgid "Google Spreadsheet Tab Name"
+msgstr "Google スプレッドシートタブ名"
 
 msgid ""
 "Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
@@ -905,8 +914,8 @@ msgstr ""
 "Google スプレッドシートの下部から正確なシートタブ名（例：Sheet1）を入力してくださ"
 "い。"
 
-msgid "Tab ID"
-msgstr "タブ ID"
+msgid "Google Spreadsheet Tab ID"
+msgstr "GoogleスプレッドシートタブID"
 
 msgid "Get the Tab ID from your sheet URL after gid=."
 msgstr "gid=の後にあるシート URL からタブ ID を取得してください。"
@@ -988,6 +997,9 @@ msgid ""
 "real time."
 msgstr "Google Sheets を自動的に設定し、フォーム送信をリアルタイムで同期し始めます。"
 
+msgid "Sheet Name"
+msgstr "シート名"
+
 msgid "Select"
 msgstr "選択"
 
@@ -1025,6 +1037,23 @@ msgstr "すべてのフィールドを選択"
 
 msgid "Edit label"
 msgstr "ラベルを編集"
+
+msgid "Conditional Logic"
+msgstr "条件付きロジック"
+
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to create "
+"rules to dynamically display or hide the submission to google sheet based on "
+"values."
+msgstr ""
+"フィールド設定の「条件付きロジックを有効にする」オプションを使用すると、値に基づい"
+"て Google シートへの送信を動的に表示または非表示にするルールを作成できます。"
+
+msgid "Process this feed if"
+msgstr "このフィードを処理する場合"
+
+msgid "of the following match:"
+msgstr "次の条件に一致:"
 
 msgid "Header Settings"
 msgstr "ヘッダー設定"
@@ -1940,6 +1969,9 @@ msgstr "テーマディレクトリの場所"
 msgid "Network Active Plugins"
 msgstr "ネットワークアクティブプラグイン"
 
+msgid "No plugins are network active."
+msgstr "ネットワークでアクティブなプラグインはありません。"
+
 msgid "Active Plugins"
 msgstr "アクティブプラグイン"
 
@@ -1948,6 +1980,9 @@ msgstr "アクティブなプラグインはありません。"
 
 msgid "Inactive Plugins"
 msgstr "非アクティブプラグイン"
+
+msgid "No inactive plugins found."
+msgstr "無効なプラグインが見つかりません。"
 
 msgid "Server"
 msgstr "サーバー"
@@ -2196,6 +2231,9 @@ msgstr ""
 "隣に表示されている接続ガイドのステップ 4 を参照してください。</strong><br> その後、"
 "接続を無効にして再認証し、Google Drive と Google Sheets の権限が有効になっているこ"
 "とを確認してください。</p>"
+
+msgid "Last connected with %s."
+msgstr "最後に %s と接続しました。"
 
 msgid "Connected Google Account"
 msgstr "接続されたGoogleアカウント"
@@ -2451,12 +2489,3 @@ msgid ""
 msgstr ""
 "現在 %s として接続されています。このアカウントをメモしておいてください。再びサイン"
 "インする必要があります。"
-
-msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-
-msgid "Send your Fluent Forms data to your Google Sheets."
-msgstr "Fluent Forms データを Google Sheets に送信します。"
-
-msgid "https://www.gsheetconnector.com/"
-msgstr "https://www.gsheetconnector.com/"

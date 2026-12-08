@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 class GSCFFF_Entries_Analytics
 {
-    const PERIODS = array('daily', 'weekly', 'monthly', 'last_month', 'yearly', 'custom');
+    const PERIODS = array('daily', 'weekly', 'monthly', 'last_month', 'last_30_days', 'yearly', 'custom');
 
     public function __construct()
     {
@@ -133,7 +133,7 @@ class GSCFFF_Entries_Analytics
             ORDER BY f.title ASC",
             OBJECT
         );
-        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $forms = array();
         foreach ((array) $rows as $row) {
             $forms[] = array(
@@ -149,7 +149,8 @@ class GSCFFF_Entries_Analytics
      * Submission counts bucketed for the selected period.
      *
      * daily = today (1 point); weekly = last 8 weeks; monthly = last 12 months;
-     * yearly = last 10 years; last_month / custom = per day (custom capped at 366 days).
+     * yearly = last 10 years; last_30_days / last_month / custom = per day
+     * (custom capped at 366 days).
      *
      * @return array{labels:array,values:array}
      */
@@ -172,36 +173,6 @@ class GSCFFF_Entries_Analytics
         $where = $this->where((int) $form_id);
         $today = current_time('Y-m-d');
 
-        if ('monthly' === $period || 'yearly' === $period) {
-            $is_year = 'yearly' === $period;
-            $format  = $is_year ? '%Y' : '%Y-%m';
-            $rows    = $wpdb->get_results(
-                "SELECT DATE_FORMAT(created_at, '{$format}') AS d, COUNT(*) AS c FROM {$table}
-                WHERE {$where} AND created_at >= DATE_SUB(CURDATE(), INTERVAL " . ($is_year ? '10 YEAR' : '13 MONTH') . ")
-                GROUP BY d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                OBJECT
-            );
-            $counts = array();
-            foreach ((array) $rows as $row) {
-                $counts[$row->d] = (int) $row->c;
-            }
-
-            if ($is_year) {
-                $year = (int) current_time('Y');
-                for ($i = 9; $i >= 0; $i--) {
-                    $labels[] = (string) ($year - $i);
-                    $values[] = isset($counts[(string) ($year - $i)]) ? $counts[(string) ($year - $i)] : 0;
-                }
-            } else {
-                for ($i = 11; $i >= 0; $i--) {
-                    $month    = gmdate('Y-m', strtotime("-{$i} months", strtotime(gmdate('Y-m-01', strtotime($today)))));
-                    $labels[] = mysql2date('M Y', $month . '-01');
-                    $values[] = isset($counts[$month]) ? $counts[$month] : 0;
-                }
-            }
-
-            return array('labels' => $labels, 'values' => $values);
-        }
 
         if ('daily' === $period) {
             return array(
@@ -211,7 +182,10 @@ class GSCFFF_Entries_Analytics
         }
 
         // Day-level range for the remaining periods.
-        if ('weekly' === $period) {
+        if ('last_30_days' === $period) {
+            $end   = $today;
+            $start = gmdate('Y-m-d', strtotime('-29 days', strtotime($end))); // 30 days including today.
+        } elseif ('weekly' === $period) {
             $end   = $today;
             $start = gmdate('Y-m-d', strtotime('-55 days', strtotime($end)));
         } elseif ('last_month' === $period) {
@@ -227,17 +201,29 @@ class GSCFFF_Entries_Analytics
                 $start = gmdate('Y-m-d', strtotime('-366 days', strtotime($end)));
             }
         }
+        // Cache key built from everything that affects the result.
+        $cache_key = 'gscfff_period_' . md5($table . '|' . $where . '|' . $start . '|' . $end);
+        $rows      = wp_cache_get($cache_key, 'gscfff');
 
-        $rows = $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT DATE(created_at) AS d, COUNT(*) AS c FROM {$table}
-                WHERE {$where} AND DATE(created_at) BETWEEN %s AND %s
-                GROUP BY d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $start,
-                $end
-            ),
-            OBJECT
-        );
+        if (false === $rows) {
+            // $table and $where come from $this->table() / $this->where(), which build them from $wpdb->prefix and (int) casts only; all user-supplied values go through prepare().
+            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+            $rows = $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT DATE(created_at) AS d, COUNT(*) AS c
+                     FROM {$table}
+                     WHERE {$where} AND created_at >= %s AND created_at < %s
+                     GROUP BY d",
+                    $start . ' 00:00:00',
+                    gmdate('Y-m-d', strtotime('+1 day', strtotime($end))) . ' 00:00:00'
+                ),
+                OBJECT
+            );
+            // phpcs:enable
+
+            wp_cache_set($cache_key, $rows, 'gscfff', 5 * MINUTE_IN_SECONDS);
+        }
+
         $counts = array();
         foreach ((array) $rows as $row) {
             $counts[$row->d] = (int) $row->c;
@@ -281,7 +267,7 @@ class GSCFFF_Entries_Analytics
         }
 
         $form_id   = isset($_POST['form_id']) ? absint($_POST['form_id']) : 0;
-        $period    = isset($_POST['period']) ? sanitize_key(wp_unslash($_POST['period'])) : 'monthly';
+        $period = isset($_POST['period']) ? sanitize_key(wp_unslash($_POST['period'])) : 'last_30_days';
         $date_from = isset($_POST['date_from']) ? sanitize_text_field(wp_unslash($_POST['date_from'])) : '';
         $date_to   = isset($_POST['date_to']) ? sanitize_text_field(wp_unslash($_POST['date_to'])) : '';
 
@@ -325,16 +311,17 @@ class GSCFFF_Entries_Analytics
         $status    = $this->gscfff_get_status_counts(0);
         $new_today = $this->gscfff_get_new_today_count(0);
         $forms     = $this->gscfff_get_forms_with_entries();
-        $series    = $this->gscfff_get_period_counts(0, 'monthly');
+        $series = $this->gscfff_get_period_counts(0, 'last_30_days');
         $base_url  = admin_url('admin.php?page=fluent_forms&route=entries');
 
         $periods = array(
-            'daily'      => __('Today', 'gsheetconnector-for-fluentform'),
-            'weekly'     => __('Weekly', 'gsheetconnector-for-fluentform'),
-            'monthly'    => __('Monthly', 'gsheetconnector-for-fluentform'),
-            'last_month' => __('Last Month', 'gsheetconnector-for-fluentform'),
-            'yearly'     => __('Yearly', 'gsheetconnector-for-fluentform'),
-            'custom'     => __('Date Wise', 'gsheetconnector-for-fluentform'),
+            'daily'        => __('Today', 'gsheetconnector-for-fluentform'),
+            'weekly'       => __('Weekly', 'gsheetconnector-for-fluentform'),
+            'monthly'      => __('Monthly', 'gsheetconnector-for-fluentform'),
+            'last_month'   => __('Last Month', 'gsheetconnector-for-fluentform'),
+            'last_30_days' => __('Last 30 Days', 'gsheetconnector-for-fluentform'),
+            'yearly'       => __('Yearly', 'gsheetconnector-for-fluentform'),
+            'custom'       => __('Date Wise', 'gsheetconnector-for-fluentform'),
         );
 
         $cards = array(
@@ -397,7 +384,7 @@ class GSCFFF_Entries_Analytics
                 <div class="gscfff-chart-grid mb-30">
                     <div class="gscfff-chart-card inner-wrap p-20">
                         <div class="d-flex justify-between align-center flex-wrap gap-10 mb-20">
-                            <div class="para-heading fw-600" id="gscfff-chart-line-title"><?php esc_html_e('Entries Over Time (Last 12 Months)', 'gsheetconnector-for-fluentform'); ?></div>
+                            <div class="para-heading fw-600" id="gscfff-chart-line-title"><?php esc_html_e('Entries Over Time (Last 30 Days)', 'gsheetconnector-for-fluentform'); ?></div>
                         </div>
                         <div class="gscfff-chart-canvas-wrap">
                             <canvas id="gscfff-entries-line-chart" height="110"></canvas>

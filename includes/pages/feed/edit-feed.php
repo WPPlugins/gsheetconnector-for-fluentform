@@ -237,7 +237,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                             <div class="col-6 res-top-20">
                                 <div class="form-group field-row mr-10">
                                     <label
-                                        for="edit-sheet-name"><?php echo esc_html(__('Sheet Name', 'gsheetconnector-for-fluentform')); ?>
+                                        for="edit-sheet-name"><?php echo esc_html(__('Google Spreadsheet name', 'gsheetconnector-for-fluentform')); ?>
                                         <span class="tooltip"
                                             data-tooltip="<?php echo esc_html(__("Enter the exact name of your Google Spreadsheet (as shown in Google Sheets).", "gsheetconnector-for-fluentform")); ?>"
                                             data-tooltip-pos="right" data-tooltip-length="medium">
@@ -251,7 +251,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                             <div class="col-6 res-top-20">
                                 <div class="form-group field-row mr-10">
                                     <label
-                                        for="edit-sheet-id"><?php echo esc_html(__('Sheet ID', 'gsheetconnector-for-fluentform')); ?>
+                                        for="edit-sheet-id"><?php echo esc_html(__('Google Spreadsheet ID', 'gsheetconnector-for-fluentform')); ?>
                                         <span class="tooltip"
                                             data-tooltip="<?php echo esc_html(__("Paste the Spreadsheet ID from your Google Sheet URL. (Example: ", "gsheetconnector-for-fluentform")); ?> https://docs.google.com/spreadsheets/d/**SPREADSHEET_ID**/edit)"
                                             data-tooltip-pos="right" data-tooltip-length="medium">
@@ -265,7 +265,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                             <div class="col-6 mt-20">
                                 <div class="form-group field-row mr-10">
                                     <label
-                                        for="edit-tab-name"><?php echo esc_html(__('Tab Name', 'gsheetconnector-for-fluentform')); ?>
+                                        for="edit-tab-name"><?php echo esc_html(__('Google Spreadsheet Tab Name', 'gsheetconnector-for-fluentform')); ?>
                                         <span class="tooltip"
                                             data-tooltip="<?php echo esc_html(__("Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google Spreadsheet.", "gsheetconnector-for-fluentform")); ?>"
                                             data-tooltip-pos="right" data-tooltip-length="medium">
@@ -279,7 +279,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                             <div class="col-6 mt-20">
                                 <div class="form-group field-row mr-10">
                                     <label
-                                        for="edit-tab-id"><?php echo esc_html(__('Tab ID', 'gsheetconnector-for-fluentform')); ?>
+                                        for="edit-tab-id"><?php echo esc_html(__('Google Spreadsheet Tab ID', 'gsheetconnector-for-fluentform')); ?>
                                         <span class="tooltip"
                                             data-tooltip="<?php echo esc_html(__("Get the Tab ID from your sheet URL after gid=.", "gsheetconnector-for-fluentform")); ?>"
                                             data-tooltip-pos="right" data-tooltip-length="medium">
@@ -428,7 +428,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                         <div class="row">
                                             <div class="col-4">
                                                 <div class="mr-10">
-                                                    <label><?php echo esc_html(__('Sheet Name', 'gsheetconnector-for-fluentform')); ?></label>
+                                                    <label><?php echo esc_html(__('Google Spreadsheet name', 'gsheetconnector-for-fluentform')); ?></label>
                                                     <select name="gscf-ff[gsc-fluentform-sheet-id]" class="auto-select-display w-100 mt-5" id="gsc-fluentform-sheet-id">
                                                         <option value="">
                                                             <?php echo esc_html(__('Select', 'gsheetconnector-for-fluentform')); ?>
@@ -443,7 +443,7 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                             <span class="loading-sign">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
                                             <i class="errorSelect errorSelectsheet"></i>
                                             <div class="col-4">
-                                                <label><?php echo esc_html(__('Sheet Tab Name', 'gsheetconnector-for-fluentform')); ?></label>
+                                                <label><?php echo esc_html(__('Google Spreadsheet Tab Name', 'gsheetconnector-for-fluentform')); ?></label>
                                                 <select name="gscf-ff[gs-sheet-tab-name]" class="auto-select-display w-100 mt-5" id="gscfff-sheet-tab-name">
                                                     <option value="">
                                                         <?php echo esc_html(__('Select', 'gsheetconnector-for-fluentform')); ?>
@@ -711,6 +711,76 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                         </div>
                                     </div>
                                 </div>
+                                <!-- conditional local start  -->
+                                <div class="card-gs misc-card shadow-box mt-40 p-30">
+                                    <div class="cd-faq-items">
+                                        <ul id="basics" class="cd-faq-group">
+                                            <li class="">
+                                                <div class="cd-faq-content" style="display: block">
+                                                    <div class="gs-demo-fields gs-third-block">
+                                                        <div class="misc-conditional-row">
+                                                            <div class="misc-options-wrapper">
+
+                                                                <div class="d-flex align-items-center justify-between">
+
+
+                                                                    <div class="heading mt-0 mb-0"> <?php echo esc_html(__('Conditional Logic',  'gsheetconnector-for-fluentform')); ?>
+                                                                        <span class="pro-ver"><?php esc_html_e('PRO',  'gsheetconnector-for-fluentform'); ?></span>
+                                                                    </div>
+                                                                    <label for="enable-conditional-logic" class="switch">
+                                                                        <input type="checkbox" class="gscfrmd-conditional-toggle" name="gscf-frmn[enable_conditional_logic]" id="enable-conditional-logic" value="1" checked disabled>
+                                                                        <span class="slider round button-toggle"></span>
+                                                                    </label>
+                                                                </div>
+                                                                <div class="gscfrmd-misc-conditional-inner" style="">
+                                                                    <p class="mb-30 mt-20"> <?php esc_html_e('The Enable Conditional Logic option in the field settings allows you to create rules to dynamically display or hide the submission to google sheet based on values.',  'gsheetconnector-for-fluentform'); ?></p>
+                                                                    <div> <?php esc_html_e('Process this feed if',  'gsheetconnector-for-fluentform'); ?>
+                                                                        <select name="gscf-frmn[enable_conditional_logic_type]" class="enableConditionalLogic conditional-logic" disabled>
+                                                                            <option value="all" selected="selected">
+                                                                                All</option>
+                                                                            <option value="any">
+                                                                                Any </option>
+                                                                        </select> <?php esc_html_e('of the following match:',  'gsheetconnector-for-fluentform'); ?>
+                                                                    </div>
+                                                                    <div class="conditional-logic-container mt-30">
+                                                                        <div class="conditional-logic-row d-flex flex-wrap gap-10 mb-10">
+                                                                            <select name="gscf-frmn[conditional][0][enable_conditional_logic_field_name]" class="enableConditionalLogic conditional-field" disabled>
+                                                                               
+                                                                            </select>
+                                                                            <select name="gscf-frmn[conditional][0][enable_conditional_logic_rule_select]" class="enableConditionalLogic conditional-operator" disabled>
+                                                                                <option value="is" selected="selected">
+                                                                                    is </option>
+                                                                                <option value="isnot">
+                                                                                    is not </option>
+                                                                                <option value="greaterthan">
+                                                                                    greater than </option>
+                                                                                <option value="lessthan">
+                                                                                    less than </option>
+                                                                                <option value="contains">
+                                                                                    contains </option>
+                                                                                <option value="starts_with">
+                                                                                    starts with </option>
+                                                                                <option value="ends_with">
+                                                                                    ends with </option>
+                                                                            </select>
+
+                                                                            <input type="text" name="gscf-frmn[conditional][0][enable_conditional_logic_rule_value]" value="" placeholder="Enter a value" class="enableConditionalLogic conditional-value" readonly>
+
+                                                                            <button type="button" class="add_field_choice circle-plus" title="Add rule" disabled>+</button>
+                                                                            <button type="button" class="remove_field_choice circle-minus" title="Remove rule" style="display: none;">−</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- conditional local end -->
                                 <div class="freez_order_sort form-fields-list gscfff-list-set shadow-box mt-40 p-30">
                                     <div id="header-settings-sheet-sorting" name="header-settings-sheet-sorting">
                                         <div class="heading mt-0"><?php echo esc_html(__('Header Settings', 'gsheetconnector-for-fluentform')); ?>
@@ -965,14 +1035,14 @@ $gscfff_tab_id = isset($gscfff_sheet_details['tab-id']) ? esc_attr($gscfff_sheet
                                                     <label><input type="radio" name="gscf-ff[schedule_type]" value="none" disabled> <?php esc_html_e('Not Scheduled', 'gsheetconnector-for-fluentform'); ?></label>
                                                 </div>
 
-                                                <div id="automatic-options" class="sub-section" style="">
+                                                <div class="sub-section">
                                                     <div class="sub-radio-group d-flex gap-20 mb-20 flex-wrap">
                                                         <label><input type="radio" name="gscf-ff[auto_option]" value="recurrence" checked="checked" checked disabled> <?php esc_html_e('Schedule Recurrence', 'gsheetconnector-for-fluentform'); ?></label>
                                                         <label><input type="radio" name="gscf-ff[auto_option]" value="weekly" disabled> <?php esc_html_e('Every week on…', 'gsheetconnector-for-fluentform'); ?></label>
                                                         <label><input type="radio" name="gscf-ff[auto_option]" value="once" disabled> <?php esc_html_e('One time run at…', 'gsheetconnector-for-fluentform'); ?></label>
                                                     </div>
 
-                                                    <div id="recurrence-options" class="form-group ">
+                                                    <div class="form-group ">
                                                         <label></label>
                                                         <select name="gscf-ff[recurrence_frequency]" disabled class="select-cron">
                                                             <option value="10min" selected="selected"><?php esc_html_e('Every Ten Minutes', 'gsheetconnector-for-fluentform'); ?></option>

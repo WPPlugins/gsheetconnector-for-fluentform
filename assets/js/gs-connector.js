@@ -9,6 +9,9 @@ jQuery(document).ready(function () {
    */
 
   jQuery(document).on("click", "#gscfff-save-code", function () {
+    // jQuery("#gscfff-save-code").prop("disabled");
+    var $btn = jQuery("#gscfff-save-code");
+    $btn.addClass("common-disable").prop("disabled", true);
     jQuery(".loading-sign").addClass("loading");
 
     var data = {

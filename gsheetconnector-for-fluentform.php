@@ -4,7 +4,7 @@
  * Plugin Name: GSheetConnector for FluentForm
  * Plugin URI: https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro
  * Description: Send your Fluent Forms data to your Google Sheets.
- * Version: 1.1.3
+ * Version: 1.1.4
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Author: GSheetConnector
@@ -76,8 +76,8 @@ if (is_plugin_active('gsheetconnector-for-fluentform-pro/gsheetconnector-for-flu
 
 // Declare some global constants
 
-define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.1.3');
-define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.1.3');
+define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.1.4');
+define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.1.4');
 define('GSCFFF_FLUENTFORM_CONNECTOR_ROOT', __DIR__);
 define('GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME', plugin_basename(__FILE__));
 define('GSCFFF_FLUENTFORM_CONNECTOR_PATH', plugin_dir_path(__FILE__));

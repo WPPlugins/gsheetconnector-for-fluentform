@@ -350,12 +350,18 @@ if ($gscfff_auth_method === '0') {
 					</div>
 					<div id="gscfff-inplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
 						<table>
-							<?php foreach ($gscfff_inactive_plugins as $gscfff_plugin_info) : ?>
+							<?php if (empty($gscfff_inactive_plugins)) : ?>
 								<tr>
-									<td><?php echo esc_html($gscfff_plugin_info['name']); ?></td>
-									<td class="fw-600 common-badge-table info-name-blue"><?php echo esc_html($gscfff_plugin_info['version']); ?></td>
+									<td><?php esc_html_e('No inactive plugins found.', 'gsheetconnector-for-fluentform'); ?></td>
 								</tr>
-							<?php endforeach; ?>
+							<?php else : ?>
+								<?php foreach ($gscfff_inactive_plugins as $gscfff_plugin_info) : ?>
+									<tr>
+										<td><?php echo esc_html($gscfff_plugin_info['name']); ?></td>
+										<td class="fw-600 common-badge-table info-name-blue"><?php echo esc_html($gscfff_plugin_info['version']); ?></td>
+									</tr>
+								<?php endforeach; ?>
+							<?php endif; ?>
 						</table>
 					</div>
 					<!-- ===== Server ===== -->

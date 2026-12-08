@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 18:38+0530\n"
-"PO-Revision-Date: 2026-10-31 18:51+0530\n"
+"POT-Creation-Date: 2026-11-19 11:08+0530\n"
+"PO-Revision-Date: 2026-11-19 12:07+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: zh_CN <noreply@poforge.com>\n"
 "Language: zh_CN\n"
@@ -11,13 +11,13 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
-msgid "No plugins are network active."
-msgstr "没有插件在网络上处于活动状态。"
+msgid "Last 30 Days"
+msgstr "过去30天"
 
-msgid "Last connected with %s."
-msgstr "最后与 %s 连接。"
+msgid "Google Spreadsheet name"
+msgstr "Google 表格名称"
 
 msgid "Fluent Forms - GSheetConnector"
 msgstr "Fluent Forms - GSheetConnector"
@@ -148,8 +148,8 @@ msgstr "所有表单 (%s)"
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-msgid "Entries Over Time (Last 12 Months)"
-msgstr "过去 12 个月的条目随时间变化"
+msgid "Entries Over Time (Last 30 Days)"
+msgstr "随时间变化的条目（过去 30 天）"
 
 msgid "Entries by Status"
 msgstr "按状态分类的条目"
@@ -722,6 +722,17 @@ msgstr ""
 "自动将 Easy Digital Downloads (EDD) 订单详情发送到 Google 表格。轻松跟踪数字产品销"
 "售，监控交易，并通过实时电子表格集成管理客户数据。"
 
+msgid "Jetform Google Sheet Connector"
+msgstr "Jetform Google Sheet Connector"
+
+msgid ""
+"Automatically send JetFormBuilder form submissions to Google Sheets. Sync form "
+"entries, manage submitted data, and organize your form responses with smooth "
+"Google Sheets integration."
+msgstr ""
+"自动将 JetFormBuilder 表单提交发送到 Google Sheets。同步表单条目，管理提交的数据，"
+"并通过顺畅的 Google Sheets 集成组织您的表单响应。"
+
 msgid "Installed & Active Plugins"
 msgstr "已安装和激活的插件"
 
@@ -849,28 +860,25 @@ msgstr "手动 Google Sheets 配置"
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "通过输入所需的表格信息连接您的 Google 表格。"
 
-msgid "Sheet Name"
-msgstr "表格名称"
-
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr "输入您的 Google 电子表格的确切名称（如 Google 表格中所示）。"
 
-msgid "Sheet ID"
-msgstr "表格 ID"
+msgid "Google Spreadsheet ID"
+msgstr "Google 电子表格 ID"
 
 msgid "Paste the Spreadsheet ID from your Google Sheet URL. (Example: "
 msgstr "粘贴您 Google 表格 URL 中的电子表格 ID。（示例："
 
-msgid "Tab Name"
-msgstr "标签名称"
+msgid "Google Spreadsheet Tab Name"
+msgstr "Google 电子表格选项卡名称"
 
 msgid ""
 "Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
 "Spreadsheet."
 msgstr "输入您 Google 电子表格底部的确切工作表标签名称（例如，Sheet1）。"
 
-msgid "Tab ID"
-msgstr "标签 ID"
+msgid "Google Spreadsheet Tab ID"
+msgstr "Google 电子表格选项卡 ID"
 
 msgid "Get the Tab ID from your sheet URL after gid=."
 msgstr "从您的工作表 URL 中获取 gid= 后的标签 ID。"
@@ -952,6 +960,9 @@ msgid ""
 "real time."
 msgstr "自动配置您的 Google Sheets，并开始实时同步表单提交。"
 
+msgid "Sheet Name"
+msgstr "表格名称"
+
 msgid "Select"
 msgstr "选择"
 
@@ -988,6 +999,23 @@ msgstr "选择所有字段"
 
 msgid "Edit label"
 msgstr "编辑标签"
+
+msgid "Conditional Logic"
+msgstr "条件逻辑"
+
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to create "
+"rules to dynamically display or hide the submission to google sheet based on "
+"values."
+msgstr ""
+"字段设置中的启用条件逻辑选项允许您创建规则，根据值动态显示或隐藏提交到 Google 表"
+"格。"
+
+msgid "Process this feed if"
+msgstr "如果处理此数据源"
+
+msgid "of the following match:"
+msgstr "以下匹配："
 
 msgid "Header Settings"
 msgstr "标题设置"
@@ -1859,6 +1887,9 @@ msgstr "主题目录位置"
 msgid "Network Active Plugins"
 msgstr "网络激活的插件"
 
+msgid "No plugins are network active."
+msgstr "没有插件在网络上处于活动状态。"
+
 msgid "Active Plugins"
 msgstr "活动插件"
 
@@ -1867,6 +1898,9 @@ msgstr "未激活任何插件"
 
 msgid "Inactive Plugins"
 msgstr "未激活的插件"
+
+msgid "No inactive plugins found."
+msgstr "未找到非活动插件。"
 
 msgid "Server"
 msgstr "服务器"
@@ -2113,6 +2147,9 @@ msgstr ""
 "请参考旁边显示的连接指南中的第 4 步。</strong><br> 然后，停用连接并重新授权，确保"
 "启用 Google Drive 和 Google Sheets 的权限。</p>"
 
+msgid "Last connected with %s."
+msgstr "最后与 %s 连接。"
+
 msgid "Connected Google Account"
 msgstr "已连接的 Google 帐户"
 
@@ -2342,12 +2379,3 @@ msgid ""
 "Currently connected as %s. Note this account, you will need to sign in with it "
 "again."
 msgstr "当前连接为 %s。请记下该账户，您需要再次使用它登录。"
-
-msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-
-msgid "Send your Fluent Forms data to your Google Sheets."
-msgstr "将您的 Fluent Forms 数据发送到您的 Google Sheets。"
-
-msgid "https://www.gsheetconnector.com/"
-msgstr "https://www.gsheetconnector.com/"

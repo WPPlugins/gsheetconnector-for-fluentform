@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 18:38+0530\n"
-"PO-Revision-Date: 2026-10-31 18:41+0530\n"
+"POT-Creation-Date: 2026-11-19 11:08+0530\n"
+"PO-Revision-Date: 2026-11-19 12:10+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: es_ES <noreply@poforge.com>\n"
 "Language: es_ES\n"
@@ -11,13 +11,13 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
-msgid "No plugins are network active."
-msgstr "No hay plugins activos en la red."
+msgid "Last 30 Days"
+msgstr "Últimos 30 días"
 
-msgid "Last connected with %s."
-msgstr "Última conexión con %s."
+msgid "Google Spreadsheet name"
+msgstr "Nombre de la hoja de cálculo de Google"
 
 msgid "Fluent Forms - GSheetConnector"
 msgstr "Fluent Forms - GSheetConnector"
@@ -156,8 +156,8 @@ msgstr "Todos los formularios (%s)"
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-msgid "Entries Over Time (Last 12 Months)"
-msgstr "Entradas a lo largo del tiempo (últimos 12 meses)"
+msgid "Entries Over Time (Last 30 Days)"
+msgstr "Entradas a lo largo del tiempo (últimos 30 días)"
 
 msgid "Entries by Status"
 msgstr "Entradas por estado"
@@ -779,6 +779,19 @@ msgstr ""
 "monitorea transacciones y gestiona datos de clientes sin esfuerzo con integración "
 "de hojas de cálculo en tiempo real."
 
+msgid "Jetform Google Sheet Connector"
+msgstr "Conector de Google Sheet de Jetform"
+
+msgid ""
+"Automatically send JetFormBuilder form submissions to Google Sheets. Sync form "
+"entries, manage submitted data, and organize your form responses with smooth "
+"Google Sheets integration."
+msgstr ""
+"Envía automáticamente las presentaciones de formularios de JetFormBuilder a "
+"Google Sheets. Sincroniza las entradas de formularios, gestiona los datos "
+"enviados y organiza tus respuestas de formularios con una integración fluida de "
+"Google Sheets."
+
 msgid "Installed & Active Plugins"
 msgstr "Plugins Instalados y Activos"
 
@@ -912,22 +925,19 @@ msgstr "Configuración manual de Google Sheets"
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "Conecta tu Google Sheet ingresando la información requerida de la hoja."
 
-msgid "Sheet Name"
-msgstr "Nombre de la Hoja"
-
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr ""
 "Introduce el nombre exacto de tu hoja de cálculo de Google (como se muestra en "
 "Google Sheets)."
 
-msgid "Sheet ID"
-msgstr "ID de la Hoja"
+msgid "Google Spreadsheet ID"
+msgstr "ID de la hoja de cálculo de Google"
 
 msgid "Paste the Spreadsheet ID from your Google Sheet URL. (Example: "
 msgstr "Pega el ID de la hoja de cálculo de tu URL de Google Sheet. (Ejemplo: "
 
-msgid "Tab Name"
-msgstr "Nombre de la Pestaña"
+msgid "Google Spreadsheet Tab Name"
+msgstr "Nombre de la pestaña de la hoja de cálculo de Google"
 
 msgid ""
 "Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
@@ -936,8 +946,8 @@ msgstr ""
 "Introduce el nombre exacto de la pestaña de la hoja (por ejemplo, Hoja1) desde la "
 "parte inferior de tu hoja de cálculo de Google."
 
-msgid "Tab ID"
-msgstr "ID de la Pestaña"
+msgid "Google Spreadsheet Tab ID"
+msgstr "ID de la pestaña de la hoja de cálculo de Google"
 
 msgid "Get the Tab ID from your sheet URL after gid=."
 msgstr "Obtén el ID de la pestaña de la URL de tu hoja después de gid=."
@@ -1021,6 +1031,9 @@ msgstr ""
 "Configure automáticamente sus Google Sheets y comience a sincronizar los envíos "
 "de formularios en tiempo real."
 
+msgid "Sheet Name"
+msgstr "Nombre de la Hoja"
+
 msgid "Select"
 msgstr "Seleccionar"
 
@@ -1059,6 +1072,24 @@ msgstr "Seleccionar Todos los Campos"
 
 msgid "Edit label"
 msgstr "Editar etiqueta"
+
+msgid "Conditional Logic"
+msgstr "Lógica condicional"
+
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to create "
+"rules to dynamically display or hide the submission to google sheet based on "
+"values."
+msgstr ""
+"La opción Habilitar lógica condicional en la configuración del campo te permite "
+"crear reglas para mostrar u ocultar dinámicamente el envío a Google Sheets según "
+"los valores."
+
+msgid "Process this feed if"
+msgstr "Procesar este feed si"
+
+msgid "of the following match:"
+msgstr "de la siguiente coincidencia:"
 
 msgid "Header Settings"
 msgstr "Configuración del encabezado"
@@ -1989,6 +2020,9 @@ msgstr "Ubicación del directorio del tema"
 msgid "Network Active Plugins"
 msgstr "Plugins activos en la red"
 
+msgid "No plugins are network active."
+msgstr "No hay plugins activos en la red."
+
 msgid "Active Plugins"
 msgstr "Plugins activos"
 
@@ -1997,6 +2031,9 @@ msgstr "No hay plugins activados."
 
 msgid "Inactive Plugins"
 msgstr "Plugins Inactivos"
+
+msgid "No inactive plugins found."
+msgstr "No se encontraron plugins inactivos."
 
 msgid "Server"
 msgstr "Servidor"
@@ -2251,6 +2288,9 @@ msgstr ""
 "dark\"><strong>Consulta el Paso 4 en la Guía de Conexión que se muestra junto a "
 "esto.</strong><br> Luego, desactiva la conexión y vuelve a autorizarla, "
 "asegurándote de que se habiliten los permisos de Google Drive y Google Sheets.</p>"
+
+msgid "Last connected with %s."
+msgstr "Última conexión con %s."
 
 msgid "Connected Google Account"
 msgstr "Cuenta de Google conectada"
@@ -2515,12 +2555,3 @@ msgid ""
 msgstr ""
 "Actualmente conectado como %s. Toma nota de esta cuenta, necesitarás iniciar "
 "sesión con ella de nuevo."
-
-msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-
-msgid "Send your Fluent Forms data to your Google Sheets."
-msgstr "Envía tus datos de Fluent Forms a tus Google Sheets."
-
-msgid "https://www.gsheetconnector.com/"
-msgstr "https://www.gsheetconnector.com/"

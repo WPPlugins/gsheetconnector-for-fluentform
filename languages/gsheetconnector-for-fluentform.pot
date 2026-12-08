@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
-"POT-Creation-Date: 2026-10-31 18:38+0530\n"
+"POT-Creation-Date: 2026-11-19 11:08+0530\n"
 "PO-Revision-Date: 2026-02-26 18:15+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: gsheetconnector-for-fluentform.php\n"
@@ -83,22 +83,22 @@ msgid ""
 msgstr ""
 
 #: includes/class-gsc-error-logs.php:232
-#: includes/pages/gs-fluentform-system-info.php:831
+#: includes/pages/gs-fluentform-system-info.php:837
 msgid "Clear Logs"
 msgstr ""
 
 #: includes/class-gsc-error-logs.php:240
-#: includes/pages/gs-fluentform-system-info.php:834
+#: includes/pages/gs-fluentform-system-info.php:840
 msgid "Download CSV"
 msgstr ""
 
 #: includes/class-gsc-error-logs.php:242
-#: includes/pages/gs-fluentform-system-info.php:837
+#: includes/pages/gs-fluentform-system-info.php:843
 msgid "Copy Logs"
 msgstr ""
 
 #: includes/class-gsc-error-logs.php:254
-#: includes/pages/gs-fluentform-system-info.php:856
+#: includes/pages/gs-fluentform-system-info.php:862
 msgid "Date"
 msgstr ""
 
@@ -111,7 +111,7 @@ msgid "Code"
 msgstr ""
 
 #: includes/class-gsc-error-logs.php:257
-#: includes/pages/gs-fluentform-system-info.php:858
+#: includes/pages/gs-fluentform-system-info.php:864
 msgid "Message"
 msgstr ""
 
@@ -130,7 +130,7 @@ msgid "Showing the %s most recent entries. Clear the logs to start fresh."
 msgstr ""
 
 #: includes/class-gsc-error-logs.php:435
-#: includes/class-gscfff-entries-analytics.php:280
+#: includes/class-gscfff-entries-analytics.php:284
 #: includes/class-gscfff-privacy-notices.php:197
 #: includes/class-gscfff-privacy-notices.php:234
 #: includes/pages/feed/gs-feed-service.php:285
@@ -138,93 +138,97 @@ msgstr ""
 msgid "Permission denied."
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:312
+#: includes/class-gscfff-entries-analytics.php:316
 msgid "Entries"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:313
-#: includes/class-gscfff-entries-analytics.php:343
+#: includes/class-gscfff-entries-analytics.php:317
+#: includes/class-gscfff-entries-analytics.php:348
 msgid "Read"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:314
-#: includes/class-gscfff-entries-analytics.php:342
+#: includes/class-gscfff-entries-analytics.php:318
+#: includes/class-gscfff-entries-analytics.php:347
 msgid "Unread"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:315
+#: includes/class-gscfff-entries-analytics.php:319
 msgid "Total"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:332
+#: includes/class-gscfff-entries-analytics.php:336
 msgid "Today"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:333
+#: includes/class-gscfff-entries-analytics.php:337
 msgid "Weekly"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:334
-#: includes/pages/feed/edit-feed.php:983
+#: includes/class-gscfff-entries-analytics.php:338
+#: includes/pages/feed/edit-feed.php:1055
 msgid "Monthly"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:335
+#: includes/class-gscfff-entries-analytics.php:339
 msgid "Last Month"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:336
-msgid "Yearly"
-msgstr ""
-
-#: includes/class-gscfff-entries-analytics.php:337
-msgid "Date Wise"
+#: includes/class-gscfff-entries-analytics.php:340
+msgid "Last 30 Days"
 msgstr ""
 
 #: includes/class-gscfff-entries-analytics.php:341
+msgid "Yearly"
+msgstr ""
+
+#: includes/class-gscfff-entries-analytics.php:342
+msgid "Date Wise"
+msgstr ""
+
+#: includes/class-gscfff-entries-analytics.php:346
 msgid "Total Entries"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:344
+#: includes/class-gscfff-entries-analytics.php:349
 msgid "New Today"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:350
+#: includes/class-gscfff-entries-analytics.php:355
 msgid "Entries Dashboard"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:352
+#: includes/class-gscfff-entries-analytics.php:357
 msgid ""
 "Track how your Fluent Forms submissions are coming in and which ones still "
 "need attention."
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:355
+#: includes/class-gscfff-entries-analytics.php:360
 #: includes/pages/dashboard.php:396
 msgid "Form"
 msgstr ""
 
 #. translators: %s: total entry count across every form.
-#: includes/class-gscfff-entries-analytics.php:360
+#: includes/class-gscfff-entries-analytics.php:365
 #, php-format
 msgid "All Forms (%s)"
 msgstr ""
 
 #. translators: 1: form title, 2: entry count.
-#: includes/class-gscfff-entries-analytics.php:367
+#: includes/class-gscfff-entries-analytics.php:372
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:400
-msgid "Entries Over Time (Last 12 Months)"
+#: includes/class-gscfff-entries-analytics.php:405
+msgid "Entries Over Time (Last 30 Days)"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:410
+#: includes/class-gscfff-entries-analytics.php:415
 msgid "Entries by Status"
 msgstr ""
 
-#: includes/class-gscfff-entries-analytics.php:425
+#: includes/class-gscfff-entries-analytics.php:430
 msgid "View All Entries"
 msgstr ""
 
@@ -787,15 +791,16 @@ msgstr ""
 #: includes/pages/extensions/extensions.php:327
 #: includes/pages/extensions/extensions.php:405
 #: includes/pages/extensions/extensions.php:424
+#: includes/pages/extensions/extensions.php:443
 msgid "Install"
 msgstr ""
 
 #: includes/pages/extensions/extensions.php:186
 #: includes/pages/extensions/extensions.php:290
 #: includes/pages/extensions/extensions.php:309
-#: includes/pages/extensions/extensions.php:579
-#: includes/pages/extensions/extensions.php:744
-#: includes/pages/extensions/extensions.php:886
+#: includes/pages/extensions/extensions.php:596
+#: includes/pages/extensions/extensions.php:761
+#: includes/pages/extensions/extensions.php:903
 msgid "Free"
 msgstr ""
 
@@ -819,9 +824,10 @@ msgstr ""
 #: includes/pages/extensions/extensions.php:387
 #: includes/pages/extensions/extensions.php:406
 #: includes/pages/extensions/extensions.php:425
+#: includes/pages/extensions/extensions.php:444
 #: includes/pages/feed/edit-feed.php:425 includes/pages/feed/edit-feed.php:532
-#: includes/pages/feed/edit-feed.php:717 includes/pages/feed/edit-feed.php:901
-#: includes/pages/feed/edit-feed.php:954
+#: includes/pages/feed/edit-feed.php:728 includes/pages/feed/edit-feed.php:789
+#: includes/pages/feed/edit-feed.php:973 includes/pages/feed/edit-feed.php:1026
 msgid "PRO"
 msgstr ""
 
@@ -955,95 +961,106 @@ msgid ""
 "customer data effortlessly with real-time spreadsheet integration."
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:439
+#: includes/pages/extensions/extensions.php:437
+msgid "Jetform Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:440
+msgid ""
+"Automatically send JetFormBuilder form submissions to Google Sheets. Sync "
+"form entries, manage submitted data, and organize your form responses with "
+"smooth Google Sheets integration."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:456
 msgid "Installed & Active Plugins"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:441
+#: includes/pages/extensions/extensions.php:458
 msgid ""
 "View and manage all currently installed and active connectors on your site. "
 "You can activate, deactivate, or upgrade plugins from here."
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:526
-#: includes/pages/extensions/extensions.php:694
-#: includes/pages/extensions/extensions.php:740
-#: includes/pages/extensions/extensions.php:888
+#: includes/pages/extensions/extensions.php:543
+#: includes/pages/extensions/extensions.php:711
+#: includes/pages/extensions/extensions.php:757
+#: includes/pages/extensions/extensions.php:905
 msgid "Pro"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:546
-#: includes/pages/extensions/extensions.php:600
-#: includes/pages/extensions/extensions.php:708
-#: includes/pages/extensions/extensions.php:763
-#: includes/pages/extensions/extensions.php:909
+#: includes/pages/extensions/extensions.php:563
+#: includes/pages/extensions/extensions.php:617
+#: includes/pages/extensions/extensions.php:725
+#: includes/pages/extensions/extensions.php:780
+#: includes/pages/extensions/extensions.php:926
 msgid "View Docs"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:553
-#: includes/pages/extensions/extensions.php:609
-#: includes/pages/extensions/extensions.php:945
+#: includes/pages/extensions/extensions.php:570
+#: includes/pages/extensions/extensions.php:626
+#: includes/pages/extensions/extensions.php:962
 #: includes/pages/integration/class-fluentform-integration-settings.php:210
 #: includes/pages/integration/class-fluentform-integration-settings.php:669
 msgid "Deactivate"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:633
+#: includes/pages/extensions/extensions.php:650
 msgid "Recommended Plugins"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:636
+#: includes/pages/extensions/extensions.php:653
 msgid ""
 "Discover recommended plugins that enhance your workflow and help you get "
 "more value from your Google Sheets integration."
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:718
-#: includes/pages/extensions/extensions.php:769
-#: includes/pages/extensions/extensions.php:778
+#: includes/pages/extensions/extensions.php:735
+#: includes/pages/extensions/extensions.php:786
 #: includes/pages/extensions/extensions.php:795
+#: includes/pages/extensions/extensions.php:812
 msgid "Activate"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:813
+#: includes/pages/extensions/extensions.php:830
 msgid "Explore More Plugins"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:815
+#: includes/pages/extensions/extensions.php:832
 msgid ""
 "Discover the right connector for your workflow and automate data syncing."
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:821
+#: includes/pages/extensions/extensions.php:838
 msgid "All"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:822
+#: includes/pages/extensions/extensions.php:839
 msgid "Forms"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:823
+#: includes/pages/extensions/extensions.php:840
 msgid "Page Builders"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:824
+#: includes/pages/extensions/extensions.php:841
 msgid "eCommerce"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:915
+#: includes/pages/extensions/extensions.php:932
 msgid "View Demo"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:937
+#: includes/pages/extensions/extensions.php:954
 msgid "Deactivate plugin"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:938
+#: includes/pages/extensions/extensions.php:955
 msgid " Are you sure you want to deactivate this plugin?"
 msgstr ""
 
-#: includes/pages/extensions/extensions.php:942
-#: includes/pages/extensions/extensions.php:964
+#: includes/pages/extensions/extensions.php:959
+#: includes/pages/extensions/extensions.php:981
 #: includes/pages/feed/gs-fluentform-feed.php:460
 #: includes/pages/gs-fluentform-general-setting.php:82
 #: includes/pages/integration/class-fluentform-integration-settings.php:666
@@ -1148,8 +1165,8 @@ msgstr ""
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:240 includes/pages/feed/edit-feed.php:431
-msgid "Sheet Name"
+#: includes/pages/feed/edit-feed.php:240
+msgid "Google Spreadsheet name"
 msgstr ""
 
 #: includes/pages/feed/edit-feed.php:242
@@ -1158,7 +1175,7 @@ msgid ""
 msgstr ""
 
 #: includes/pages/feed/edit-feed.php:254
-msgid "Sheet ID"
+msgid "Google Spreadsheet ID"
 msgstr ""
 
 #: includes/pages/feed/edit-feed.php:256
@@ -1166,7 +1183,7 @@ msgid "Paste the Spreadsheet ID from your Google Sheet URL. (Example: "
 msgstr ""
 
 #: includes/pages/feed/edit-feed.php:268
-msgid "Tab Name"
+msgid "Google Spreadsheet Tab Name"
 msgstr ""
 
 #: includes/pages/feed/edit-feed.php:270
@@ -1176,7 +1193,7 @@ msgid ""
 msgstr ""
 
 #: includes/pages/feed/edit-feed.php:282
-msgid "Tab ID"
+msgid "Google Spreadsheet Tab ID"
 msgstr ""
 
 #: includes/pages/feed/edit-feed.php:284
@@ -1289,6 +1306,10 @@ msgid ""
 "submissions in real time."
 msgstr ""
 
+#: includes/pages/feed/edit-feed.php:431
+msgid "Sheet Name"
+msgstr ""
+
 #: includes/pages/feed/edit-feed.php:434 includes/pages/feed/edit-feed.php:449
 msgid "Select"
 msgstr ""
@@ -1339,217 +1360,236 @@ msgstr ""
 msgid "Edit label"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:716
+#: includes/pages/feed/edit-feed.php:727
+msgid "Conditional Logic"
+msgstr ""
+
+#: includes/pages/feed/edit-feed.php:736
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to "
+"create rules to dynamically display or hide the submission to google sheet "
+"based on values."
+msgstr ""
+
+#: includes/pages/feed/edit-feed.php:737
+msgid "Process this feed if"
+msgstr ""
+
+#: includes/pages/feed/edit-feed.php:743
+msgid "of the following match:"
+msgstr ""
+
+#: includes/pages/feed/edit-feed.php:788
 msgid "Header Settings"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:719
+#: includes/pages/feed/edit-feed.php:791
 msgid ""
 "Customize the appearance and behavior of your sheet headers and rows for "
 "better readability and organization."
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:724
+#: includes/pages/feed/edit-feed.php:796
 msgid "Header Behavior"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:727
+#: includes/pages/feed/edit-feed.php:799
 msgid "Freeze Header"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:737
+#: includes/pages/feed/edit-feed.php:809
 msgid "Freeze Column"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:748
+#: includes/pages/feed/edit-feed.php:820
 msgid "Sheet Sorting"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:760
+#: includes/pages/feed/edit-feed.php:832
 msgid "Sort Column"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:766
+#: includes/pages/feed/edit-feed.php:838
 msgid "Sort Order"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:768
+#: includes/pages/feed/edit-feed.php:840
 msgid "Ascending"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:769
+#: includes/pages/feed/edit-feed.php:841
 msgid "Descending"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:775
+#: includes/pages/feed/edit-feed.php:847
 msgid "Header Style"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:780
+#: includes/pages/feed/edit-feed.php:852
 msgid "Header Appearance"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:793 includes/pages/feed/edit-feed.php:850
+#: includes/pages/feed/edit-feed.php:865 includes/pages/feed/edit-feed.php:922
 msgid "Font Style"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:796 includes/pages/feed/edit-feed.php:853
+#: includes/pages/feed/edit-feed.php:868 includes/pages/feed/edit-feed.php:925
 msgid "Normal"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:798 includes/pages/feed/edit-feed.php:855
+#: includes/pages/feed/edit-feed.php:870 includes/pages/feed/edit-feed.php:927
 msgid "Italic"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:799 includes/pages/feed/edit-feed.php:856
+#: includes/pages/feed/edit-feed.php:871 includes/pages/feed/edit-feed.php:928
 msgid "Bold"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:805 includes/pages/feed/edit-feed.php:862
+#: includes/pages/feed/edit-feed.php:877 includes/pages/feed/edit-feed.php:934
 msgid "Font Size"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:811 includes/pages/feed/edit-feed.php:868
+#: includes/pages/feed/edit-feed.php:883 includes/pages/feed/edit-feed.php:940
 msgid "Font Color"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:820
+#: includes/pages/feed/edit-feed.php:892
 msgid "Header Background"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:831
+#: includes/pages/feed/edit-feed.php:903
 msgid "Row Style"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:838
+#: includes/pages/feed/edit-feed.php:910
 msgid "Row Appearance"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:876
+#: includes/pages/feed/edit-feed.php:948
 msgid "Odd Row Color"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:884
+#: includes/pages/feed/edit-feed.php:956
 msgid "Even Row Color"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:901
+#: includes/pages/feed/edit-feed.php:973
 msgid "Google Sheets Data Sync"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:910
+#: includes/pages/feed/edit-feed.php:982
 msgid ""
 "Easily sync past form submissions to your connected Google Sheet. Choose a "
 "date range and ensure your spreadsheet stays complete and up to date."
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:916
+#: includes/pages/feed/edit-feed.php:988
 msgid "Sync All Submissions"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:920
+#: includes/pages/feed/edit-feed.php:992
 msgid "Sync by Date Range"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:925
+#: includes/pages/feed/edit-feed.php:997
 msgid "From Date"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:930
+#: includes/pages/feed/edit-feed.php:1002
 msgid "To Date"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:936
+#: includes/pages/feed/edit-feed.php:1008
 msgid "Sync Entries"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:945
+#: includes/pages/feed/edit-feed.php:1017
 msgid "Close"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:954
+#: includes/pages/feed/edit-feed.php:1026
 msgid "Cron Schedule"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:960
+#: includes/pages/feed/edit-feed.php:1032
 msgid ""
 "Enable automatic background sync to insert any entries that failed to reach "
 "your connected Google Sheet, without clicking Sync manually."
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:964
+#: includes/pages/feed/edit-feed.php:1036
 msgid "Automatic Scheduling"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:965
+#: includes/pages/feed/edit-feed.php:1037
 msgid "Not Scheduled"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:970
+#: includes/pages/feed/edit-feed.php:1042
 msgid "Schedule Recurrence"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:971
+#: includes/pages/feed/edit-feed.php:1043
 msgid "Every week on…"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:972
+#: includes/pages/feed/edit-feed.php:1044
 msgid "One time run at…"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:978
+#: includes/pages/feed/edit-feed.php:1050
 msgid "Every Ten Minutes"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:979
+#: includes/pages/feed/edit-feed.php:1051
 msgid "Every Thirty Minutes"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:980
+#: includes/pages/feed/edit-feed.php:1052
 msgid "Once Daily"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:981
+#: includes/pages/feed/edit-feed.php:1053
 msgid "Twice Daily"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:982
+#: includes/pages/feed/edit-feed.php:1054
 msgid "Every Fifteen Days"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:989
+#: includes/pages/feed/edit-feed.php:1061
 msgid "Sunday"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:990
+#: includes/pages/feed/edit-feed.php:1062
 msgid "Monday"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:991
+#: includes/pages/feed/edit-feed.php:1063
 msgid "Tuesday"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:992
+#: includes/pages/feed/edit-feed.php:1064
 msgid "Wednesday"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:993
+#: includes/pages/feed/edit-feed.php:1065
 msgid "Thursday"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:994
+#: includes/pages/feed/edit-feed.php:1066
 msgid "Friday"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:995
+#: includes/pages/feed/edit-feed.php:1067
 msgid "Saturday"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:1002
+#: includes/pages/feed/edit-feed.php:1074
 msgid "Pick Date"
 msgstr ""
 
-#: includes/pages/feed/edit-feed.php:1006
+#: includes/pages/feed/edit-feed.php:1078
 msgid "Pick Time"
 msgstr ""
 
@@ -2344,7 +2384,6 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#. Plugin Name of the plugin/theme
 #: includes/pages/gs-fluentform-system-info.php:46
 msgid "GSheetConnector for FluentForm"
 msgstr ""
@@ -2367,7 +2406,6 @@ msgstr ""
 msgid "Copy System Info"
 msgstr ""
 
-#. Author of the plugin/theme
 #: includes/pages/gs-fluentform-system-info.php:84
 #: includes/pages/gscfff-free-global-notices.php:186
 #: includes/pages/gscfff-free-global-notices.php:226
@@ -2444,9 +2482,9 @@ msgstr ""
 #: includes/pages/gs-fluentform-system-info.php:164
 #: includes/pages/gs-fluentform-system-info.php:168
 #: includes/pages/gs-fluentform-system-info.php:192
-#: includes/pages/gs-fluentform-system-info.php:420
-#: includes/pages/gs-fluentform-system-info.php:424
-#: includes/pages/gs-fluentform-system-info.php:428
+#: includes/pages/gs-fluentform-system-info.php:426
+#: includes/pages/gs-fluentform-system-info.php:430
+#: includes/pages/gs-fluentform-system-info.php:434
 msgid "Yes"
 msgstr ""
 
@@ -2455,9 +2493,9 @@ msgstr ""
 #: includes/pages/gs-fluentform-system-info.php:164
 #: includes/pages/gs-fluentform-system-info.php:168
 #: includes/pages/gs-fluentform-system-info.php:192
-#: includes/pages/gs-fluentform-system-info.php:420
-#: includes/pages/gs-fluentform-system-info.php:424
-#: includes/pages/gs-fluentform-system-info.php:428
+#: includes/pages/gs-fluentform-system-info.php:426
+#: includes/pages/gs-fluentform-system-info.php:430
+#: includes/pages/gs-fluentform-system-info.php:434
 msgid "No"
 msgstr ""
 
@@ -2525,217 +2563,221 @@ msgstr ""
 msgid "Inactive Plugins"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:364
+#: includes/pages/gs-fluentform-system-info.php:355
+msgid "No inactive plugins found."
+msgstr ""
+
+#: includes/pages/gs-fluentform-system-info.php:370
 msgid "Server"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:369
+#: includes/pages/gs-fluentform-system-info.php:375
 msgid ""
 "The options shown below relate to your server setup. If changes are "
 "required, you may need your web host's assistance."
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:372
+#: includes/pages/gs-fluentform-system-info.php:378
 msgid "Server Architecture"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:376
+#: includes/pages/gs-fluentform-system-info.php:382
 msgid "Web Server"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:380
+#: includes/pages/gs-fluentform-system-info.php:386
 msgid "PHP Version"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:384
+#: includes/pages/gs-fluentform-system-info.php:390
 msgid "PHP SAPI"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:388
+#: includes/pages/gs-fluentform-system-info.php:394
 msgid "PHP Max Input Variables"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:392
+#: includes/pages/gs-fluentform-system-info.php:398
 msgid "PHP Time Limit"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:396
+#: includes/pages/gs-fluentform-system-info.php:402
 msgid "PHP Memory Limit"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:400
+#: includes/pages/gs-fluentform-system-info.php:406
 msgid "Max Input Time"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:404
+#: includes/pages/gs-fluentform-system-info.php:410
 msgid "Upload Max Filesize"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:408
+#: includes/pages/gs-fluentform-system-info.php:414
 msgid "PHP Post Max Size"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:412
+#: includes/pages/gs-fluentform-system-info.php:418
 msgid "cURL Version"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:419
+#: includes/pages/gs-fluentform-system-info.php:425
 msgid "Is SUHOSIN Installed?"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:423
+#: includes/pages/gs-fluentform-system-info.php:429
 msgid "Is the Imagick Library Available?"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:427
+#: includes/pages/gs-fluentform-system-info.php:433
 msgid "Are Pretty Permalinks Supported?"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:442
+#: includes/pages/gs-fluentform-system-info.php:448
 msgid ".htaccess Rules"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:446
+#: includes/pages/gs-fluentform-system-info.php:452
 msgid "Current Time"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:450
+#: includes/pages/gs-fluentform-system-info.php:456
 msgid "Current UTC Time"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:454
+#: includes/pages/gs-fluentform-system-info.php:460
 msgid "Current Server Time"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:472
+#: includes/pages/gs-fluentform-system-info.php:478
 msgid "Database"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:488
+#: includes/pages/gs-fluentform-system-info.php:494
 msgid "Extension"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:492
+#: includes/pages/gs-fluentform-system-info.php:498
 msgid "Server Version"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:496
+#: includes/pages/gs-fluentform-system-info.php:502
 msgid "Client Version"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:500
+#: includes/pages/gs-fluentform-system-info.php:506
 msgid "Database Username"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:504
+#: includes/pages/gs-fluentform-system-info.php:510
 msgid "Database Host"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:508
+#: includes/pages/gs-fluentform-system-info.php:514
 msgid "Database Name"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:512
+#: includes/pages/gs-fluentform-system-info.php:518
 msgid "Table Prefix"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:516
+#: includes/pages/gs-fluentform-system-info.php:522
 msgid "Database Charset"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:520
+#: includes/pages/gs-fluentform-system-info.php:526
 msgid "Database Collation"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:524
+#: includes/pages/gs-fluentform-system-info.php:530
 msgid "Max Allowed Packet Size"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:528
+#: includes/pages/gs-fluentform-system-info.php:534
 msgid "Max Connections Number"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:537
+#: includes/pages/gs-fluentform-system-info.php:543
 msgid "WordPress Constants"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:621
+#: includes/pages/gs-fluentform-system-info.php:627
 msgid "Filesystem Permission"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:626
+#: includes/pages/gs-fluentform-system-info.php:632
 msgid ""
 "Shows whether WordPress is able to write to the directories it needs access "
 "to."
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:645
-#: includes/pages/gs-fluentform-system-info.php:692
+#: includes/pages/gs-fluentform-system-info.php:651
+#: includes/pages/gs-fluentform-system-info.php:698
 msgid "The main WordPress directory"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:649
-#: includes/pages/gs-fluentform-system-info.php:708
+#: includes/pages/gs-fluentform-system-info.php:655
+#: includes/pages/gs-fluentform-system-info.php:714
 msgid "The wp-content directory"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:653
-#: includes/pages/gs-fluentform-system-info.php:724
+#: includes/pages/gs-fluentform-system-info.php:659
+#: includes/pages/gs-fluentform-system-info.php:730
 msgid "The uploads directory"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:657
-#: includes/pages/gs-fluentform-system-info.php:740
+#: includes/pages/gs-fluentform-system-info.php:663
+#: includes/pages/gs-fluentform-system-info.php:746
 msgid "The plugins directory"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:661
-#: includes/pages/gs-fluentform-system-info.php:756
+#: includes/pages/gs-fluentform-system-info.php:667
+#: includes/pages/gs-fluentform-system-info.php:762
 msgid "The themes directory"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:697
-#: includes/pages/gs-fluentform-system-info.php:713
-#: includes/pages/gs-fluentform-system-info.php:729
-#: includes/pages/gs-fluentform-system-info.php:745
-#: includes/pages/gs-fluentform-system-info.php:761
+#: includes/pages/gs-fluentform-system-info.php:703
+#: includes/pages/gs-fluentform-system-info.php:719
+#: includes/pages/gs-fluentform-system-info.php:735
+#: includes/pages/gs-fluentform-system-info.php:751
+#: includes/pages/gs-fluentform-system-info.php:767
 msgid "Directory Not Found"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:700
-#: includes/pages/gs-fluentform-system-info.php:716
-#: includes/pages/gs-fluentform-system-info.php:732
-#: includes/pages/gs-fluentform-system-info.php:748
-#: includes/pages/gs-fluentform-system-info.php:764
+#: includes/pages/gs-fluentform-system-info.php:706
+#: includes/pages/gs-fluentform-system-info.php:722
+#: includes/pages/gs-fluentform-system-info.php:738
+#: includes/pages/gs-fluentform-system-info.php:754
+#: includes/pages/gs-fluentform-system-info.php:770
 msgid "Writable"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:701
-#: includes/pages/gs-fluentform-system-info.php:717
-#: includes/pages/gs-fluentform-system-info.php:733
-#: includes/pages/gs-fluentform-system-info.php:749
-#: includes/pages/gs-fluentform-system-info.php:765
+#: includes/pages/gs-fluentform-system-info.php:707
+#: includes/pages/gs-fluentform-system-info.php:723
+#: includes/pages/gs-fluentform-system-info.php:739
+#: includes/pages/gs-fluentform-system-info.php:755
+#: includes/pages/gs-fluentform-system-info.php:771
 msgid "Not Writable"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:776
-#: includes/pages/gs-fluentform-system-info.php:839
+#: includes/pages/gs-fluentform-system-info.php:782
+#: includes/pages/gs-fluentform-system-info.php:845
 msgid "Copied successfully."
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:821
+#: includes/pages/gs-fluentform-system-info.php:827
 msgid "Debug Log"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:857
+#: includes/pages/gs-fluentform-system-info.php:863
 msgid "Type"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:859
+#: includes/pages/gs-fluentform-system-info.php:865
 msgid "File"
 msgstr ""
 
-#: includes/pages/gs-fluentform-system-info.php:874
+#: includes/pages/gs-fluentform-system-info.php:880
 msgid "No error logs found."
 msgstr ""
 
@@ -3145,16 +3187,4 @@ msgstr ""
 msgid ""
 "Currently connected as %s. Note this account, you will need to sign in with "
 "it again."
-msgstr ""
-
-#. Plugin URI of the plugin/theme
-msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid "Send your Fluent Forms data to your Google Sheets."
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://www.gsheetconnector.com/"
 msgstr ""

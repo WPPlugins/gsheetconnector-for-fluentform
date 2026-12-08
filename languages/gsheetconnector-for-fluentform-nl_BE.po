@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 18:38+0530\n"
-"PO-Revision-Date: 2026-10-31 18:50+0530\n"
+"POT-Creation-Date: 2026-11-19 11:08+0530\n"
+"PO-Revision-Date: 2026-11-19 12:09+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: nl_BE <noreply@poforge.com>\n"
 "Language: nl_BE\n"
@@ -11,98 +11,58 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
+
+msgid "Last 30 Days"
+msgstr "Laatste 30 Dagen"
+
+msgid "Entries Over Time (Last 30 Days)"
+msgstr "Invoeren in de Tijd (Laatste 30 Dagen)"
+
+msgid "Jetform Google Sheet Connector"
+msgstr "Jetform Google Sheet Connector"
+
+msgid ""
+"Automatically send JetFormBuilder form submissions to Google Sheets. Sync form "
+"entries, manage submitted data, and organize your form responses with smooth "
+"Google Sheets integration."
+msgstr ""
+"Stuur automatisch JetFormBuilder formulierindieningen naar Google Sheets. "
+"Synchroniseer formulierinvoer, beheer ingediende gegevens en organiseer uw "
+"formulierreacties met een soepele integratie met Google Sheets."
+
+msgid "Google Spreadsheet name"
+msgstr "Naam van het Google Spreadsheet"
+
+msgid "Google Spreadsheet ID"
+msgstr "Google Spreadsheet ID"
+
+msgid "Google Spreadsheet Tab Name"
+msgstr "Naam van het Google Spreadsheet Tabblad"
+
+msgid "Google Spreadsheet Tab ID"
+msgstr "Google Spreadsheet Tabblad ID"
+
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to create "
+"rules to dynamically display or hide the submission to google sheet based on "
+"values."
+msgstr ""
+"De optie Voorwaardelijke Logica inschakelen in de veldinstellingen stelt u in "
+"staat om regels te creëren om de indiening naar Google Sheets dynamisch weer te "
+"geven of te verbergen op basis van waarden."
+
+msgid "Process this feed if"
+msgstr "Verwerk deze feed als"
+
+msgid "of the following match:"
+msgstr "van de volgende overeenkomt:"
+
+msgid "No inactive plugins found."
+msgstr "Geen inactieve plugins gevonden."
 
 msgid "Fluent Forms - GSheetConnector"
 msgstr "Fluent Forms - GSheetConnector"
-
-msgid "Freeze Column"
-msgstr "Bevries kolom"
-
-msgid "Cron Schedule"
-msgstr "Cron-schema"
-
-msgid ""
-"Enable automatic background sync to insert any entries that failed to reach your "
-"connected Google Sheet, without clicking Sync manually."
-msgstr ""
-"Schakel automatische achtergrond-synchronisatie in om eventuele invoer die niet in "
-"je verbonden Google Sheet is aangekomen, toe te voegen, zonder handmatig te "
-"synchroniseren."
-
-msgid "Automatic Scheduling"
-msgstr "Automatische planning"
-
-msgid "Not Scheduled"
-msgstr "Niet gepland"
-
-msgid "Schedule Recurrence"
-msgstr "Herhaling van planning"
-
-msgid "Every week on…"
-msgstr "Iedere week op…"
-
-msgid "One time run at…"
-msgstr "Eenmalige uitvoering om…"
-
-msgid "Every Ten Minutes"
-msgstr "Elke tien minuten"
-
-msgid "Every Thirty Minutes"
-msgstr "Elke dertig minuten"
-
-msgid "Once Daily"
-msgstr "Eens per dag"
-
-msgid "Twice Daily"
-msgstr "Twee keer per dag"
-
-msgid "Every Fifteen Days"
-msgstr "Om de vijftien dagen"
-
-msgid "Sunday"
-msgstr "Zondag"
-
-msgid "Monday"
-msgstr "Maandag"
-
-msgid "Tuesday"
-msgstr "Dinsdag"
-
-msgid "Wednesday"
-msgstr "Woensdag"
-
-msgid "Thursday"
-msgstr "Donderdag"
-
-msgid "Friday"
-msgstr "Vrijdag"
-
-msgid "Saturday"
-msgstr "Zaterdag"
-
-msgid "Pick Date"
-msgstr "Kies datum"
-
-msgid "Pick Time"
-msgstr "Kies tijd"
-
-msgid "No plugins are network active."
-msgstr "Geen plugins zijn netwerkactief."
-
-msgid "No one plugins Activated"
-msgstr "Geen enkele plugin is geactiveerd"
-
-msgid ""
-"If you are enjoying <strong>GSheetConnector for FluentForm</strong>, please "
-"consider leaving a 5-star review. Your support helps us improve and grow."
-msgstr ""
-"Als je geniet van <strong>GSheetConnector voor FluentForm</strong>, overweeg dan "
-"alsjeblieft om een review met 5 sterren achter te laten. Jouw ondersteuning helpt "
-"ons verbeteren en groeien."
-
-msgid "Last connected with %s."
-msgstr "Laatst verbonden met %s."
 
 msgid "Settings"
 msgstr "Instellingen"
@@ -234,9 +194,6 @@ msgstr "Alle formulieren (%s)"
 
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
-
-msgid "Entries Over Time (Last 12 Months)"
-msgstr "Vermeldingen in de loop van de tijd (Laatste 12 maanden)"
 
 msgid "Entries by Status"
 msgstr "Vermeldingen per status"
@@ -979,22 +936,13 @@ msgstr "Handmatige Google Sheets Configuratie"
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "Verbind uw Google Sheet door de vereiste sheetinformatie in te voeren."
 
-msgid "Sheet Name"
-msgstr "Sheet Naam"
-
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr ""
 "Voer de exacte naam van uw Google Spreadsheet in (zoals weergegeven in Google "
 "Sheets)."
 
-msgid "Sheet ID"
-msgstr "Blad ID"
-
 msgid "Paste the Spreadsheet ID from your Google Sheet URL. (Example: "
 msgstr "Plak de Spreadsheet ID van uw Google Sheet-URL. (Voorbeeld: "
-
-msgid "Tab Name"
-msgstr "Tab Naam"
 
 msgid ""
 "Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
@@ -1002,9 +950,6 @@ msgid ""
 msgstr ""
 "Voer de exacte naam van het bladtabblad in (bijv. Blad1) vanuit de onderkant van "
 "uw Google Spreadsheet."
-
-msgid "Tab ID"
-msgstr "Tab-ID"
 
 msgid "Get the Tab ID from your sheet URL after gid=."
 msgstr "Haal de Tab-ID van uw blad-URL na gid=."
@@ -1088,6 +1033,9 @@ msgstr ""
 "Configureer automatisch je Google Sheets en begin met het synchroniseren van "
 "formulierinzendingen in realtime."
 
+msgid "Sheet Name"
+msgstr "Sheet Naam"
+
 msgid "Select"
 msgstr "Selecteer"
 
@@ -1127,6 +1075,9 @@ msgstr "Kies alle velden"
 msgid "Edit label"
 msgstr "Label bewerken"
 
+msgid "Conditional Logic"
+msgstr "Voorwaardelijke logica"
+
 msgid "Header Settings"
 msgstr "Headerinstellingen"
 
@@ -1142,6 +1093,9 @@ msgstr "Headergedrag"
 
 msgid "Freeze Header"
 msgstr "Header vastzetten"
+
+msgid "Freeze Column"
+msgstr "Bevries kolom"
 
 msgid "Sheet Sorting"
 msgstr "Blad Sorteren"
@@ -1225,6 +1179,74 @@ msgstr "Inzendingen synchroniseren"
 
 msgid "Close"
 msgstr "Sluiten"
+
+msgid "Cron Schedule"
+msgstr "Cron-schema"
+
+msgid ""
+"Enable automatic background sync to insert any entries that failed to reach your "
+"connected Google Sheet, without clicking Sync manually."
+msgstr ""
+"Schakel automatische achtergrond-synchronisatie in om eventuele invoer die niet in "
+"je verbonden Google Sheet is aangekomen, toe te voegen, zonder handmatig te "
+"synchroniseren."
+
+msgid "Automatic Scheduling"
+msgstr "Automatische planning"
+
+msgid "Not Scheduled"
+msgstr "Niet gepland"
+
+msgid "Schedule Recurrence"
+msgstr "Herhaling van planning"
+
+msgid "Every week on…"
+msgstr "Iedere week op…"
+
+msgid "One time run at…"
+msgstr "Eenmalige uitvoering om…"
+
+msgid "Every Ten Minutes"
+msgstr "Elke tien minuten"
+
+msgid "Every Thirty Minutes"
+msgstr "Elke dertig minuten"
+
+msgid "Once Daily"
+msgstr "Eens per dag"
+
+msgid "Twice Daily"
+msgstr "Twee keer per dag"
+
+msgid "Every Fifteen Days"
+msgstr "Om de vijftien dagen"
+
+msgid "Sunday"
+msgstr "Zondag"
+
+msgid "Monday"
+msgstr "Maandag"
+
+msgid "Tuesday"
+msgstr "Dinsdag"
+
+msgid "Wednesday"
+msgstr "Woensdag"
+
+msgid "Thursday"
+msgstr "Donderdag"
+
+msgid "Friday"
+msgstr "Vrijdag"
+
+msgid "Saturday"
+msgstr "Zaterdag"
+
+msgid "Pick Date"
+msgstr "Kies datum"
+
+msgid "Pick Time"
+msgstr "Kies tijd"
 
 msgid "Existing Client / Secret Key (Auto Setup)."
 msgstr "Bestaande Klant / Geheime Sleutel (Auto-instelling)."
@@ -1982,8 +2004,14 @@ msgstr "Locatie themadhiv"
 msgid "Network Active Plugins"
 msgstr "Netwerk actieve plugins"
 
+msgid "No plugins are network active."
+msgstr "Geen plugins zijn netwerkactief."
+
 msgid "Active Plugins"
 msgstr "Actieve plugins"
+
+msgid "No one plugins Activated"
+msgstr "Geen enkele plugin is geactiveerd"
 
 msgid "Inactive Plugins"
 msgstr "Inactieve plugins"
@@ -2148,6 +2176,14 @@ msgstr ""
 "ontbreekt of is verlopen. Verbind om te blijven synchroniseren zonder "
 "onderbrekingen."
 
+msgid ""
+"If you are enjoying <strong>GSheetConnector for FluentForm</strong>, please "
+"consider leaving a 5-star review. Your support helps us improve and grow."
+msgstr ""
+"Als je geniet van <strong>GSheetConnector voor FluentForm</strong>, overweeg dan "
+"alsjeblieft om een review met 5 sterren achter te laten. Jouw ondersteuning helpt "
+"ons verbeteren en groeien."
+
 msgid "Could not clear the logs."
 msgstr "Kon de logs niet wissen."
 
@@ -2235,6 +2271,9 @@ msgstr ""
 "strong><br> Deactiveer vervolgens de verbinding en autoriseer deze opnieuw, "
 "waarbij u ervoor zorgt dat zowel Google Drive als Google Sheets machtigingen zijn "
 "ingeschakeld.</p>"
+
+msgid "Last connected with %s."
+msgstr "Laatst verbonden met %s."
 
 msgid "Connected Google Account"
 msgstr "Verbonden Google Account"
@@ -2495,12 +2534,3 @@ msgid ""
 msgstr ""
 "Momenteel verbonden als %s. Noteer dit account, u moet zich er opnieuw mee "
 "aanmelden."
-
-msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-
-msgid "Send your Fluent Forms data to your Google Sheets."
-msgstr "Verstuur uw Fluent Forms-gegevens naar uw Google Sheets."
-
-msgid "https://www.gsheetconnector.com/"
-msgstr "https://www.gsheetconnector.com/"

@@ -188,7 +188,7 @@
       formData.append("action", "gscfff_dashboard_stats_query");
       formData.append("security", nonceField.value);
       formData.append("form_id", parseInt(filterForm.value, 10) || 0);
-      formData.append("period", "monthly");
+      formData.append("period", "last_30_days");
       formData.append("date_from", "");
       formData.append("date_to", "");
 

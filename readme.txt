@@ -4,10 +4,10 @@ Donate link: https://www.paypal.me/WesternDeal
 Author URL: https://www.gsheetconnector.com/
 Tags: fluent forms google sheet, google sheet, forms, fluent forms, google sheets integration
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: fluentform
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,12 @@ This plugin connects Fluent Forms with Google Sheets using Google APIs.
 
 
 == Changelog ==
+
+= 1.1.4 (27-11-2026) =
+* Added: JetFormBuilder extension support for array-based configurations.
+* Improved: System Status now clearly shows whether each required plugin is active or inactive.
+* Improved: Renamed Edit Feed labels to "Google Spreadsheet Name", "Google Spreadsheet ID", "Google Spreadsheet Tab Name", and "Google Spreadsheet Tab ID" for better clarity.
+* Fixed: Entries Over Time chart now correctly displays data for the last 30 days.
 
 = 1.1.3 (31-10-2026) =
 * Added: Graph functionality to the dashboard.

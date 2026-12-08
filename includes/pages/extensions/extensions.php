@@ -171,7 +171,7 @@ if (!defined('ABSPATH')) {
             <?php
             $gscfffall_plugins = get_plugins();
             $gscfffactive_theme = wp_get_theme();
-            $gscfff_hide_actions = is_multisite() && is_plugin_active_for_network(GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME);
+            $gscfff_hide_actions = is_multisite();
             $plugins = [
                 'fluentform/fluentform.php' => [
                     'connector' => 'gsheetconnector-for-fluentform/gsheetconnector-for-fluentform.php',
@@ -431,9 +431,26 @@ if (!defined('ABSPATH')) {
                     'docs' => 'https://www.gsheetconnector.com/docs/edd-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/easydigitaldownloads-google-sheet-connector-pro'
                 ],
-
+                'jetformbuilder/jet-form-builder.php' => [
+                    'connector' => 'gsheetconnector-for-jetform/gsheetconnector-for-jetform.php',
+                    'connector-pro' => 'gsheetconnector-for-jetform-pro/gsheetconnector-for-jetform-pro.php',
+                    'name' => __('Jetform Google Sheet Connector', 'gsheetconnector-for-fluentform'),
+                    'link' => 'https://www.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL) . '/assets/img/gsc-pro-jet-form-f.webp',
+                    'text' => __('Automatically send JetFormBuilder form submissions to Google Sheets. Sync form entries, manage submitted data, and organize your form responses with smooth Google Sheets integration.', 'gsheetconnector-for-fluentform'),
+                    'pro_plugin_active' => 'gsheetconnector-for-jetform-pro/gsheetconnector-for-jetform-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-jetform/',
+                    'button' => __('Install', 'gsheetconnector-for-fluentform'),
+                    'badge' => __('PRO', 'gsheetconnector-for-fluentform'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-jetform/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-jetform.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro',
+                    'mainPlugin' => 'jetformbuilder/jet-form-builder.php',
+                    'theme' => 'jetformbuilder',
+                    'docs' => 'https://www.gsheetconnector.com/docs/jetformbuilder-google-sheet-connector',
+                    'demo' => 'https://demo.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro/'
+                ],
             ];
-
             ?>
             <div class="gsc-market-header">
                 <div class="extensions-sub-heading"><?php echo esc_html(__('Installed & Active Plugins', 'gsheetconnector-for-fluentform')); ?></div>
@@ -712,11 +729,11 @@ if (!defined('ABSPATH')) {
                                                     <?php echo esc_html($gscfffdata['button']); ?>
                                                 </a>
                                             <?php else: ?>
-                                                 <?php if (!$gscfff_hide_actions): ?>
-                                                <button class="gscfff-activate-plugin-btn btn activate button-free"
-                                                    data-plugin="<?php echo esc_attr($gscfffdata['connector']); ?>">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
-                                                </button>
+                                                <?php if (!$gscfff_hide_actions): ?>
+                                                    <button class="gscfff-activate-plugin-btn btn activate button-free"
+                                                        data-plugin="<?php echo esc_attr($gscfffdata['connector']); ?>">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
+                                                    </button>
                                                 <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php endif; ?>
@@ -763,38 +780,38 @@ if (!defined('ABSPATH')) {
                                                 <?php esc_html_e('View Docs', 'gsheetconnector-for-fluentform'); ?>
                                             </a>
                                             <?php if ($gscfff_pro_installed && !$gscfff_pro_active): ?>
-                                                 <?php if (!$gscfff_hide_actions): ?>
-                                                <button class="gscfff-activate-plugin-btn btn activate button-pro"
-                                                    data-plugin="<?php echo esc_attr($gscfffdata['pro_plugin_active']); ?>">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
-                                                </button>
+                                                <?php if (!$gscfff_hide_actions): ?>
+                                                    <button class="gscfff-activate-plugin-btn btn activate button-pro"
+                                                        data-plugin="<?php echo esc_attr($gscfffdata['pro_plugin_active']); ?>">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
+                                                    </button>
                                                 <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
-                                                
+
                                             <?php elseif ($gscfff_free_installed && !$gscfff_free_active): ?>
-                                                 <?php if (!$gscfff_hide_actions): ?>
-                                                <button class="gscfff-activate-plugin-btn btn activate button-free"
-                                                    data-plugin="<?php echo esc_attr($gscfffdata['connector']); ?>">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
-                                                </button>
+                                                <?php if (!$gscfff_hide_actions): ?>
+                                                    <button class="gscfff-activate-plugin-btn btn activate button-free"
+                                                        data-plugin="<?php echo esc_attr($gscfffdata['connector']); ?>">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
+                                                    </button>
                                                 <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php else: ?>
-                                                 <?php if (!$gscfff_hide_actions): ?>
-                                                <button class="gscfff-install-plugin-btn btn btn-default"
-                                                    data-download="<?php echo esc_url($gscfffdata['downloadLink']); ?>"
-                                                    data-plugin="<?php echo esc_attr($plugin); ?>">
-                                                    <?php echo esc_html($gscfffdata['button']); ?>
-                                                </button>
-                                                 <?php endif; ?>
+                                                <?php if (!$gscfff_hide_actions): ?>
+                                                    <button class="gscfff-install-plugin-btn btn btn-default"
+                                                        data-download="<?php echo esc_url($gscfffdata['downloadLink']); ?>"
+                                                        data-plugin="<?php echo esc_attr($plugin); ?>">
+                                                        <?php echo esc_html($gscfffdata['button']); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-install mt-25"></span>
-                                                 <?php if (!$gscfff_hide_actions): ?>
-                                                <button class="gscfff-activate-plugin-btn btn activate button-free"
-                                                    data-plugin="<?php echo esc_attr($gscfffdata['connector']); ?>"
-                                                    style="display:none;">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
-                                                </button>
-                                                 <?php endif; ?>
+                                                <?php if (!$gscfff_hide_actions): ?>
+                                                    <button class="gscfff-activate-plugin-btn btn activate button-free"
+                                                        data-plugin="<?php echo esc_attr($gscfffdata['connector']); ?>"
+                                                        style="display:none;">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-for-fluentform'); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php endif; ?>
                                         </div>
