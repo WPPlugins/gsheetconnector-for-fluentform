@@ -1,6 +1,6 @@
 <?php
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
     exit;
 }
 
@@ -14,6 +14,7 @@ if (! defined('ABSPATH')) {
  *
  * @since 1.1.3
  */
+
 class GSCFFF_Credential_Crypto
 {
     const PREFIX = 'gscfffenc:v1:';
@@ -29,9 +30,10 @@ class GSCFFF_Credential_Crypto
      * @param mixed $value Raw credential/token value.
      * @return mixed Encrypted string or the original value.
      */
+
     public static function encrypt($value)
     {
-        if (! is_string($value) || '' === $value) {
+        if (!is_string($value) || '' === $value) {
             return $value;
         }
 
@@ -40,12 +42,12 @@ class GSCFFF_Credential_Crypto
             return $value;
         }
 
-        if (! self::is_available()) {
+        if (!self::is_available()) {
             return $value;
         }
 
         $key = hash('sha256', wp_salt('auth'), true);
-        $iv  = openssl_random_pseudo_bytes(12);
+        $iv = openssl_random_pseudo_bytes(12);
         $tag = '';
 
         $ciphertext = openssl_encrypt($value, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag);
@@ -68,17 +70,18 @@ class GSCFFF_Credential_Crypto
      * @param mixed $value Stored option value.
      * @return mixed Decrypted value or the original value when plaintext.
      */
+
     public static function decrypt($value)
     {
-        if (! is_string($value) || '' === $value) {
+        if (!is_string($value) || '' === $value) {
             return $value;
         }
 
-        if (! self::is_encrypted($value)) {
+        if (!self::is_encrypted($value)) {
             return $value;
         }
 
-        if (! function_exists('openssl_decrypt')) {
+        if (!function_exists('openssl_decrypt')) {
             return '';
         }
 
@@ -88,9 +91,9 @@ class GSCFFF_Credential_Crypto
             return '';
         }
 
-        $key        = hash('sha256', wp_salt('auth'), true);
-        $iv         = substr($decoded, 0, 12);
-        $tag        = substr($decoded, 12, 16);
+        $key = hash('sha256', wp_salt('auth'), true);
+        $iv = substr($decoded, 0, 12);
+        $tag = substr($decoded, 12, 16);
         $ciphertext = substr($decoded, 28);
 
         $plain = openssl_decrypt($ciphertext, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag);
@@ -106,6 +109,7 @@ class GSCFFF_Credential_Crypto
      * @param mixed $value Stored option value.
      * @return bool True when the value is encrypted.
      */
+
     public static function is_encrypted($value)
     {
         return is_string($value) && 0 === strpos($value, self::PREFIX);
@@ -117,6 +121,7 @@ class GSCFFF_Credential_Crypto
      * @since 1.1.3
      * @return bool True if credentials can be encrypted on this server.
      */
+
     public static function is_available()
     {
         return function_exists('openssl_encrypt')
@@ -132,9 +137,10 @@ class GSCFFF_Credential_Crypto
      * @param mixed $creds Credential array.
      * @return mixed Array with encrypted values, or the input when not an array.
      */
+
     public static function encrypt_array($creds)
     {
-        if (! is_array($creds)) {
+        if (!is_array($creds)) {
             return $creds;
         }
 
@@ -153,9 +159,10 @@ class GSCFFF_Credential_Crypto
      * @param mixed $creds Stored credential array.
      * @return mixed Array with decrypted values, or the input when not an array.
      */
+
     public static function decrypt_array($creds)
     {
-        if (! is_array($creds)) {
+        if (!is_array($creds)) {
             return $creds;
         }
 

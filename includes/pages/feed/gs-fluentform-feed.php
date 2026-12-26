@@ -8,6 +8,7 @@
 if (!defined('ABSPATH')) {
     exit();
 }
+
 /**
  * phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
  * phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -15,16 +16,12 @@ if (!defined('ABSPATH')) {
 
 global $wpdb;
 
-// Use Fluent Forms' built-in query builder
 $gscfff_forms = wpFluent()->table('fluentform_forms')
     ->select(['id', 'title'])
     ->get();
-// Custom table
+
 $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
 
-// P3: legacy post-meta back-fill runs only until the one-time migration has
-// completed (GSCFFF_Feed_Service::maybe_migrate_old_postmeta on init). It no
-// longer executes on every Feeds-list render.
 if (! get_option('gscfff_options_migrated')) {
 
     $gscfff_feedList = $wpdb->get_results(
@@ -41,7 +38,6 @@ if (! get_option('gscfff_options_migrated')) {
         $gscfff_form_id   = (int) $gscfff_row->post_id;
         $gscfff_feed_name = sanitize_text_field($gscfff_row->meta_key);
 
-        //  Check if already exists
         $gscfff_exists = $wpdb->get_var(
             $wpdb->prepare(
                 "SELECT id FROM {$wpdb->prefix}gscfff_fluentforms_db_settings WHERE form_id = %d AND feed_name = %s",
@@ -51,7 +47,6 @@ if (! get_option('gscfff_options_migrated')) {
         );
 
         if (!$gscfff_exists) {
-            // Insert
             $wpdb->insert(
                 $gscfff_table_name,
                 array(
@@ -65,8 +60,6 @@ if (! get_option('gscfff_options_migrated')) {
     }
 }
 
-
-// Check if the user is authenticated
 $gscfff_authenticated = get_option('gscfff_fluentform_token');
 $gscfff_fluentform_manual_setting = get_option('gscfff_fluentform_manual_setting');
 $gscfff_is_valid = get_option('gscfff_fluentform_verify');
@@ -77,8 +70,10 @@ if ($gscfff_fluentform_manual_setting === '0') {
     $gscfff_selected_method = esc_html__('Existing Client / Secret Key (Auto Setup)', 'gsheetconnector-for-fluentform');
 }
 
-// Check if the user is authenticated when saving existing API method
-if ((!empty($gscfff_authenticated) && $gscfff_is_valid == 'valid' && $gscfff_fluentform_manual_setting == 0)) {
+if (
+    !empty($gscfff_authenticated) && $gscfff_is_valid == 'valid' && $gscfff_fluentform_manual_setting == 0
+    && !empty((new GSC_FluentForm_GoogleSheet())->gsheet_print_google_account_email())
+) {
     $gscfff_show_setting = 1;
 } else {
 ?>
@@ -136,6 +131,12 @@ if ($gscfff_show_setting == 1) { ?>
                             <button class="gscfff-close-btn btn btn-primary mt-20" id="close-feed" style="display:none">
                                 <?php echo esc_html__('- Close Form Feed', 'gsheetconnector-for-fluentform'); ?>
                             </button>
+                            <?php if (current_user_can('manage_options')) : ?>
+                                <button type="button" class="btn gscfff-import-btn mt-20" id="gscfff-open-import">
+                                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" version="1.1" viewBox="0 0 1024 1024"> <path fill="currentcolor" d="M854.4 661.312a32 32 0 0 1 31.68 27.648l0.32 4.352v128c0 39.168-30.208 71.296-68.544 74.432l-6.144 0.256h-598.4a74.688 74.688 0 0 1-74.368-68.544l-0.256-6.144v-128a32 32 0 0 1 63.68-4.352l0.32 4.352v128c0 5.12 3.456 9.28 8.192 10.432l2.432 0.256h598.4a10.688 10.688 0 0 0 10.368-8.192l0.32-2.496v-128a32 32 0 0 1 32-32zM512 128c17.664 0 32 16.768 32 37.376v434.56l183.744-183.68 3.264-2.88a32 32 0 0 1 41.984 48.128L535.04 699.52l-3.2 2.88a32 32 0 0 1-42.048-2.88L251.776 461.44l-2.88-3.264a32 32 0 0 1 2.88-41.984l3.2-2.88a32 32 0 0 1 42.048 2.88L480 599.296v-433.92C480 144.768 494.336 128 512 128z" /> </svg>
+                                    <?php echo esc_html__('Import', 'gsheetconnector-for-fluentform'); ?>
+                                </button>
+                            <?php endif; ?>
                         </div>
                         <div class="gsc-fluent-feed shadow-box mt-50 p-30">
                             <div class="heading"> <?php echo esc_html(__('Create Sheet Sync Feeds', 'gsheetconnector-for-fluentform')); ?></div>
@@ -162,7 +163,7 @@ if ($gscfff_show_setting == 1) { ?>
                                                         </option>
 
                                                         <?php
-                                                        // Display fetched fluentform Forms
+                                                        
                                                         if (!empty($gscfff_forms)) {
                                                             foreach ($gscfff_forms as $gscfff_form) { ?>
                                                                 <option value="<?php echo esc_attr($gscfff_form->id); ?>">
@@ -172,8 +173,7 @@ if ($gscfff_show_setting == 1) { ?>
                                                         }
                                                         ?>
                                                     </select>
-                                                    <div class="input-msg d-none"><?php echo esc_html('Please Select Form field
-', 'gsheetconnector-for-fluentform'); ?></div>
+                                                    <div class="input-msg d-none"><?php echo esc_html('Please Select Form field', 'gsheetconnector-for-fluentform'); ?></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -246,17 +246,13 @@ if ($gscfff_show_setting == 1) { ?>
                                 }
                             }
                         }
-
                         ?>
-
                         <table id="gsc-fluentformformtable" class="full-table">
-
                             <?php if (!empty($gscfff_feedList)) : ?>
-
                                 <tr>
                                     <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Form ID', 'gsheetconnector-for-fluentform'); ?></th>
-                                    <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Feed Name', 'gsheetconnector-for-fluentform'); ?></th>
                                     <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Form Name', 'gsheetconnector-for-fluentform'); ?></th>
+                                    <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Feed Name', 'gsheetconnector-for-fluentform'); ?></th>
                                     <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Timestamp', 'gsheetconnector-for-fluentform'); ?></th>
                                     <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600"><?php echo esc_html__('Actions', 'gsheetconnector-for-fluentform'); ?></th>
                                     <th scope="col" class="pt-15 pb-15 pl-20 pr-20 text-left bg-white text-dark fw-600">
@@ -271,26 +267,29 @@ if ($gscfff_show_setting == 1) { ?>
                                     $gscfff_feed_id = (int) $gscfff_value->id;
                                     $gscfff_form_id = (int) $gscfff_value->form_id;
 
-                                    // P3: use the pre-fetched batch map (no per-row query).
                                     $gscfff_form_name = isset($gscfff_form_titles[$gscfff_form_id])
                                         ? $gscfff_form_titles[$gscfff_form_id]
                                         : '';
+
+                                    $gscfff_connection = GSCFFF_Fluentform_Connector_Utility::decode_sheet_details($gscfff_value->sheet_details);
+                                    $gscfff_connected  = '' !== (string) ($gscfff_connection['sheet-id'] ?? '')
+                                        && '' !== (string) ($gscfff_connection['sheet-tab-name'] ?? '')
+                                        && '' !== (string) ($gscfff_connection['tab-id'] ?? '');
                                 ?>
 
-                                    <tr id="feed-<?php echo esc_attr($gscfff_feed_id); ?>"
-                                        class="<?php echo ((int) $gscfff_value->status === 0) ? 'gscfffrow-disabled' : ''; ?>">
+                                    <tr id="feed-<?php echo esc_attr($gscfff_feed_id); ?>">
 
                                         <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($gscfff_form_id); ?></td>
 
-                                        <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($gscfff_value->feed_name); ?></td>
-
                                         <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($gscfff_form_name); ?></td>
+
+                                        <td class="pt-15 pb-15 pl-20 pr-20 text-left"><?php echo esc_html($gscfff_value->feed_name); ?></td>
 
                                         <td class="pt-15 pb-15 pl-20 pr-20 text-left">
                                             <?php
                                             $gscfff_date_format = get_option('date_format') . ' ' . get_option('time_format');
                                             $gscfff_timezone    = wp_timezone_string();
-                                            // created_at is stored in UTC; convert to the site's configured timezone.
+                                            
                                             $gscfff_created_ts  = strtotime($gscfff_value->created_at . ' UTC');
 
                                             echo esc_html(
@@ -329,6 +328,13 @@ if ($gscfff_show_setting == 1) { ?>
                                             <a href="<?php echo esc_url($gscfff_edit_url); ?>" aria-label="<?php echo esc_attr__('Edit feed', 'gsheetconnector-for-fluentform'); ?>">
                                                 <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
                                             </a>
+                                            <?php if (current_user_can('manage_options')) : ?>
+                                                <a href="<?php echo esc_url(GSCFFF_Feed_Import_Export::export_url($gscfff_feed_id)); ?>"
+                                                    class="gscfff-export-feed"
+                                                    title="<?php echo esc_attr__('Export feed', 'gsheetconnector-for-fluentform'); ?>"
+                                                    aria-label="<?php echo esc_attr__('Export feed', 'gsheetconnector-for-fluentform'); ?>"
+                                                    data-error="<?php echo esc_attr__('Unable to export feed. Please try again.', 'gsheetconnector-for-fluentform'); ?>"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1024 1024"> <path fill="currentcolor" d="M854.4 661.312a32 32 0 0 1 31.68 27.648l0.32 4.352v128c0 39.168-30.208 71.296-68.544 74.432l-6.144 0.256h-598.4a74.688 74.688 0 0 1-74.368-68.544l-0.256-6.144v-128a32 32 0 0 1 63.68-4.352l0.32 4.352v128c0 5.12 3.456 9.28 8.192 10.432l2.432 0.256h598.4a10.688 10.688 0 0 0 10.368-8.192l0.32-2.496v-128a32 32 0 0 1 32-32z m-322.688-528.64l3.264 2.88 238.08 238.08a32 32 0 0 1-42.048 48.064l-3.2-2.88L544 235.136v441.728c0 20.608-14.336 37.376-32 37.376s-32-16.768-32-37.376V235.776l-183.04 183.04a32 32 0 0 1-41.92 2.88l-3.264-2.88a32 32 0 0 1-2.88-41.984l2.88-3.2 237.952-238.08a32 32 0 0 1 41.984-2.816z" /> </svg></a>
+                                            <?php endif; ?>
                                             <a href="#"
                                                 class="delete gscfff-gs-btn delete-feed"
                                                 aria-label="<?php echo esc_attr__('Delete feed', 'gsheetconnector-for-fluentform'); ?>"
@@ -349,15 +355,21 @@ if ($gscfff_show_setting == 1) { ?>
 
                                             if (!empty($gscfff_sheet_name) && !empty($gscfff_sheet_id)) {
 
+                                                // "Spreadsheet Name - Tab Name"; the tab is left out when unknown.
+                                                $gscfff_sheet_label = implode(' - ', array_filter(array(
+                                                    trim((string) $gscfff_sheet_name),
+                                                    trim((string) ($gscfff_sheet_details['sheet-tab-name'] ?? '')),
+                                                ), 'strlen'));
+
                                                 echo '<div class="d-flex align-center gap-5">';
                                                 echo '<span class="gsc-status-dot connected"></span>';
-                                                echo '<a href="https://docs.google.com/spreadsheets/d/' . esc_attr($gscfff_sheet_id) . '/edit?usp=sharing&gid=' . esc_attr($gscfff_tab_id) . '" target="_blank" class="text-decoration-none">' . esc_html($gscfff_sheet_name) . '</a>';
+                                                echo '<a href="https://docs.google.com/spreadsheets/d/' . esc_attr($gscfff_sheet_id) . '/edit?usp=sharing&gid=' . esc_attr($gscfff_tab_id) . '" target="_blank" class="text-decoration-none">' . esc_html($gscfff_sheet_label) . '</a>';
                                                 echo '</div>';
                                             } else {
 
                                                 echo '<div class="d-flex align-center gap-5">';
                                                 echo '<span class="gsc-status-dot not-connected"></span>';
-                                                echo '<span class="text-gray">' . esc_html__('Not Connected', 'gsheetconnector-for-fluentform') . '</span>';
+                                                echo '<span>' . esc_html__('Not Connected', 'gsheetconnector-for-fluentform') . '</span>';
                                                 echo '</div>';
                                             }
                                             ?>
@@ -368,26 +380,24 @@ if ($gscfff_show_setting == 1) { ?>
                                             <div class="custom-check">
                                                 <input
                                                     type="checkbox"
-                                                    class="check-toggle"
+                                                    class="check-toggle gscfff-feed-status"
                                                     id="gscfff_fluentform_status_<?php echo esc_attr($gscfff_feed_id); ?>"
+                                                    data-feed-id="<?php echo esc_attr($gscfff_feed_id); ?>"
+                                                    data-sheet-connected="<?php echo $gscfff_connected ? '1' : '0'; ?>"
+                                                    data-feed-url="<?php echo esc_url($gscfff_edit_url); ?>"
                                                     value="1"
                                                     aria-label="<?php echo esc_attr__('Toggle feed active status', 'gsheetconnector-for-fluentform'); ?>"
-                                                    <?php checked((int) $gscfff_value->status, 1); ?>>
+                                                    <?php checked($gscfff_connected && 1 === (int) $gscfff_value->status); ?>>
 
                                                 <label
                                                     for="gscfff_fluentform_status_<?php echo esc_attr($gscfff_feed_id); ?>"
                                                     class="button-toggle"></label>
                                             </div>
                                         </td>
-
                                     </tr>
 
                                 <?php endforeach; ?>
-
-
-
                             <?php endif; ?>
-
                         </table>
                     </div>
 
@@ -396,7 +406,6 @@ if ($gscfff_show_setting == 1) { ?>
                         <?php
                         $paged = filter_input(INPUT_GET, 'paged', FILTER_VALIDATE_INT);
                         $paged = $paged ? absint($paged) : 1;
-
                         $page = filter_input(INPUT_GET, 'page', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
                         $page = $page ? sanitize_key($page) : 'fluentform-google-sheet-config';
 
@@ -445,6 +454,55 @@ if ($gscfff_show_setting == 1) { ?>
 
                 </div>
             </div>
+            <?php if (current_user_can('manage_options')) : ?>
+               
+                <div id="gscfff-import-popup" class="gscfff-popup-overlay d-none">
+                    <div class="gscfff-popup text-center" role="dialog" aria-modal="true" aria-labelledby="gscfff-import-title">
+                        <div class="gsc-modal-title" id="gscfff-import-title"><?php echo esc_html__('Import Feed', 'gsheetconnector-for-fluentform'); ?></div>
+                        <p class="gsc-modal-text"><?php echo esc_html__('Upload a GSheetConnector for FluentForm feed file to import.', 'gsheetconnector-for-fluentform'); ?></p>
+                        <form id="gscfff-import-form" method="post" enctype="multipart/form-data" novalidate
+                            data-missing="<?php echo esc_attr__('Please select a form and a .json file.', 'gsheetconnector-for-fluentform'); ?>"
+                            data-error="<?php echo esc_attr__('Unable to import feed. Please try again.', 'gsheetconnector-for-fluentform'); ?>">
+                            <input type="hidden" name="action" value="gscfff_import_feed">
+                            <?php wp_nonce_field('gscfff_import_feed'); ?>
+                            <select name="gscfff_target_form" class="form-control w-100" aria-label="<?php echo esc_attr__('Select Form', 'gsheetconnector-for-fluentform'); ?>">
+                                <option value=""><?php echo esc_html__('Select Form', 'gsheetconnector-for-fluentform'); ?></option>
+                                <?php foreach ($gscfff_forms as $gscfff_form) : ?>
+                                    <option value="<?php echo esc_attr($gscfff_form->id); ?>"><?php echo esc_html($gscfff_form->title); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <small class="gsc-upload-help text-left"><?php echo esc_html__('Select the form to import this feed into.', 'gsheetconnector-for-fluentform'); ?></small>
+                            <input type="file" id="gscfff_import_file" name="gscfff_import_file" accept=".json,application/json" class="d-none">
+                            <label for="gscfff_import_file" class="gsc-upload-box justify-center mt-20">
+                                <span class="gsc-upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"> <path d="M12 16V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path> <path d="M8 8L12 4L16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M4 16V18C4 19.1046 4.89543 20 6 20H18C19.1046 20 20 19.1046 20 18V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path> </svg></span>
+                                <span class="gsc-upload-text">
+                                    <strong><?php echo esc_html__('Upload JSON File', 'gsheetconnector-for-fluentform'); ?></strong>
+                                    <span id="gscfff-import-filename" data-default="<?php echo esc_attr__('Click to select your .json file', 'gsheetconnector-for-fluentform'); ?>"><?php echo esc_html__('Click to select your .json file', 'gsheetconnector-for-fluentform'); ?></span>
+                                </span>
+                            </label>
+                            <div class="gsc-msg gsc-error d-none mt-20" id="gscfff-import-error" role="alert"></div>
+                            <div class="popup-actions d-flex justify-center gap-10">
+                                <button type="button" class="btn deactivate-btn" id="gscfff-import-cancel">
+                                    <?php echo esc_html__('Cancel', 'gsheetconnector-for-fluentform'); ?>
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="gscfff-import-submit">
+                                    <?php echo esc_html__('Import', 'gsheetconnector-for-fluentform'); ?>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            <?php endif; ?>
+            <div id="gscfff-feed-not-connected-popup" class="gscfff-popup-overlay d-none">
+                <div class="gscfff-popup text-center" role="dialog" aria-modal="true" aria-labelledby="gscfff-not-connected-title">
+                    <div class="gsc-modal-title" id="gscfff-not-connected-title"><?php esc_html_e('Google Sheet Connection Required', 'gsheetconnector-for-fluentform'); ?></div>
+                    <p class="gsc-modal-text"><?php esc_html_e('Connect this feed to a Google Sheet before changing its status to enabled.', 'gsheetconnector-for-fluentform'); ?></p>
+                    <div class="popup-actions d-flex justify-center gap-10">
+                        <button type="button" class="btn deactivate-btn gscfff-feed-not-connected-close"><?php esc_html_e('Close', 'gsheetconnector-for-fluentform'); ?></button>
+                        <a id="gscfff-connect-feed-link" class="btn btn-primary text-decoration-none link-hover-white" href="#"><?php esc_html_e('Connect Feed', 'gsheetconnector-for-fluentform'); ?></a>
+                    </div>
+                </div>
+            </div>
             <div id="gscfff-confirm-delete-popup-free" class="gscfff-popup-overlay d-none">
                 <div class="gscfff-popup text-center">
                     <div class="gsc-modal-icon">
@@ -483,10 +541,10 @@ function gscfff_get_pages_with_fluentform_shortcode($gscfff_form_id)
 {
     $shortcode = '[fluentform id="' . $gscfff_form_id . '"]';
     $pages = get_posts([
-        'post_type' => ['page', 'post'], // Include more post types if needed
+        'post_type' => ['page', 'post'], 
         'post_status' => 'publish',
         'posts_per_page' => -1,
-        's' => $shortcode, // Search content for the shortcode
+        's' => $shortcode, 
     ]);
     return $pages;
 }

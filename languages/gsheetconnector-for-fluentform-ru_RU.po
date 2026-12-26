@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 11:08+0530\n"
-"PO-Revision-Date: 2026-11-19 12:11+0530\n"
+"POT-Creation-Date: 2026-12-26 12:38+0530\n"
+"PO-Revision-Date: 2026-12-26 14:50+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: ru_RU <noreply@poforge.com>\n"
 "Language: ru_RU\n"
@@ -12,16 +12,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && "
 "(n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 
-msgid "Last 30 Days"
-msgstr "Последние 30 дней"
+msgid "Invalid download URL"
+msgstr "Недопустимый URL для загрузки"
 
-msgid "Google Spreadsheet name"
-msgstr "Название Google Spreadsheet"
+msgid "You do not have permission to update plugins"
+msgstr "У вас нет разрешения на обновление плагинов"
 
-msgid "Fluent Forms - GSheetConnector"
-msgstr "Fluent Forms - GSheetConnector"
+msgid "Please select a form."
+msgstr "Пожалуйста, выберите форму."
+
+msgid "The selected form name does not match the form this feed was exported from."
+msgstr ""
+"Название выбранной формы не соответствует форме, из которой был экспортирован этот "
+"фид."
+
+msgid "Export feed"
+msgstr "Экспорт фида"
+
+msgid "Upload a GSheetConnector for FluentForm feed file to import."
+msgstr "Загрузите файл GSheetConnector для импорта фида FluentForm."
+
+msgid "Please select a form and a .json file."
+msgstr "Пожалуйста, выберите форму и файл .json."
+
+msgid "Send Fluent Forms data to external services with webhooks."
+msgstr "Отправляйте данные Fluent Forms во внешние службы с помощью вебхуков."
+
+msgid "Configure webhook feeds to send your Fluent Forms submissions"
+msgstr "Настройте фиды вебхуков для отправки ваших отправок Fluent Forms"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Fluent Form you want "
+"to connect."
+msgstr ""
+"Создайте вебхук, введя имя вебхука и выбрав Fluent Form, который вы хотите "
+"подключить."
+
+msgid "Fluent Form"
+msgstr "Fluent Form"
+
+msgid "Please enter a Webhook name and select a Fluent Form."
+msgstr "Пожалуйста, введите имя вебхука и выберите Fluent Form."
+
+msgid "GSheetConnector for Fluent Forms"
+msgstr "GSheetConnector для Fluent Forms"
 
 msgid "Settings"
 msgstr "Настройки"
@@ -123,6 +159,9 @@ msgstr "Ежемесячно"
 
 msgid "Last Month"
 msgstr "В прошлом месяце"
+
+msgid "Last 30 Days"
+msgstr "Последние 30 дней"
 
 msgid "Yearly"
 msgstr "Ежегодно"
@@ -843,6 +882,9 @@ msgstr "Отмена"
 msgid "Invalid security token"
 msgstr "Недействительный токен безопасности"
 
+msgid "You do not have permission to install plugin"
+msgstr "У вас нет разрешения на установку плагина"
+
 msgid "Invalid plugin data"
 msgstr "Недействительные данные плагина"
 
@@ -908,6 +950,9 @@ msgstr "Ручная конфигурация Google Sheets"
 
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "Подключите свою таблицу Google, введя необходимую информацию о таблице."
+
+msgid "Google Spreadsheet name"
+msgstr "Название Google Spreadsheet"
 
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr "Введите точное название вашей таблицы Google (как показано в Google Sheets)."
@@ -1013,17 +1058,11 @@ msgstr ""
 "Автоматически настройте свои Google Sheets и начните синхронизировать отправки "
 "форм в реальном времени."
 
-msgid "Sheet Name"
-msgstr "Имя Таблицы"
-
 msgid "Select"
 msgstr "Выбрать"
 
 msgid "Create New"
 msgstr "Создать новый"
-
-msgid "Sheet Tab Name"
-msgstr "Имя вкладки таблицы"
 
 msgid "Fetch Sheets"
 msgstr "Получить таблицы"
@@ -1242,6 +1281,24 @@ msgstr "Выберите дату"
 msgid "Pick Time"
 msgstr "Выберите время"
 
+msgid "Feed not found."
+msgstr "Лента не найдена."
+
+msgid "The form for this feed could not be found."
+msgstr "Форма для этого фида не найдена."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "Импортируемый файл недействителен или не может быть загружен."
+
+msgid "%d feed imported."
+msgstr "%d фид(ов) импортировано."
+
+msgid "%d feed skipped."
+msgstr "%d фид пропущен."
+
+msgid "Your fields do not match this form. Missing on the selected form: %s"
+msgstr "Ваши поля не соответствуют этой форме. Отсутствует в выбранной форме: %s"
+
 msgid "Existing Client / Secret Key (Auto Setup)."
 msgstr "Существующий клиент / Секретный ключ (Автонастройка)."
 
@@ -1292,6 +1349,9 @@ msgstr "+ Добавить Form Feed"
 msgid "- Close Form Feed"
 msgstr "- Закрыть Form Feed"
 
+msgid "Import"
+msgstr "Импорт"
+
 msgid "Create Sheet Sync Feeds"
 msgstr "Создать ленты синхронизации таблиц"
 
@@ -1323,6 +1383,9 @@ msgstr "Предварительный просмотр формы"
 msgid "Edit feed"
 msgstr "Редактировать ленту"
 
+msgid "Unable to export feed. Please try again."
+msgstr "Не удалось экспортировать фид. Попробуйте снова."
+
 msgid "Delete feed"
 msgstr "Удалить ленту"
 
@@ -1337,6 +1400,30 @@ msgstr "« Назад"
 
 msgid "Next »"
 msgstr "Вперед »"
+
+msgid "Import Feed"
+msgstr "Импортировать фид"
+
+msgid "Unable to import feed. Please try again."
+msgstr "Не удалось импортировать фид. Попробуйте снова."
+
+msgid "Select the form to import this feed into."
+msgstr "Выберите форму, в которую необходимо импортировать этот фид."
+
+msgid "Upload JSON File"
+msgstr "Загрузить файл JSON"
+
+msgid "Click to select your .json file"
+msgstr "Нажмите, чтобы выбрать ваш файл .json"
+
+msgid "Google Sheet Connection Required"
+msgstr "Требуется подключение к Google Sheet"
+
+msgid "Connect this feed to a Google Sheet before changing its status to enabled."
+msgstr "Подключите этот фид к Google Sheet перед изменением его статуса на активный."
+
+msgid "Connect Feed"
+msgstr "Подключить фид"
 
 msgid "Delete Feed"
 msgstr "Удалить ленту"
@@ -1441,9 +1528,6 @@ msgstr "Посмотреть типы лицензий"
 
 msgid "Compare Features"
 msgstr "Сравнить функции"
-
-msgid "GSheetConnector for Fluent Forms"
-msgstr "GSheetConnector для Fluent Forms"
 
 msgid "v"
 msgstr "v"
@@ -1591,6 +1675,136 @@ msgstr "Настройки бета-версии успешно обновлен
 
 msgid "Feed List with Connected Sheets"
 msgstr "Список фидов с подключенными таблицами"
+
+msgid "The requested webhook could not be found."
+msgstr "Запрашиваемый вебхук не найден."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "Форму для этого вебхука не удалось загрузить."
+
+msgid "Form Field"
+msgstr "Поле формы"
+
+msgid "Select a field"
+msgstr "Выберите поле"
+
+msgid "Webhook Key"
+msgstr "Ключ вебхука"
+
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Пожалуйста, попробуйте еще раз."
+
+msgid "Back to List"
+msgstr "Назад к списку"
+
+msgid "Edit Webhook Feed"
+msgstr "Редактировать вебхук фид"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "Выберите форму и укажите, куда будут отправляться её записи."
+
+msgid "Documentation"
+msgstr "Документация"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "Введите имя вебхука и URL, чтобы активировать этот вебхук."
+
+msgid "Enable Webhook Feed"
+msgstr "Включить вебхук фид"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "Включите, чтобы отправить данные формы на URL вебхука."
+
+msgid "Webhook Name"
+msgstr "Имя вебхука"
+
+msgid "Enter webhook name"
+msgstr "Введите имя вебхука"
+
+msgid "Please fill out this field"
+msgstr "Пожалуйста, заполните это поле"
+
+msgid "Webhook URL"
+msgstr "URL вебхука"
+
+msgid "Method"
+msgstr "Метод"
+
+msgid "Form Field Mapping"
+msgstr "Сопоставление полей формы"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "Соответствуйте каждому полю формы с ключом, который ожидает ваш вебхук."
+
+msgid "Maps to"
+msgstr "Соответствует"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "Перенос слов"
+
+msgid "Webhook Notes"
+msgstr "Заметки о вебхуке"
+
+msgid "Keep your webhook URL private."
+msgstr "Держите ваш URL вебхука в секрете."
+
+msgid "The webhook URL must start with https://"
+msgstr "URL вебхука должен начинаться с https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "Выберите форму перед сопоставлением её полей."
+
+msgid "Each webhook key should be unique."
+msgstr "Каждый ключ вебхука должен быть уникальным."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"Включите опцию \"Включить вебхук\", иначе записи не будут отправлены. Убедитесь, "
+"что URL вебхука не пустой, в противном случае вы не сможете активировать его."
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools and "
+"CRM platforms. Do not use WordWrap with these, because the data will be sent blank."
+msgstr ""
+"Отправляет запись как структурированные данные в формате JSON. Используйте это для "
+"инструментов автоматизации и CRM платформ. Не используйте WordWrap с этими, потому "
+"что данные будут отправлены пустыми."
+
+msgid "WordWrap:"
+msgstr "Перенос слов:"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"Разбивает длинные тексты на более короткие строки, чтобы их было легче читать. "
+"Используйте это для текстовых сообщений в мессенджерах."
+
+msgid "To Test:"
+msgstr "Чтобы протестировать:"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "Вставьте URL из %s, затем отправьте форму."
+
+msgid "Sending..."
+msgstr "Отправка..."
+
+msgid "Send Test Data"
+msgstr "Отправить тестовые данные"
+
+msgid "Saving..."
+msgstr "Сохранение..."
 
 msgid "Sheet URL"
 msgstr "URL Таблицы"
@@ -1882,6 +2096,9 @@ msgstr "Общие настройки"
 msgid "Version Control"
 msgstr "Контроль версий"
 
+msgid "Webhooks"
+msgstr "Вебхуки"
+
 msgid "You do not have permission to access this page."
 msgstr "У вас нет разрешения на доступ к этой странице."
 
@@ -2161,6 +2378,58 @@ msgstr "Файл"
 
 msgid "No error logs found."
 msgstr "Логи ошибок не найдены."
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Вебхуки ленты успешно удалены."
+
+msgid "Webhooks Integrations"
+msgstr "Интеграции вебхуков"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Добавить вебхук ленты"
+
+msgid "- Close"
+msgstr "- Закрыть"
+
+msgid "Enter Webhook Name"
+msgstr "Введите имя вебхука"
+
+msgid "Please select this field"
+msgstr "Пожалуйста, выберите это поле"
+
+msgid "No webhooks found."
+msgstr "Вебхуки не найдены."
+
+msgid "URL not set"
+msgstr "URL не установлен"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "Установите URL вебхука, чтобы активировать этот вебхук."
+
+msgid "Enable or disable this webhook"
+msgstr "Включить или отключить этот вебхук"
+
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "%d webhook"
+msgstr "%d вебхук"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "Разблокировать несколько вебхуков фидов"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+msgstr ""
+"Бесплатная версия включает один вебхук фид. Обновите до Pro, чтобы соединить "
+"больше форм и отправлять записи в несколько интеграционных сервисов."
+
+msgid "Delete Webhook Feed"
+msgstr "Удалить вебхук фид"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "Вы уверены, что хотите удалить этот вебхук фид?"
 
 msgid ""
 "Your Google connection for <strong>GSheetConnector for FluentForm</strong> is "
@@ -2529,3 +2798,79 @@ msgid ""
 msgstr ""
 "В данный момент подключено как %s. Запомните эту учетную запись, вам нужно будет "
 "снова войти с ней."
+
+msgid "You do not have permission to manage webhooks."
+msgstr "У вас нет разрешения на управление вебхуками."
+
+msgid "Webhook feed not found."
+msgstr "Лента вебхука не найдена."
+
+msgid "Invalid webhook ID."
+msgstr "Неверный ID вебхука."
+
+msgid "The selected form could not be loaded."
+msgstr "Выбранную форму не удалось загрузить."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Имя и URL вебхука ленты обязательны."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "Введите корректный публичный HTTPS URL."
+
+msgid "Choose a supported webhook format."
+msgstr "Выберите поддерживаемый формат вебхука."
+
+msgid "Invalid field mapping data."
+msgstr "Неверные данные сопоставления полей."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr "Выберите поле формы и введите ключ вебхука для каждого сопоставления."
+
+msgid "Each webhook key must be unique."
+msgstr "Каждый ключ вебхука должен быть уникальным."
+
+msgid "Each form field can only be mapped once."
+msgstr "Каждое поле формы может быть сопоставлено только один раз."
+
+msgid "Add at least one form field mapping."
+msgstr "Добавьте как минимум одно сопоставление поля формы."
+
+msgid "The selected form does not exist or has no fields."
+msgstr "Выбранная форма не существует или не содержит полей."
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"Бесплатная версия поддерживает только один вебхук фид. Обновите до Pro-версии, "
+"чтобы создать несколько вебхук фидов."
+
+msgid "Webhook feed saved successfully."
+msgstr "Webhook фид успешно сохранён."
+
+msgid "Webhook Feed updated successfully."
+msgstr "Вебхука ленты успешно обновлена."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "Включите вебхук фид, чтобы отправить тестовые данные."
+
+msgid "Sample value for %s"
+msgstr "Пример значения для %s"
+
+msgid "Test data sent successfully."
+msgstr "Тестовые данные успешно отправлены."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "Установите URL вебхука перед активацией этого вебхука."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "URL вебхука вернул HTTP статус %d."
+
+msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+
+msgid "Send your Fluent Forms data to your Google Sheets."
+msgstr "Отправьте ваши данные Fluent Forms в ваши Google Sheets."
+
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

@@ -11,7 +11,6 @@
   }
 
   if (typeof Chart !== "undefined") {
-    // Draws the total in the middle of the doughnut.
     Chart.register({
       id: "gscfffDoughnutCenterText",
       afterDraw: function (chart) {
@@ -163,6 +162,7 @@
    * Form filter, period selector and custom date range all re-fetch the stat
    * counts + chart data and refresh the cards and both charts in place.
    */
+
   function initDashboardFilter() {
     var filterForm = byId("gscfff-entries-filter-form");
     var nonceField = byId("gscfff-dashboard-stats-nonce");
@@ -226,5 +226,4 @@
       refresh();
     });
   }
-
 })();

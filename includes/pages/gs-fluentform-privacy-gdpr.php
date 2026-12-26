@@ -6,19 +6,19 @@
  * phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
  */
 $gscfff_privacy_settings = get_option('gscfff_free_privacy_settings', array(
-	'privacy'  => array('enabled' => 1, 'text' => '', 'page_id' => 0),
-	'gdpr'     => array('enabled' => 1, 'text' => '', 'page_id' => 0),
-	'branding' => array('enabled' => 1, 'display' => 'visible', 'nofollow' => 1),
+	'privacy'  => array('enabled' => 0, 'text' => '', 'page_id' => 0),
+	'gdpr'     => array('enabled' => 0, 'text' => '', 'page_id' => 0),
+	'branding' => array('enabled' => 0, 'display' => 'visible', 'nofollow' => 1),
 ));
 
 $gscfff_privacy = wp_parse_args($gscfff_privacy_settings['privacy'] ?? array(), array(
-	'enabled' => 1,
+	'enabled' => 0,
 	'text'    => '',
 	'page_id' => 0,
 ));
 
 $gscfff_gdpr = wp_parse_args($gscfff_privacy_settings['gdpr'] ?? array(), array(
-	'enabled' => 1,
+	'enabled' => 0,
 	'text'    => '',
 	'page_id' => 0,
 ));
@@ -27,7 +27,7 @@ $gscfff_branding = wp_parse_args(
 	isset($gscfff_privacy_settings['branding']) && is_array($gscfff_privacy_settings['branding'])
 		? $gscfff_privacy_settings['branding']
 		: array(),
-	array('enabled' => 1, 'display' => 'visible', 'nofollow' => 1)
+	array('enabled' => 0, 'display' => 'visible', 'nofollow' => 1)
 );
 
 $gscfff_google_link = '<a href="' . esc_url('https://policies.google.com/privacy') . '" target="_blank" rel="noopener noreferrer">'
@@ -326,14 +326,12 @@ $gscfff_gdpr_text    = $gscfff_gdpr['text'] ?: $gscfff_default_gdpr_text;
 									'[fluentform id="' . absint($gscfff_forms[0]->id) . '"]'
 								);
 
-								// Remove the "Basic Fields" heading from the preview.
 								$gscfff_form_html = preg_replace(
 									'/<h[1-6][^>]*>\s*Basic Fields\s*<\/h[1-6]>/i',
 									'',
 									$gscfff_form_html
 								);
 
-								// Form markup is generated and escaped by Fluent Forms; kses would strip form controls.
 								echo $gscfff_form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							} else {
 							?>

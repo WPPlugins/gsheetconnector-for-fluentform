@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 11:08+0530\n"
-"PO-Revision-Date: 2026-11-19 12:09+0530\n"
+"POT-Creation-Date: 2026-12-26 12:38+0530\n"
+"PO-Revision-Date: 2026-12-26 14:51+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: ja <noreply@poforge.com>\n"
 "Language: ja\n"
@@ -11,16 +11,49 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 
-msgid "Last 30 Days"
-msgstr "過去30日"
+msgid "You do not have permission to update plugins"
+msgstr "プラグインを更新する権限がありません"
 
-msgid "Google Spreadsheet name"
-msgstr "Google スプレッドシート名"
+msgid "Please select a form."
+msgstr "フォームを選択してください。"
 
-msgid "Fluent Forms - GSheetConnector"
-msgstr "Fluent Forms - GSheetConnector"
+msgid "The selected form name does not match the form this feed was exported from."
+msgstr ""
+"選択したフォーム名は、このフィードがエクスポートされたフォームと一致しません。"
+
+msgid "Export feed"
+msgstr "フィードをエクスポート"
+
+msgid "Upload a GSheetConnector for FluentForm feed file to import."
+msgstr ""
+"インポートするためのGSheetConnectorのFluentFormフィードファイルをアップロードしてく"
+"ださい。"
+
+msgid "Please select a form and a .json file."
+msgstr "フォームと.jsonファイルを選択してください。"
+
+msgid "Send Fluent Forms data to external services with webhooks."
+msgstr "ウェブフックを使用してFluent Formsデータを外部サービスに送信します。"
+
+msgid "Configure webhook feeds to send your Fluent Forms submissions"
+msgstr "Fluent Formsの送信を送信するためにウェブフックフィードを構成します"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Fluent Form you want "
+"to connect."
+msgstr ""
+"ウェブフック名を入力し、接続したいFluent Formを選択してウェブフックを作成します。"
+
+msgid "Fluent Form"
+msgstr "Fluent Form"
+
+msgid "Please enter a Webhook name and select a Fluent Form."
+msgstr "ウェブフック名を入力し、Fluent Formを選択してください。"
+
+msgid "GSheetConnector for Fluent Forms"
+msgstr "Fluent Forms用のGSheetConnector"
 
 msgid "Settings"
 msgstr "設定"
@@ -122,6 +155,9 @@ msgstr "月間"
 
 msgid "Last Month"
 msgstr "先月"
+
+msgid "Last 30 Days"
+msgstr "過去30日"
 
 msgid "Yearly"
 msgstr "年次"
@@ -829,8 +865,14 @@ msgstr "キャンセル"
 msgid "Invalid security token"
 msgstr "無効なセキュリティトークン"
 
+msgid "You do not have permission to install plugin"
+msgstr "プラグインをインストールする権限がありません"
+
 msgid "Invalid plugin data"
 msgstr "無効なプラグインデータ"
+
+msgid "Invalid download URL"
+msgstr "無効なダウンロードURL"
 
 msgid "Upgrade failed: "
 msgstr "アップグレードに失敗しました: "
@@ -892,6 +934,9 @@ msgstr "手動 Google Sheets 設定"
 
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "必要なシート情報を入力して、Google シートを接続します。"
+
+msgid "Google Spreadsheet name"
+msgstr "Google スプレッドシート名"
 
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr ""
@@ -997,17 +1042,11 @@ msgid ""
 "real time."
 msgstr "Google Sheets を自動的に設定し、フォーム送信をリアルタイムで同期し始めます。"
 
-msgid "Sheet Name"
-msgstr "シート名"
-
 msgid "Select"
 msgstr "選択"
 
 msgid "Create New"
 msgstr "新規作成"
-
-msgid "Sheet Tab Name"
-msgstr "シートタブ名"
 
 msgid "Fetch Sheets"
 msgstr "シートを取得"
@@ -1223,6 +1262,26 @@ msgstr "日付を選択"
 msgid "Pick Time"
 msgstr "時間を選択"
 
+msgid "Feed not found."
+msgstr "フィードが見つかりません。"
+
+msgid "The form for this feed could not be found."
+msgstr "このフィードのフォームが見つかりませんでした。"
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "インポートファイルが無効であるか、アップロードできませんでした。"
+
+msgid "%d feed imported."
+msgstr "%d 件のフィードがインポートされました。"
+
+msgid "%d feed skipped."
+msgstr "%d フィードがスキップされました。"
+
+msgid "Your fields do not match this form. Missing on the selected form: %s"
+msgstr ""
+"あなたのフィールドはこのフォームと一致しません。選択したフォームで不足しているも"
+"の: %s"
+
 msgid "Existing Client / Secret Key (Auto Setup)."
 msgstr "既存のクライアント / シークレットキー (自動設定)."
 
@@ -1273,6 +1332,9 @@ msgstr "+ フォームフィードを追加"
 msgid "- Close Form Feed"
 msgstr "- フォームフィードを閉じる"
 
+msgid "Import"
+msgstr "インポート"
+
 msgid "Create Sheet Sync Feeds"
 msgstr "シート同期フィードを作成"
 
@@ -1304,6 +1366,9 @@ msgstr "フォームをプレビュー"
 msgid "Edit feed"
 msgstr "フィードを編集"
 
+msgid "Unable to export feed. Please try again."
+msgstr "フィードのエクスポートに失敗しました。もう一度お試しください。"
+
 msgid "Delete feed"
 msgstr "フィードを削除"
 
@@ -1318,6 +1383,30 @@ msgstr "« 前"
 
 msgid "Next »"
 msgstr "次 »"
+
+msgid "Import Feed"
+msgstr "フィードをインポート"
+
+msgid "Unable to import feed. Please try again."
+msgstr "フィードのインポートに失敗しました。もう一度お試しください。"
+
+msgid "Select the form to import this feed into."
+msgstr "このフィードをインポートするフォームを選択してください。"
+
+msgid "Upload JSON File"
+msgstr "JSON ファイルをアップロード"
+
+msgid "Click to select your .json file"
+msgstr ".json ファイルを選択するにはクリックしてください"
+
+msgid "Google Sheet Connection Required"
+msgstr "Google シート接続が必要です"
+
+msgid "Connect this feed to a Google Sheet before changing its status to enabled."
+msgstr "このフィードを有効にする前に Google シートに接続してください。"
+
+msgid "Connect Feed"
+msgstr "フィード接続"
 
 msgid "Delete Feed"
 msgstr "フィードを削除"
@@ -1419,9 +1508,6 @@ msgstr "ライセンスタイプを見る"
 
 msgid "Compare Features"
 msgstr "機能を比較する"
-
-msgid "GSheetConnector for Fluent Forms"
-msgstr "Fluent Forms用のGSheetConnector"
 
 msgid "v"
 msgstr "v"
@@ -1566,6 +1652,137 @@ msgstr "ベータ設定が正常に更新されました。"
 
 msgid "Feed List with Connected Sheets"
 msgstr "接続済みシートのフィード一覧"
+
+msgid "The requested webhook could not be found."
+msgstr "要求されたウェブフックが見つかりませんでした。"
+
+msgid "The form for this webhook could not be loaded."
+msgstr "このウェブフック用のフォームを読み込むことができませんでした。"
+
+msgid "Form Field"
+msgstr "フォームフィールド"
+
+msgid "Select a field"
+msgstr "フィールドを選択"
+
+msgid "Webhook Key"
+msgstr "ウェブフックキー"
+
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+msgid "Back to List"
+msgstr "リストに戻る"
+
+msgid "Edit Webhook Feed"
+msgstr "Webhook フィードを編集"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "フォームを選択し、そのエントリーが送信される場所を設定してください。"
+
+msgid "Documentation"
+msgstr "ドキュメント"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "ウェブフック名とURLを入力して、このウェブフックを有効にしてください。"
+
+msgid "Enable Webhook Feed"
+msgstr "Webhook フィードを有効にする"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "フォームデータを webhook URL に送信するにはオンにしてください。"
+
+msgid "Webhook Name"
+msgstr "ウェブフック名"
+
+msgid "Enter webhook name"
+msgstr "ウェブフック名を入力"
+
+msgid "Please fill out this field"
+msgstr "このフィールドを入力してください"
+
+msgid "Webhook URL"
+msgstr "ウェブフックURL"
+
+msgid "Method"
+msgstr "メソッド"
+
+msgid "Form Field Mapping"
+msgstr "フォームフィールドマッピング"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "各フォームフィールドをWebhookが期待するキーと一致させてください。"
+
+msgid "Maps to"
+msgstr "マップ先"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "ワードラップ"
+
+msgid "Webhook Notes"
+msgstr "ウェブフックノート"
+
+msgid "Keep your webhook URL private."
+msgstr "ウェブフックURLは非公開にしてください。"
+
+msgid "The webhook URL must start with https://"
+msgstr "ウェブフックURLはhttps://で始まる必要があります。"
+
+msgid "Select a form before mapping its fields."
+msgstr "フィールドをマッピングする前にフォームを選択してください。"
+
+msgid "Each webhook key should be unique."
+msgstr "各ウェブフックキーは一意であるべきです。"
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"ウェブフックを有効にするには、ウェブフックを有効にしてください。さもなければ、エン"
+"トリーは送信されません。ウェブフックURLが空でないことを確認してください。そうでなけ"
+"れば、有効にすることができません。"
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools and "
+"CRM platforms. Do not use WordWrap with these, because the data will be sent blank."
+msgstr ""
+"エントリを構造化データとして JSON 形式で送信します。自動化ツールや CRM プラット"
+"フォームに使用します。データが空白で送信されないように、WordWrap を使用しないでくだ"
+"さい。"
+
+msgid "WordWrap:"
+msgstr "ワードラップ："
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"長いテキストを短い行に分割し、読みやすくします。メッセージプラットフォームのテキス"
+"トメッセージに使用します。"
+
+msgid "To Test:"
+msgstr "テストするには："
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "%sからURLを貼り付けて、フォームを送信してください。"
+
+msgid "Sending..."
+msgstr "送信中..."
+
+msgid "Send Test Data"
+msgstr "テストデータを送信"
+
+msgid "Saving..."
+msgstr "保存中..."
 
 msgid "Sheet URL"
 msgstr "シート URL"
@@ -1854,6 +2071,9 @@ msgstr "一般設定"
 msgid "Version Control"
 msgstr "バージョン管理"
 
+msgid "Webhooks"
+msgstr "ウェブフック"
+
 msgid "You do not have permission to access this page."
 msgstr "このページにアクセスする権限がありません。"
 
@@ -2132,6 +2352,58 @@ msgstr "ファイル"
 
 msgid "No error logs found."
 msgstr "エラーログは見つかりませんでした。"
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Webhookフィードが正常に削除されました。"
+
+msgid "Webhooks Integrations"
+msgstr "Webhook 統合"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Webhookフィードを追加"
+
+msgid "- Close"
+msgstr "- 閉じる"
+
+msgid "Enter Webhook Name"
+msgstr "Webhook 名を入力してください"
+
+msgid "Please select this field"
+msgstr "このフィールドを選択してください"
+
+msgid "No webhooks found."
+msgstr "ウェブフックが見つかりませんでした。"
+
+msgid "URL not set"
+msgstr "URLが設定されていません"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "このウェブフックを有効にするには、ウェブフックURLを設定してください。"
+
+msgid "Enable or disable this webhook"
+msgstr "このウェブフックを有効または無効にします"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "%d webhook"
+msgstr "%dウェブフック"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "複数の webhook フィードを解除"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+msgstr ""
+"無料版には1つの webhook フィードが含まれています。Pro にアップグレードして、複数の"
+"フォームを接続し、複数の統合サービスにエントリを送信してください。"
+
+msgid "Delete Webhook Feed"
+msgstr "Webhook フィードを削除"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "この webhook フィードを削除してもよろしいですか？"
 
 msgid ""
 "Your Google connection for <strong>GSheetConnector for FluentForm</strong> is "
@@ -2489,3 +2761,80 @@ msgid ""
 msgstr ""
 "現在 %s として接続されています。このアカウントをメモしておいてください。再びサイン"
 "インする必要があります。"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "ウェブフックを管理する権限がありません。"
+
+msgid "Webhook feed not found."
+msgstr "ウェブフックフィードが見つかりません。"
+
+msgid "Invalid webhook ID."
+msgstr "無効なウェブフックIDです。"
+
+msgid "The selected form could not be loaded."
+msgstr "選択したフォームを読み込むことができませんでした。"
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Webhookフィード名とURLは必須です。"
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "有効な公開HTTPS URLを入力してください。"
+
+msgid "Choose a supported webhook format."
+msgstr "サポートされているウェブフックフォーマットを選択してください。"
+
+msgid "Invalid field mapping data."
+msgstr "無効なフィールドマッピングデータです。"
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr ""
+"フォームフィールドを選択し、各マッピングにウェブフックキーを入力してください。"
+
+msgid "Each webhook key must be unique."
+msgstr "各ウェブフックキーは一意でなければなりません。"
+
+msgid "Each form field can only be mapped once."
+msgstr "各フォームフィールドは一度のみマッピングできます。"
+
+msgid "Add at least one form field mapping."
+msgstr "少なくとも1つのフォームフィールドマッピングを追加してください。"
+
+msgid "The selected form does not exist or has no fields."
+msgstr "選択したフォームは存在しないか、フィールドがありません。"
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"無料版では、1つの webhook フィードのみがサポートされています。複数の webhook フィー"
+"ドを作成するには Pro バージョンにアップグレードしてください。"
+
+msgid "Webhook feed saved successfully."
+msgstr "Webhook フィードが正常に保存されました。"
+
+msgid "Webhook Feed updated successfully."
+msgstr "Webhookフィードが正常に更新されました。"
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "テストデータを送信するには、Webhook フィードを有効にしてください。"
+
+msgid "Sample value for %s"
+msgstr "%sのサンプル値"
+
+msgid "Test data sent successfully."
+msgstr "テストデータが正常に送信されました。"
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "このウェブフックを有効にする前に、ウェブフックURLを設定してください。"
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "ウェブフックURLがHTTPステータス%dを返しました。"
+
+msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+
+msgid "Send your Fluent Forms data to your Google Sheets."
+msgstr "Fluent Forms データを Google Sheets に送信します。"
+
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

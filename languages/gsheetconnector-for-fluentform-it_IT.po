@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 11:08+0530\n"
-"PO-Revision-Date: 2026-11-19 12:12+0530\n"
+"POT-Creation-Date: 2026-12-26 12:38+0530\n"
+"PO-Revision-Date: 2026-12-26 14:49+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: it_IT <noreply@poforge.com>\n"
 "Language: it_IT\n"
@@ -11,16 +11,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 
-msgid "Last 30 Days"
-msgstr "Ultimi 30 Giorni"
-
-msgid "Google Spreadsheet name"
-msgstr "Nome del Google Spreadsheet"
-
-msgid "Fluent Forms - GSheetConnector"
-msgstr "Fluent Forms - GSheetConnector"
+msgid "GSheetConnector for Fluent Forms"
+msgstr "GSheetConnector per Fluent Forms"
 
 msgid "Settings"
 msgstr "Impostazioni"
@@ -122,6 +116,9 @@ msgstr "Mensile"
 
 msgid "Last Month"
 msgstr "Ultimo mese"
+
+msgid "Last 30 Days"
+msgstr "Ultimi 30 Giorni"
 
 msgid "Yearly"
 msgstr "Annuale"
@@ -850,8 +847,17 @@ msgstr "Annulla"
 msgid "Invalid security token"
 msgstr "Token di sicurezza non valido"
 
+msgid "You do not have permission to install plugin"
+msgstr "Non hai il permesso di installare il plugin"
+
 msgid "Invalid plugin data"
 msgstr "Dati del plugin non validi"
+
+msgid "Invalid download URL"
+msgstr "URL di download non valido"
+
+msgid "You do not have permission to update plugins"
+msgstr "Non hai permessi per aggiornare i plugin"
 
 msgid "Upgrade failed: "
 msgstr "Aggiornamento fallito: "
@@ -915,6 +921,9 @@ msgstr "Configurazione Manuale di Google Sheets"
 
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "Collega il tuo Google Sheet inserendo le informazioni richieste sul foglio."
+
+msgid "Google Spreadsheet name"
+msgstr "Nome del Google Spreadsheet"
 
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr ""
@@ -1022,17 +1031,11 @@ msgstr ""
 "Configura automaticamente i tuoi Google Sheets e inizia a sincronizzare gli invii "
 "dei moduli in tempo reale."
 
-msgid "Sheet Name"
-msgstr "Nome del Foglio"
-
 msgid "Select"
 msgstr "Seleziona"
 
 msgid "Create New"
 msgstr "Crea Nuovo"
-
-msgid "Sheet Tab Name"
-msgstr "Nome della scheda"
 
 msgid "Fetch Sheets"
 msgstr "Recupera Sheets"
@@ -1252,6 +1255,33 @@ msgstr "Seleziona Data"
 msgid "Pick Time"
 msgstr "Seleziona Ora"
 
+msgid "Feed not found."
+msgstr "Feed non trovato."
+
+msgid "The form for this feed could not be found."
+msgstr "Il modulo per questo feed non può essere trovato."
+
+msgid "Please select a form."
+msgstr "Seleziona un modulo."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "Il file di importazione è invalido o non può essere caricato."
+
+msgid "%d feed imported."
+msgstr "%d feed importati."
+
+msgid "%d feed skipped."
+msgstr "%d feed saltati."
+
+msgid "The selected form name does not match the form this feed was exported from."
+msgstr ""
+"Il nome del modulo selezionato non corrisponde al modulo da cui è stata esportata "
+"questa feed."
+
+msgid "Your fields do not match this form. Missing on the selected form: %s"
+msgstr ""
+"I tuoi campi non corrispondono a questo modulo. Mancanti nel modulo selezionato: %s"
+
 msgid "Existing Client / Secret Key (Auto Setup)."
 msgstr "Cliente Esistente / Chiave Segreta (Impostazione Automatica)."
 
@@ -1302,6 +1332,9 @@ msgstr "+ Aggiungi Feed Modulo"
 msgid "- Close Form Feed"
 msgstr "- Chiudi Feed Modulo"
 
+msgid "Import"
+msgstr "Importa"
+
 msgid "Create Sheet Sync Feeds"
 msgstr "Crea Feed di Sincronizzazione del Foglio"
 
@@ -1333,6 +1366,12 @@ msgstr "Anteprima modulo"
 msgid "Edit feed"
 msgstr "Modifica feed"
 
+msgid "Export feed"
+msgstr "Esporta feed"
+
+msgid "Unable to export feed. Please try again."
+msgstr "Impossibile esportare il feed. Si prega di riprovare."
+
 msgid "Delete feed"
 msgstr "Elimina feed"
 
@@ -1347,6 +1386,37 @@ msgstr "« Precedente"
 
 msgid "Next »"
 msgstr "Successivo »"
+
+msgid "Import Feed"
+msgstr "Importa feed"
+
+msgid "Upload a GSheetConnector for FluentForm feed file to import."
+msgstr "Carica un file feed GSheetConnector per FluentForm da importare."
+
+msgid "Please select a form and a .json file."
+msgstr "Seleziona un modulo e un file .json."
+
+msgid "Unable to import feed. Please try again."
+msgstr "Impossibile importare il feed. Si prega di riprovare."
+
+msgid "Select the form to import this feed into."
+msgstr "Seleziona il modulo in cui importare questo feed."
+
+msgid "Upload JSON File"
+msgstr "Carica file JSON"
+
+msgid "Click to select your .json file"
+msgstr "Clicca per selezionare il tuo file .json"
+
+msgid "Google Sheet Connection Required"
+msgstr "Connessione Google Sheet Richiesta"
+
+msgid "Connect this feed to a Google Sheet before changing its status to enabled."
+msgstr ""
+"Collega questo feed a un Google Sheet prima di cambiarne lo stato in abilitato."
+
+msgid "Connect Feed"
+msgstr "Collega Feed"
 
 msgid "Delete Feed"
 msgstr "Elimina Feed"
@@ -1449,9 +1519,6 @@ msgstr "Visualizza Tipi di Licenza"
 
 msgid "Compare Features"
 msgstr "Confronta Funzionalità"
-
-msgid "GSheetConnector for Fluent Forms"
-msgstr "GSheetConnector per Fluent Forms"
 
 msgid "v"
 msgstr "v"
@@ -1600,6 +1667,139 @@ msgstr "Impostazioni beta aggiornate con successo."
 
 msgid "Feed List with Connected Sheets"
 msgstr "Elenco dei feed con fogli collegati"
+
+msgid "The requested webhook could not be found."
+msgstr "Il webhook richiesto non è stato trovato."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "Il modulo per questo webhook non è stato caricato."
+
+msgid "Form Field"
+msgstr "Campo del Modulo"
+
+msgid "Select a field"
+msgstr "Seleziona un campo"
+
+msgid "Webhook Key"
+msgstr "Chiave Webhook"
+
+msgid "Something went wrong. Please try again."
+msgstr "Qualcosa è andato storto. Riprova."
+
+msgid "Back to List"
+msgstr "Torna alla lista"
+
+msgid "Edit Webhook Feed"
+msgstr "Modifica Feed Webhook"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "Scegli un modulo e imposta dove inviare le sue voci."
+
+msgid "Documentation"
+msgstr "Documentazione"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "Inserisci il nome e l'URL del webhook per abilitare questo webhook."
+
+msgid "Enable Webhook Feed"
+msgstr "Abilita Feed Webhook"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "Attiva per inviare i dati del modulo all'URL del webhook."
+
+msgid "Webhook Name"
+msgstr "Nome Webhook"
+
+msgid "Enter webhook name"
+msgstr "Inserisci il nome del webhook"
+
+msgid "Please fill out this field"
+msgstr "Compila questo campo"
+
+msgid "Webhook URL"
+msgstr "URL Webhook"
+
+msgid "Method"
+msgstr "Metodo"
+
+msgid "Form Field Mapping"
+msgstr "Mappatura Campo del Modulo"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "Abbina ogni campo del modulo con la chiave che il tuo webhook si aspetta."
+
+msgid "Maps to"
+msgstr "Mappa a"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "WordWrap"
+
+msgid "Webhook Notes"
+msgstr "Note sul Webhook"
+
+msgid "Send Fluent Forms data to external services with webhooks."
+msgstr "Invia i dati di Fluent Forms a servizi esterni tramite webhook."
+
+msgid "Keep your webhook URL private."
+msgstr "Mantieni privato il tuo URL webhook."
+
+msgid "The webhook URL must start with https://"
+msgstr "L'URL del webhook deve iniziare con https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "Seleziona un modulo prima di mappare i suoi campi."
+
+msgid "Each webhook key should be unique."
+msgstr "Ogni chiave webhook dovrebbe essere unica."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"Attiva Abilita Webhook, altrimenti le voci non verranno inviate. Assicurati che "
+"l'URL del Webhook non sia vuoto, altrimenti non puoi attivarlo."
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools and "
+"CRM platforms. Do not use WordWrap with these, because the data will be sent blank."
+msgstr ""
+"Invia l'entry come dati strutturati in formato JSON. Usalo per strumenti di "
+"automazione e piattaforme CRM. Non usare WordWrap con questi, perché i dati "
+"verranno inviati vuoti."
+
+msgid "WordWrap:"
+msgstr "WordWrap:"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"Rompete il testo lungo in righe più brevi, in modo che sia più facile da leggere. "
+"Usalo per messaggi di testo nelle piattaforme di messaggistica."
+
+msgid "To Test:"
+msgstr "Per Testare:"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "Incolla un URL da %s, quindi invia il modulo."
+
+msgid "Sending..."
+msgstr "Invio..."
+
+msgid "Send Test Data"
+msgstr "Invia Dati di Test"
+
+msgid "Saving..."
+msgstr "Salvataggio..."
 
 msgid "Sheet URL"
 msgstr "URL del Foglio"
@@ -1896,6 +2096,9 @@ msgstr "Impostazioni Generali"
 msgid "Version Control"
 msgstr "Controllo Versione"
 
+msgid "Webhooks"
+msgstr "Webhooks"
+
 msgid "You do not have permission to access this page."
 msgstr "Non hai il permesso di accedere a questa pagina."
 
@@ -2177,6 +2380,71 @@ msgstr "File"
 
 msgid "No error logs found."
 msgstr "Nessun registro di errore trovato."
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Webhook Feed eliminato con successo."
+
+msgid "Webhooks Integrations"
+msgstr "Integrazioni Webhook"
+
+msgid "Configure webhook feeds to send your Fluent Forms submissions"
+msgstr "Configura i feed webhook per inviare le tue sottomissioni di Fluent Forms"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Aggiungi Webhook Feed"
+
+msgid "- Close"
+msgstr "- Chiudi"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Fluent Form you want "
+"to connect."
+msgstr ""
+"Crea un webhook inserendo un nome per il webhook e selezionando il modulo Fluent "
+"che vuoi connettere."
+
+msgid "Enter Webhook Name"
+msgstr "Inserisci il Nome del Webhook"
+
+msgid "Please select this field"
+msgstr "Seleziona questo campo"
+
+msgid "Fluent Form"
+msgstr "Fluent Form"
+
+msgid "No webhooks found."
+msgstr "Nessun webhook trovato."
+
+msgid "URL not set"
+msgstr "URL non impostato"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "Imposta l'URL del webhook per abilitare questo webhook."
+
+msgid "Enable or disable this webhook"
+msgstr "Abilita o disabilita questo webhook"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "%d webhook"
+msgstr "%d webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "Sblocca più feed webhook"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+msgstr ""
+"La versione gratuita include un feed webhook. Aggiorna a Pro per connettere più "
+"moduli e inviare voci a più servizi di integrazione."
+
+msgid "Delete Webhook Feed"
+msgstr "Elimina Feed Webhook"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "Sei sicuro di voler eliminare questo Feed webhook?"
 
 msgid ""
 "Your Google connection for <strong>GSheetConnector for FluentForm</strong> is "
@@ -2545,3 +2813,83 @@ msgid ""
 msgstr ""
 "Attualmente connesso come %s. Prendi nota di questo account, dovrai accedere di "
 "nuovo con esso."
+
+msgid "You do not have permission to manage webhooks."
+msgstr "Non hai il permesso di gestire i webhooks."
+
+msgid "Webhook feed not found."
+msgstr "Feed webhook non trovato."
+
+msgid "Invalid webhook ID."
+msgstr "ID webhook non valido."
+
+msgid "The selected form could not be loaded."
+msgstr "Il modulo selezionato non è stato caricato."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Il nome e l'URL del Webhook Feed sono obbligatori."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "Inserisci un URL pubblico HTTPS valido."
+
+msgid "Choose a supported webhook format."
+msgstr "Scegli un formato webhook supportato."
+
+msgid "Invalid field mapping data."
+msgstr "Dati di mappatura dei campi non validi."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr ""
+"Scegli un campo del modulo e inserisci una chiave webhook per ogni mappatura."
+
+msgid "Each webhook key must be unique."
+msgstr "Ogni chiave webhook deve essere unica."
+
+msgid "Each form field can only be mapped once."
+msgstr "Ogni campo del modulo può essere mappato solo una volta."
+
+msgid "Add at least one form field mapping."
+msgstr "Aggiungi almeno una mappatura di campo del modulo."
+
+msgid "Please enter a Webhook name and select a Fluent Form."
+msgstr "Inserisci un nome per il Webhook e seleziona un Fluent Form."
+
+msgid "The selected form does not exist or has no fields."
+msgstr "Il modulo selezionato non esiste o non ha campi."
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"La versione gratuita supporta solo un feed webhook. Aggiorna alla versione Pro per "
+"creare più feed webhook."
+
+msgid "Webhook feed saved successfully."
+msgstr "Feed webhook salvato con successo."
+
+msgid "Webhook Feed updated successfully."
+msgstr "Webhook Feed aggiornato con successo."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "Attiva Abilita Feed Webhook per inviare dati di test."
+
+msgid "Sample value for %s"
+msgstr "Valore di esempio per %s"
+
+msgid "Test data sent successfully."
+msgstr "Dati di test inviati correttamente."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "Imposta l'URL del webhook prima di abilitare questo webhook."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "L'URL del webhook ha restituito lo stato HTTP %d."
+
+msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+
+msgid "Send your Fluent Forms data to your Google Sheets."
+msgstr "Invia i tuoi dati di Fluent Forms ai tuoi Google Sheets."
+
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

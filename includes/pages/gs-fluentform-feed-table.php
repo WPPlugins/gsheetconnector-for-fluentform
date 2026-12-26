@@ -39,7 +39,7 @@ class GSCFFF_Free_Feed_Table
         );
 
         ob_start();
-?>
+        ?>
         <div class="gscfff-feed-table-wrap gscfff-scrolling">
             <table class="widefat gscfff-feed-list-table" cellspacing="0">
                 <thead>
@@ -50,41 +50,51 @@ class GSCFFF_Free_Feed_Table
                     </tr>
                 </thead>
                 <tbody>
-                    <?php if (empty($feeds)) : ?>
+                    <?php if (empty($feeds)): ?>
                         <tr>
-                            <td colspan="3"><?php esc_html_e('No Fluent Forms are connected with Google Sheets.', 'gsheetconnector-for-fluentform'); ?></td>
+                            <td colspan="3">
+                                <?php esc_html_e('No Fluent Forms are connected with Google Sheets.', 'gsheetconnector-for-fluentform'); ?>
+                            </td>
                         </tr>
-                    <?php else : ?>
-                        <?php foreach ($feeds as $feed) :
+                    <?php else: ?>
+                        <?php foreach ($feeds as $feed):
                             $details = maybe_unserialize($feed['sheet_details']);
                             if (!is_array($details)) {
                                 $details = json_decode((string) $feed['sheet_details'], true);
                             }
-                            $details    = is_array($details) ? $details : array();
-                            $sheet_id   = isset($details['sheet-id']) ? (string) $details['sheet-id'] : '';
-                            $tab_id     = isset($details['tab-id']) ? (string) $details['tab-id'] : '';
+                            $details = is_array($details) ? $details : array();
+                            $sheet_id = isset($details['sheet-id']) ? (string) $details['sheet-id'] : '';
+                            $tab_id = isset($details['tab-id']) ? (string) $details['tab-id'] : '';
                             $sheet_name = !empty($details['sheet-name']) ? $details['sheet-name'] : $sheet_id;
+                            // "Spreadsheet Name - Tab Name"; the tab is left out when unknown.
+                            $sheet_label = implode(' - ', array_filter(array(
+                                trim((string) $sheet_name),
+                                trim((string) ($details['sheet-tab-name'] ?? '')),
+                            ), 'strlen'));
 
                             // edit-feed.php rejects the request without this nonce.
                             $edit_url = wp_nonce_url(
                                 add_query_arg(array(
-                                    'page'    => 'fluentform-google-sheet-config',
-                                    'tab'     => 'google-sheet',
+                                    'page' => 'fluentform-google-sheet-config',
+                                    'tab' => 'google-sheet',
                                     'form_id' => (int) $feed['form_id'],
                                     'feed_id' => (int) $feed['id'],
                                 ), admin_url('admin.php')),
                                 'gscfff-ajax-nonce-feed',
                                 'gscfff-ajax-nonce-feed'
                             );
-                        ?>
+                            ?>
                             <tr>
-                                <td><?php echo esc_html('' !== (string) $feed['form_title'] ? $feed['form_title'] : '#' . (int) $feed['form_id']); ?></td>
+                                <td><?php echo esc_html('' !== (string) $feed['form_title'] ? $feed['form_title'] : '#' . (int) $feed['form_id']); ?>
+                                </td>
                                 <td><a href="<?php echo esc_url($edit_url); ?>"><?php echo esc_html($feed['feed_name']); ?></a></td>
                                 <td>
-                                    <?php if ('' !== $sheet_id) : ?>
-                                        <a target="_blank" rel="noopener noreferrer" href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($sheet_id) . '/edit#gid=' . rawurlencode($tab_id)); ?>"><?php echo esc_html($sheet_name); ?></a>
-                                    <?php else : ?>
-                                        <span class="gscfff-not-connected"><?php esc_html_e('Not connected', 'gsheetconnector-for-fluentform'); ?></span>
+                                    <?php if ('' !== $sheet_id): ?>
+                                        <a target="_blank" rel="noopener noreferrer"
+                                            href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($sheet_id) . '/edit#gid=' . rawurlencode($tab_id)); ?>"><?php echo esc_html($sheet_label); ?></a>
+                                    <?php else: ?>
+                                        <span
+                                            class="gscfff-not-connected"><?php esc_html_e('Not connected', 'gsheetconnector-for-fluentform'); ?></span>
                                     <?php endif; ?>
                                 </td>
                             </tr>
@@ -93,7 +103,7 @@ class GSCFFF_Free_Feed_Table
                 </tbody>
             </table>
         </div>
-<?php
+        <?php
         return ob_get_clean();
     }
 }

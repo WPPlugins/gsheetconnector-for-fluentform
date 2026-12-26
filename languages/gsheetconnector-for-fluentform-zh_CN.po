@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 11:08+0530\n"
-"PO-Revision-Date: 2026-11-19 12:07+0530\n"
+"POT-Creation-Date: 2026-12-26 12:38+0530\n"
+"PO-Revision-Date: 2026-12-26 14:51+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: zh_CN <noreply@poforge.com>\n"
 "Language: zh_CN\n"
@@ -11,16 +11,42 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 
-msgid "Last 30 Days"
-msgstr "过去30天"
+msgid "Invalid download URL"
+msgstr "无效的下载链接"
 
-msgid "Google Spreadsheet name"
-msgstr "Google 表格名称"
+msgid "Please select a form."
+msgstr "请选择一个表单。"
 
-msgid "Fluent Forms - GSheetConnector"
-msgstr "Fluent Forms - GSheetConnector"
+msgid "The selected form name does not match the form this feed was exported from."
+msgstr "选定的表单名称与此提要导出的表单不匹配。"
+
+msgid "Upload a GSheetConnector for FluentForm feed file to import."
+msgstr "上传一个 GSheetConnector 的 FluentForm 提要文件进行导入。"
+
+msgid "Please select a form and a .json file."
+msgstr "请选择一个表单和一个 .json 文件。"
+
+msgid "Send Fluent Forms data to external services with webhooks."
+msgstr "通过网络钩子将 Fluent Forms 数据发送到外部服务。"
+
+msgid "Configure webhook feeds to send your Fluent Forms submissions"
+msgstr "配置网络钩子提要以发送您的 Fluent Forms 提交"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Fluent Form you "
+"want to connect."
+msgstr "通过输入网络钩子名称和选择要连接的 Fluent Form 来创建一个网络钩子。"
+
+msgid "Fluent Form"
+msgstr "Fluent Form"
+
+msgid "Please enter a Webhook name and select a Fluent Form."
+msgstr "请输入一个网络钩子名称并选择一个 Fluent Form。"
+
+msgid "GSheetConnector for Fluent Forms"
+msgstr "Fluent Forms 的 GSheetConnector"
 
 msgid "Settings"
 msgstr "设置"
@@ -31,7 +57,7 @@ msgid ""
 msgstr "Google Sheet 连接器附加组件需要安装并激活 Fluent Form 插件。"
 
 msgid "Google Sheets"
-msgstr "Google 表格"
+msgstr "Google Sheets"
 
 msgid "Upgrade to Pro"
 msgstr "升级到 Pro"
@@ -118,6 +144,9 @@ msgstr "每月"
 
 msgid "Last Month"
 msgstr "上个月"
+
+msgid "Last 30 Days"
+msgstr "过去30天"
 
 msgid "Yearly"
 msgstr "每年"
@@ -796,8 +825,14 @@ msgstr "取消"
 msgid "Invalid security token"
 msgstr "无效的安全令牌"
 
+msgid "You do not have permission to install plugin"
+msgstr "您没有权限安装插件"
+
 msgid "Invalid plugin data"
 msgstr "无效的插件数据"
+
+msgid "You do not have permission to update plugins"
+msgstr "您没有权限更新插件"
 
 msgid "Upgrade failed: "
 msgstr "升级失败："
@@ -846,7 +881,7 @@ msgid "Form ID"
 msgstr "表单 ID"
 
 msgid "Feed Name"
-msgstr "Feed 名称"
+msgstr "订阅源名称"
 
 msgid "Form Name"
 msgstr "表单名称"
@@ -859,6 +894,9 @@ msgstr "手动 Google Sheets 配置"
 
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "通过输入所需的表格信息连接您的 Google 表格。"
+
+msgid "Google Spreadsheet name"
+msgstr "Google 表格名称"
 
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr "输入您的 Google 电子表格的确切名称（如 Google 表格中所示）。"
@@ -960,17 +998,11 @@ msgid ""
 "real time."
 msgstr "自动配置您的 Google Sheets，并开始实时同步表单提交。"
 
-msgid "Sheet Name"
-msgstr "表格名称"
-
 msgid "Select"
 msgstr "选择"
 
 msgid "Create New"
 msgstr "创建新建"
-
-msgid "Sheet Tab Name"
-msgstr "表格标签名称"
 
 msgid "Fetch Sheets"
 msgstr "获取表格"
@@ -1182,6 +1214,24 @@ msgstr "选择日期"
 msgid "Pick Time"
 msgstr "选择时间"
 
+msgid "Feed not found."
+msgstr "未找到数据源。"
+
+msgid "The form for this feed could not be found."
+msgstr "无法找到此提要的表单。"
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "导入文件无效或无法上传。"
+
+msgid "%d feed imported."
+msgstr "导入了 %d 个信息源。"
+
+msgid "%d feed skipped."
+msgstr "%d 个提要被跳过。"
+
+msgid "Your fields do not match this form. Missing on the selected form: %s"
+msgstr "您的字段与此表单不匹配。在选定的表单上缺少：%s"
+
 msgid "Existing Client / Secret Key (Auto Setup)."
 msgstr "现有客户端/密钥（自动设置）。"
 
@@ -1228,6 +1278,9 @@ msgstr "+ 添加表单数据"
 msgid "- Close Form Feed"
 msgstr "- 关闭表单数据"
 
+msgid "Import"
+msgstr "导入"
+
 msgid "Create Sheet Sync Feeds"
 msgstr "创建表格同步数据"
 
@@ -1257,6 +1310,12 @@ msgstr "预览表单"
 msgid "Edit feed"
 msgstr "编辑 feed"
 
+msgid "Export feed"
+msgstr "导出馈送"
+
+msgid "Unable to export feed. Please try again."
+msgstr "无法导出提要。请重试。"
+
 msgid "Delete feed"
 msgstr "删除 feed"
 
@@ -1271,6 +1330,30 @@ msgstr "« 上一页"
 
 msgid "Next »"
 msgstr "下一页 »"
+
+msgid "Import Feed"
+msgstr "导入 Feed"
+
+msgid "Unable to import feed. Please try again."
+msgstr "无法导入提要。请重试。"
+
+msgid "Select the form to import this feed into."
+msgstr "选择要将此提要导入的表单。"
+
+msgid "Upload JSON File"
+msgstr "上传 JSON 文件"
+
+msgid "Click to select your .json file"
+msgstr "点击选择您的 .json 文件"
+
+msgid "Google Sheet Connection Required"
+msgstr "需要 Google Sheet 连接"
+
+msgid "Connect this feed to a Google Sheet before changing its status to enabled."
+msgstr "在将其状态更改为启用之前，请将此提要连接到 Google Sheet。"
+
+msgid "Connect Feed"
+msgstr "连接提要"
 
 msgid "Delete Feed"
 msgstr "删除源"
@@ -1364,9 +1447,6 @@ msgstr "查看许可证类型"
 
 msgid "Compare Features"
 msgstr "比较功能"
-
-msgid "GSheetConnector for Fluent Forms"
-msgstr "Fluent Forms 的 GSheetConnector"
 
 msgid "v"
 msgstr "版本"
@@ -1507,6 +1587,133 @@ msgstr "Beta 设置成功更新。"
 
 msgid "Feed List with Connected Sheets"
 msgstr "已连接 Sheets 的 Feed 列表"
+
+msgid "The requested webhook could not be found."
+msgstr "请求的 Webhook 找不到。"
+
+msgid "The form for this webhook could not be loaded."
+msgstr "无法加载此 Webhook 的表单。"
+
+msgid "Form Field"
+msgstr "表单字段"
+
+msgid "Select a field"
+msgstr "选择一个字段"
+
+msgid "Webhook Key"
+msgstr "Webhook 密钥"
+
+msgid "Something went wrong. Please try again."
+msgstr "发生了错误。请重试。"
+
+msgid "Back to List"
+msgstr "返回列表"
+
+msgid "Edit Webhook Feed"
+msgstr "编辑 Webhook Feed"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "选择一个表单并设置其条目的发送位置。"
+
+msgid "Documentation"
+msgstr "文档"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "输入 Webhook 名称和 URL 以启用此 Webhook。"
+
+msgid "Enable Webhook Feed"
+msgstr "启用 Webhook Feed"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "打开以将表单数据发送到 webhook URL。"
+
+msgid "Webhook Name"
+msgstr "Webhook 名称"
+
+msgid "Enter webhook name"
+msgstr "输入 Webhook 名称"
+
+msgid "Please fill out this field"
+msgstr "请填写此字段"
+
+msgid "Webhook URL"
+msgstr "Webhook URL"
+
+msgid "Method"
+msgstr "方法"
+
+msgid "Form Field Mapping"
+msgstr "表单字段映射"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "将每个表单字段与您的 webhook 所期望的键匹配。"
+
+msgid "Maps to"
+msgstr "映射到"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "换行"
+
+msgid "Webhook Notes"
+msgstr "Webhook 注释"
+
+msgid "Keep your webhook URL private."
+msgstr "请保持您的 Webhook URL 私密。"
+
+msgid "The webhook URL must start with https://"
+msgstr "Webhook URL 必须以 https:// 开头。"
+
+msgid "Select a form before mapping its fields."
+msgstr "在映射字段之前，请选择一个表单。"
+
+msgid "Each webhook key should be unique."
+msgstr "每个 Webhook 密钥应为唯一。"
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"打开启用 Webhook，否则条目将无法发送。确保 Webhook URL 不能为空，否则无法打开。"
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools "
+"and CRM platforms. Do not use WordWrap with these, because the data will be sent "
+"blank."
+msgstr ""
+"以结构化数据的 JSON 格式发送条目。用于自动化工具和 CRM 平台。请勿在这些工具中使用 "
+"WordWrap，因为数据将发送为空。"
+
+msgid "WordWrap:"
+msgstr "换行："
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr "将长文本拆分为更短的行，以便更容易阅读。适用于消息平台中的文本消息。"
+
+msgid "To Test:"
+msgstr "测试："
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "从 %s 粘贴一个 URL，然后提交表单。"
+
+msgid "Sending..."
+msgstr "发送中..."
+
+msgid "Send Test Data"
+msgstr "发送测试数据"
+
+msgid "Saving..."
+msgstr "保存中..."
 
 msgid "Sheet URL"
 msgstr "表格 URL"
@@ -1772,6 +1979,9 @@ msgstr "常规设置"
 
 msgid "Version Control"
 msgstr "版本控制"
+
+msgid "Webhooks"
+msgstr "Webhooks"
 
 msgid "You do not have permission to access this page."
 msgstr "您没有权限访问此页面。"
@@ -2050,6 +2260,58 @@ msgstr "文件"
 msgid "No error logs found."
 msgstr "未找到错误日志。"
 
+msgid "Webhook Feed deleted successfully."
+msgstr "Webhook 数据源删除成功。"
+
+msgid "Webhooks Integrations"
+msgstr "Webhooks 集成"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ 添加 Webhook 数据源"
+
+msgid "- Close"
+msgstr "- 关闭"
+
+msgid "Enter Webhook Name"
+msgstr "输入 Webhook 名称"
+
+msgid "Please select this field"
+msgstr "请选择此字段"
+
+msgid "No webhooks found."
+msgstr "未找到 Webhook。"
+
+msgid "URL not set"
+msgstr "URL 未设置"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "设置 Webhook URL 以启用此 Webhook。"
+
+msgid "Enable or disable this webhook"
+msgstr "启用或禁用此 Webhook"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "%d webhook"
+msgstr "%d 个 Webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "解锁多个 webhook feeds"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+msgstr ""
+"免费版本包括一个 webhook feed。升级到专业版以连接更多表单并将条目发送到多个集成服"
+"务。"
+
+msgid "Delete Webhook Feed"
+msgstr "删除 Webhook Feed"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "您确定要删除此 webhook Feed 吗？"
+
 msgid ""
 "Your Google connection for <strong>GSheetConnector for FluentForm</strong> is "
 "missing or expired. Please authenticate to continue syncing data without "
@@ -2201,7 +2463,7 @@ msgstr ""
 "您的 Google 账户已成功连接。您现在可以安全自动地将表单条目与 Google Sheets 同步。"
 
 msgid "Create New Feed"
-msgstr "创建新 Feed"
+msgstr "创建新订阅源"
 
 msgid "Select Google Spreadsheet"
 msgstr "选择 Google 电子表格"
@@ -2291,7 +2553,7 @@ msgstr "自定义 API 凭证"
 msgid ""
 "Connect using your own Google Cloud Client ID and Client Secret for full "
 "authentication control."
-msgstr "使用您自己的 Google Cloud 客户端 ID 和客户端密钥进行完整的认证控制。"
+msgstr "使用您自己的 Google Cloud Client ID 和客户端密钥进行完整的认证控制。"
 
 msgid "Secure Authentication"
 msgstr "安全认证"
@@ -2379,3 +2641,77 @@ msgid ""
 "Currently connected as %s. Note this account, you will need to sign in with it "
 "again."
 msgstr "当前连接为 %s。请记下该账户，您需要再次使用它登录。"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "您没有权限管理 Webhook。"
+
+msgid "Webhook feed not found."
+msgstr "未找到 Webhook 数据源。"
+
+msgid "Invalid webhook ID."
+msgstr "无效的 Webhook ID。"
+
+msgid "The selected form could not be loaded."
+msgstr "无法加载所选表单。"
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Webhook 数据源名称和 URL 是必需的。"
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "输入有效的公共 HTTPS URL。"
+
+msgid "Choose a supported webhook format."
+msgstr "选择一个支持的 Webhook 格式。"
+
+msgid "Invalid field mapping data."
+msgstr "无效的字段映射数据。"
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr "选择一个表单字段并为每个映射输入 Webhook 密钥。"
+
+msgid "Each webhook key must be unique."
+msgstr "每个 Webhook 密钥必须唯一。"
+
+msgid "Each form field can only be mapped once."
+msgstr "每个表单字段只能映射一次。"
+
+msgid "Add at least one form field mapping."
+msgstr "添加至少一个表单字段映射。"
+
+msgid "The selected form does not exist or has no fields."
+msgstr "选定的表单不存在或没有字段。"
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr "免费版本仅支持一个 webhook feed。升级到专业版可创建多个 webhook feeds。"
+
+msgid "Webhook feed saved successfully."
+msgstr "Webhook feed 保存成功。"
+
+msgid "Webhook Feed updated successfully."
+msgstr "Webhook 数据源更新成功。"
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "打开启用 Webhook Feed 以发送测试数据。"
+
+msgid "Sample value for %s"
+msgstr "%s 的示例值"
+
+msgid "Test data sent successfully."
+msgstr "测试数据成功发送。"
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "在启用此 Webhook 之前，请设置 Webhook URL。"
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "Webhook URL 返回 HTTP 状态 %d。"
+
+msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+
+msgid "Send your Fluent Forms data to your Google Sheets."
+msgstr "将您的 Fluent Forms 数据发送到您的 Google Sheets。"
+
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

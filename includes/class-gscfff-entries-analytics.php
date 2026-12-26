@@ -34,6 +34,7 @@ class GSCFFF_Entries_Analytics
     /**
      * Whether the Fluent Forms submissions table exists.
      */
+
     private function table_exists()
     {
         global $wpdb;
@@ -48,6 +49,7 @@ class GSCFFF_Entries_Analytics
      * @param int $form_id 0 = every form.
      * @return string Prepared SQL fragment (no leading WHERE).
      */
+
     private function where($form_id)
     {
         global $wpdb;
@@ -62,19 +64,20 @@ class GSCFFF_Entries_Analytics
      * @param int $form_id 0 = every form.
      * @return array{all:int,unread:int,read:int}
      */
+
     public function gscfff_get_status_counts($form_id = 0)
     {
         global $wpdb;
 
         $counts = array('all' => 0, 'unread' => 0, 'read' => 0);
-        if (! $this->table_exists()) {
+        if (!$this->table_exists()) {
             return $counts;
         }
 
         $table = $this->table();
-        $where = $this->where((int) $form_id); // Already prepared in where().
+        $where = $this->where((int) $form_id);
 
-        $sql  = "SELECT status, COUNT(*) AS c FROM {$table} WHERE {$where} GROUP BY status";
+        $sql = "SELECT status, COUNT(*) AS c FROM {$table} WHERE {$where} GROUP BY status";
         $rows = $wpdb->get_results($sql, OBJECT); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
         foreach ((array) $rows as $row) {
@@ -83,8 +86,6 @@ class GSCFFF_Entries_Analytics
                 $counts['read'] += (int) $row->c;
             }
         }
-
-        // Anything not explicitly read counts as unread.
         $counts['unread'] = max(0, $counts['all'] - $counts['read']);
 
         return $counts;
@@ -94,6 +95,7 @@ class GSCFFF_Entries_Analytics
      * @param int $form_id 0 = every form.
      * @return int
      */
+
     public function gscfff_get_new_today_count($form_id = 0)
     {
         global $wpdb;
@@ -104,7 +106,7 @@ class GSCFFF_Entries_Analytics
 
         $table = $this->table();
         $where = $this->where((int) $form_id);
-        $sql   = "SELECT COUNT(*) FROM {$table} WHERE {$where} AND DATE(created_at) = %s";
+        $sql = "SELECT COUNT(*) FROM {$table} WHERE {$where} AND DATE(created_at) = %s";
 
         return (int) $wpdb->get_var(
             $wpdb->prepare($sql, current_time('Y-m-d')) // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -116,6 +118,7 @@ class GSCFFF_Entries_Analytics
      *
      * @return array<int, array{id:int,title:string,count:int}>
      */
+
     public function gscfff_get_forms_with_entries()
     {
         global $wpdb;
@@ -125,7 +128,7 @@ class GSCFFF_Entries_Analytics
         }
         // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $table = $this->table();
-        $rows  = $wpdb->get_results(
+        $rows = $wpdb->get_results(
             "SELECT f.id, f.title, COUNT(s.id) AS total
             FROM {$wpdb->prefix}fluentform_forms f
             LEFT JOIN {$table} s ON s.form_id = f.id AND s.status NOT IN ('trashed','spam')
@@ -137,7 +140,7 @@ class GSCFFF_Entries_Analytics
         $forms = array();
         foreach ((array) $rows as $row) {
             $forms[] = array(
-                'id'    => (int) $row->id,
+                'id' => (int) $row->id,
                 'title' => '' !== (string) $row->title ? $row->title : '#' . (int) $row->id,
                 'count' => (int) $row->total,
             );
@@ -154,6 +157,7 @@ class GSCFFF_Entries_Analytics
      *
      * @return array{labels:array,values:array}
      */
+
     public function gscfff_get_period_counts($form_id = 0, $period = 'monthly', $date_from = '', $date_to = '')
     {
         global $wpdb;
@@ -181,19 +185,18 @@ class GSCFFF_Entries_Analytics
             );
         }
 
-        // Day-level range for the remaining periods.
         if ('last_30_days' === $period) {
-            $end   = $today;
-            $start = gmdate('Y-m-d', strtotime('-29 days', strtotime($end))); // 30 days including today.
+            $end = $today;
+            $start = gmdate('Y-m-d', strtotime('-29 days', strtotime($end)));
         } elseif ('weekly' === $period) {
-            $end   = $today;
+            $end = $today;
             $start = gmdate('Y-m-d', strtotime('-55 days', strtotime($end)));
         } elseif ('last_month' === $period) {
             $start = gmdate('Y-m-01', strtotime('first day of last month', strtotime($today)));
-            $end   = gmdate('Y-m-t', strtotime('last day of last month', strtotime($today)));
-        } else { // custom
+            $end = gmdate('Y-m-t', strtotime('last day of last month', strtotime($today)));
+        } else {
             $start = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $date_from) ? $date_from : gmdate('Y-m-d', strtotime('-29 days', strtotime($today)));
-            $end   = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $date_to) ? $date_to : $today;
+            $end = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $date_to) ? $date_to : $today;
             if (strtotime($start) > strtotime($end)) {
                 list($start, $end) = array($end, $start);
             }
@@ -201,12 +204,12 @@ class GSCFFF_Entries_Analytics
                 $start = gmdate('Y-m-d', strtotime('-366 days', strtotime($end)));
             }
         }
-        // Cache key built from everything that affects the result.
+
         $cache_key = 'gscfff_period_' . md5($table . '|' . $where . '|' . $start . '|' . $end);
-        $rows      = wp_cache_get($cache_key, 'gscfff');
+        $rows = wp_cache_get($cache_key, 'gscfff');
 
         if (false === $rows) {
-            // $table and $where come from $this->table() / $this->where(), which build them from $wpdb->prefix and (int) casts only; all user-supplied values go through prepare().
+
             // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
             $rows = $wpdb->get_results(
                 $wpdb->prepare(
@@ -233,9 +236,9 @@ class GSCFFF_Entries_Analytics
 
         if ('weekly' === $period) {
             for ($w = 7; $w >= 0; $w--) {
-                $w_end   = gmdate('Y-m-d', strtotime('-' . ($w * 7) . ' days', strtotime($end)));
+                $w_end = gmdate('Y-m-d', strtotime('-' . ($w * 7) . ' days', strtotime($end)));
                 $w_start = gmdate('Y-m-d', strtotime('-6 days', strtotime($w_end)));
-                $sum     = 0;
+                $sum = 0;
                 for ($d = 0; $d < 7; $d++) {
                     $day = gmdate('Y-m-d', strtotime("+{$d} days", strtotime($w_start)));
                     $sum += isset($counts[$day]) ? $counts[$day] : 0;
@@ -247,7 +250,7 @@ class GSCFFF_Entries_Analytics
         }
 
         for ($i = 0; $i < $days; $i++) {
-            $day      = gmdate('Y-m-d', strtotime("+{$i} days", strtotime($start)));
+            $day = gmdate('Y-m-d', strtotime("+{$i} days", strtotime($start)));
             $labels[] = mysql2date('M j', $day);
             $values[] = isset($counts[$day]) ? $counts[$day] : 0;
         }
@@ -258,6 +261,7 @@ class GSCFFF_Entries_Analytics
     /**
      * AJAX: stat counts + chart data for the Form filter / period selector.
      */
+
     public function gscfff_dashboard_stats_query()
     {
         check_ajax_referer('gscfff-dashboard-stats', 'security');
@@ -266,39 +270,40 @@ class GSCFFF_Entries_Analytics
             wp_send_json_error(array('message' => __('Permission denied.', 'gsheetconnector-for-fluentform')));
         }
 
-        $form_id   = isset($_POST['form_id']) ? absint($_POST['form_id']) : 0;
+        $form_id = isset($_POST['form_id']) ? absint($_POST['form_id']) : 0;
         $period = isset($_POST['period']) ? sanitize_key(wp_unslash($_POST['period'])) : 'last_30_days';
         $date_from = isset($_POST['date_from']) ? sanitize_text_field(wp_unslash($_POST['date_from'])) : '';
-        $date_to   = isset($_POST['date_to']) ? sanitize_text_field(wp_unslash($_POST['date_to'])) : '';
+        $date_to = isset($_POST['date_to']) ? sanitize_text_field(wp_unslash($_POST['date_to'])) : '';
 
         $status = $this->gscfff_get_status_counts($form_id);
         $series = $this->gscfff_get_period_counts($form_id, $period, $date_from, $date_to);
 
         wp_send_json_success(array(
-            'total'     => $status['all'],
-            'unread'    => $status['unread'],
-            'read'      => $status['read'],
+            'total' => $status['all'],
+            'unread' => $status['unread'],
+            'read' => $status['read'],
             'new_today' => $this->gscfff_get_new_today_count($form_id),
-            'labels'    => $series['labels'],
-            'values'    => $series['values'],
+            'labels' => $series['labels'],
+            'values' => $series['values'],
         ));
     }
 
     /**
      * Chart JSON payload shared by the plugin dashboard.
      */
+
     private function chart_payload($status, $series)
     {
         return wp_json_encode(array(
             'labels' => $series['labels'],
             'values' => $series['values'],
-            'read'   => $status['read'],
+            'read' => $status['read'],
             'unread' => $status['unread'],
-            'i18n'   => array(
+            'i18n' => array(
                 'entries' => __('Entries', 'gsheetconnector-for-fluentform'),
-                'read'    => __('Read', 'gsheetconnector-for-fluentform'),
-                'unread'  => __('Unread', 'gsheetconnector-for-fluentform'),
-                'total'   => __('Total', 'gsheetconnector-for-fluentform'),
+                'read' => __('Read', 'gsheetconnector-for-fluentform'),
+                'unread' => __('Unread', 'gsheetconnector-for-fluentform'),
+                'total' => __('Total', 'gsheetconnector-for-fluentform'),
             ),
         ));
     }
@@ -306,22 +311,23 @@ class GSCFFF_Entries_Analytics
     /**
      * Render the full "Entries Dashboard" block (header, form filter, stat cards, charts).
      */
+
     public function gscfff_render_entries_dashboard()
     {
-        $status    = $this->gscfff_get_status_counts(0);
+        $status = $this->gscfff_get_status_counts(0);
         $new_today = $this->gscfff_get_new_today_count(0);
-        $forms     = $this->gscfff_get_forms_with_entries();
+        $forms = $this->gscfff_get_forms_with_entries();
         $series = $this->gscfff_get_period_counts(0, 'last_30_days');
-        $base_url  = admin_url('admin.php?page=fluent_forms&route=entries');
+        $base_url = admin_url('admin.php?page=fluent_forms&route=entries');
 
         $periods = array(
-            'daily'        => __('Today', 'gsheetconnector-for-fluentform'),
-            'weekly'       => __('Weekly', 'gsheetconnector-for-fluentform'),
-            'monthly'      => __('Monthly', 'gsheetconnector-for-fluentform'),
-            'last_month'   => __('Last Month', 'gsheetconnector-for-fluentform'),
+            'daily' => __('Today', 'gsheetconnector-for-fluentform'),
+            'weekly' => __('Weekly', 'gsheetconnector-for-fluentform'),
+            'monthly' => __('Monthly', 'gsheetconnector-for-fluentform'),
+            'last_month' => __('Last Month', 'gsheetconnector-for-fluentform'),
             'last_30_days' => __('Last 30 Days', 'gsheetconnector-for-fluentform'),
-            'yearly'       => __('Yearly', 'gsheetconnector-for-fluentform'),
-            'custom'       => __('Date Wise', 'gsheetconnector-for-fluentform'),
+            'yearly' => __('Yearly', 'gsheetconnector-for-fluentform'),
+            'custom' => __('Date Wise', 'gsheetconnector-for-fluentform'),
         );
 
         $cards = array(
@@ -330,16 +336,19 @@ class GSCFFF_Entries_Analytics
             array('read', 'gscfff-stat-icon-read', 'dashicons-yes', __('Read', 'gsheetconnector-for-fluentform'), $status['read'], true),
             array('new-today', 'gscfff-stat-icon-new', 'dashicons-plus-alt2', __('New Today', 'gsheetconnector-for-fluentform'), $new_today, false),
         );
-?>
+        ?>
         <div class="welcome-wrapper w-100 p-40 mb-30 mt-30">
             <div class="gscfff-entries-dashboard">
                 <div class="welcome-heading mb-20">
                     <span><?php esc_html_e('Entries Dashboard', 'gsheetconnector-for-fluentform'); ?></span>
                 </div>
-                <p class="mb-30"><?php esc_html_e('Track how your Fluent Forms submissions are coming in and which ones still need attention.', 'gsheetconnector-for-fluentform'); ?></p>
+                <p class="mb-30">
+                    <?php esc_html_e('Track how your Fluent Forms submissions are coming in and which ones still need attention.', 'gsheetconnector-for-fluentform'); ?>
+                </p>
 
                 <div class="gscfff-filter-form mb-20">
-                    <label for="gscfff-entries-filter-form"><?php esc_html_e('Form', 'gsheetconnector-for-fluentform'); ?></label>
+                    <label
+                        for="gscfff-entries-filter-form"><?php esc_html_e('Form', 'gsheetconnector-for-fluentform'); ?></label>
                     <select id="gscfff-entries-filter-form" class="gsc-select">
                         <option value="0">
                             <?php
@@ -347,7 +356,7 @@ class GSCFFF_Entries_Analytics
                             echo esc_html(sprintf(__('All Forms (%s)', 'gsheetconnector-for-fluentform'), number_format_i18n($status['all'])));
                             ?>
                         </option>
-                        <?php foreach ($forms as $form) : ?>
+                        <?php foreach ($forms as $form): ?>
                             <option value="<?php echo esc_attr($form['id']); ?>">
                                 <?php
                                 /* translators: 1: form title, 2: entry count. */
@@ -359,11 +368,12 @@ class GSCFFF_Entries_Analytics
                     <span id="gscfff-entries-loader" class="loading d-none" aria-hidden="true"></span>
                 </div>
 
-                <input type="hidden" id="gscfff-dashboard-stats-nonce" value="<?php echo esc_attr(wp_create_nonce('gscfff-dashboard-stats')); ?>">
+                <input type="hidden" id="gscfff-dashboard-stats-nonce"
+                    value="<?php echo esc_attr(wp_create_nonce('gscfff-dashboard-stats')); ?>">
 
                 <div class="gscfff-stat-grid mb-30">
-                    <?php foreach ($cards as $card) : ?>
-                        <?php if ($card[5]) : ?>
+                    <?php foreach ($cards as $card): ?>
+                        <?php if ($card[5]): ?>
                             <a target="_blank" href="<?php echo esc_url($base_url); ?>" class="text-decoration-none">
                             <?php endif; ?>
                             <div class="gscfff-stat-card">
@@ -372,10 +382,12 @@ class GSCFFF_Entries_Analytics
                                 </div>
                                 <div class="gscfff-stat-body">
                                     <div class="gscfff-stat-label"><?php echo esc_html($card[3]); ?></div>
-                                    <div class="gscfff-stat-number" id="gscfff-stat-<?php echo esc_attr($card[0]); ?>"><?php echo esc_html(number_format_i18n($card[4])); ?></div>
+                                    <div class="gscfff-stat-number" id="gscfff-stat-<?php echo esc_attr($card[0]); ?>">
+                                        <?php echo esc_html(number_format_i18n($card[4])); ?>
+                                    </div>
                                 </div>
                             </div>
-                            <?php if ($card[5]) : ?>
+                            <?php if ($card[5]): ?>
                             </a>
                         <?php endif; ?>
                     <?php endforeach; ?>
@@ -384,36 +396,42 @@ class GSCFFF_Entries_Analytics
                 <div class="gscfff-chart-grid mb-30">
                     <div class="gscfff-chart-card inner-wrap p-20">
                         <div class="d-flex justify-between align-center flex-wrap gap-10 mb-20">
-                            <div class="para-heading fw-600" id="gscfff-chart-line-title"><?php esc_html_e('Entries Over Time (Last 30 Days)', 'gsheetconnector-for-fluentform'); ?></div>
+                            <div class="para-heading fw-600" id="gscfff-chart-line-title">
+                                <?php esc_html_e('Entries Over Time (Last 30 Days)', 'gsheetconnector-for-fluentform'); ?>
+                            </div>
                         </div>
                         <div class="gscfff-chart-canvas-wrap">
                             <canvas id="gscfff-entries-line-chart" height="110"></canvas>
-                            <div class="gscfff-chart-loading" id="gscfff-line-chart-loading" aria-hidden="true"><span class="gscfff-chart-spinner"></span></div>
+                            <div class="gscfff-chart-loading" id="gscfff-line-chart-loading" aria-hidden="true"><span
+                                    class="gscfff-chart-spinner"></span></div>
                         </div>
                     </div>
 
                     <div class="gscfff-chart-card gscfff-chart-card-pie inner-wrap p-20">
                         <div class="d-flex justify-between align-center flex-wrap gap-10 mb-20">
-                            <div class="para-heading fw-600"><?php esc_html_e('Entries by Status', 'gsheetconnector-for-fluentform'); ?></div>
+                            <div class="para-heading fw-600">
+                                <?php esc_html_e('Entries by Status', 'gsheetconnector-for-fluentform'); ?>
+                            </div>
                         </div>
                         <div class="gscfff-chart-canvas-wrap">
                             <canvas id="gscfff-entries-pie-chart" height="180"></canvas>
-                            <div class="gscfff-chart-loading" id="gscfff-pie-chart-loading" aria-hidden="true"><span class="gscfff-chart-spinner"></span></div>
+                            <div class="gscfff-chart-loading" id="gscfff-pie-chart-loading" aria-hidden="true"><span
+                                    class="gscfff-chart-spinner"></span></div>
                         </div>
                     </div>
                 </div>
 
                 <script type="application/json" id="gscfff-dashboard-chart-data">
-                    <?php echo $this->chart_payload($status, $series); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 
-                    ?>
+                    <?php echo esc_html($this->chart_payload($status, $series)); ?>
                 </script>
 
                 <div class="text-right">
-                    <a href="<?php echo esc_url($base_url); ?>" target="_blank" class="button gscfff-view-all-entries"><?php esc_html_e('View All Entries', 'gsheetconnector-for-fluentform'); ?></a>
+                    <a href="<?php echo esc_url($base_url); ?>" target="_blank"
+                        class="button gscfff-view-all-entries"><?php esc_html_e('View All Entries', 'gsheetconnector-for-fluentform'); ?></a>
                 </div>
             </div>
         </div>
-<?php
+        <?php
     }
 }
 

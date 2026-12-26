@@ -19,12 +19,6 @@ class GSCFFF_FluentForm_Extensions
 {
 
     /**
-     *  Set things up.
-     *
-     *  @since 1.0.0
-     */
-
-    /**
      * Approved list of first-party plugin slugs that may be installed from
      * wordpress.org via the Extensions tab. Client-supplied download URLs are
      * never used; this allowlist is the single source of truth.
@@ -32,6 +26,7 @@ class GSCFFF_FluentForm_Extensions
      * @since 1.1.1
      * @return string[] Allowed wordpress.org plugin slugs.
      */
+
     public static function get_installable_plugin_slugs()
     {
         return array(
@@ -59,6 +54,7 @@ class GSCFFF_FluentForm_Extensions
      * @since 1.1.2
      * @return string[] Allowed plugin basenames.
      */
+
     public static function get_manageable_plugin_basenames()
     {
         return array(
@@ -98,14 +94,13 @@ class GSCFFF_FluentForm_Extensions
      * @param string $raw Raw `plugin_slug` POST value.
      * @return string|false The safe basename, or false if not allowed.
      */
+
     private static function validate_manageable_basename($raw)
     {
-        // Normalize a plugin basename without corrupting the "folder/file.php"
-        // shape (sanitize_text_field keeps slashes and dots).
+
         $basename = sanitize_text_field(wp_unslash($raw));
         $basename = ltrim(str_replace('\\', '/', $basename), '/');
 
-        // Reject path traversal or nested paths outright.
         if ('' === $basename || false !== strpos($basename, '..') || substr_count($basename, '/') !== 1) {
             return false;
         }
@@ -144,14 +139,12 @@ class GSCFFF_FluentForm_Extensions
             wp_send_json_error('Plugin slug is missing.');
         }
 
-        // SECURITY (SEC-L1): only allow toggling approved first-party plugins.
         $plugin_slug = self::validate_manageable_basename(sanitize_text_field(wp_unslash($_POST['plugin_slug'])));
 
         if (false === $plugin_slug) {
             wp_send_json_error('This plugin is not on the approved management list.');
         }
 
-        // Ensure plugin exists before attempting to deactivate
         if (!file_exists(WP_PLUGIN_DIR . '/' . $plugin_slug)) {
             wp_send_json_error('Plugin not found.');
         }
@@ -176,9 +169,15 @@ class GSCFFF_FluentForm_Extensions
     {
 
 
-        if (! check_ajax_referer('gscfff-ajax-nonce', 'security', false)) {
+        if (!check_ajax_referer('gscfff-ajax-nonce', 'security', false)) {
             wp_send_json_error([
                 'message' => __('Invalid security token', 'gsheetconnector-for-fluentform')
+            ]);
+        }
+
+        if (!current_user_can('install_plugins')) {
+            wp_send_json_error([
+                'message' => __('You do not have permission to install plugin', 'gsheetconnector-for-fluentform')
             ]);
         }
 
@@ -188,6 +187,13 @@ class GSCFFF_FluentForm_Extensions
         if (empty($plugin_slug) || empty($download_url)) {
             wp_send_json_error([
                 'message' => __('Invalid plugin data', 'gsheetconnector-for-fluentform')
+            ]);
+        }
+
+        // Only plugin packages hosted on WordPress.org can be installed from here.
+        if (!preg_match('#^https://downloads\.wordpress\.org/plugin/[A-Za-z0-9._-]+\.zip$#', $download_url)) {
+            wp_send_json_error([
+                'message' => __('Invalid download URL', 'gsheetconnector-for-fluentform')
             ]);
         }
 
@@ -211,14 +217,17 @@ class GSCFFF_FluentForm_Extensions
             }
         }
 
-        // ==============================
-        //  If Installed → Upgrade
-        // ==============================
         if ($plugin_path) {
 
             $update_plugins = get_site_transient('update_plugins');
 
             if (isset($update_plugins->response[$plugin_path])) {
+
+                if (!current_user_can('update_plugins')) {
+                    wp_send_json_error([
+                        'message' => __('You do not have permission to update plugins', 'gsheetconnector-for-fluentform')
+                    ]);
+                }
 
                 $result = $upgrader->upgrade($plugin_path);
 
@@ -239,9 +248,6 @@ class GSCFFF_FluentForm_Extensions
             }
         }
 
-        // ==============================
-        //  Not Installed → Install
-        // ==============================
         $result = $upgrader->install($download_url);
 
         if (is_wp_error($result)) {
@@ -266,14 +272,14 @@ class GSCFFF_FluentForm_Extensions
     {
 
         //  Verify nonce
-        if (! check_ajax_referer('gscfff-ajax-nonce', 'security', false)) {
+        if (!check_ajax_referer('gscfff-ajax-nonce', 'security', false)) {
             wp_send_json_error(array(
                 'message' => __('Invalid security token', 'gsheetconnector-for-fluentform')
             ));
         }
 
         //  Permission check
-        if (! current_user_can('activate_plugins')) {
+        if (!current_user_can('activate_plugins')) {
             wp_send_json_error(array(
                 'message' => __('You do not have permission to activate plugin', 'gsheetconnector-for-fluentform')
             ));
@@ -286,7 +292,6 @@ class GSCFFF_FluentForm_Extensions
             ));
         }
 
-        // SECURITY (SEC-L1): only allow toggling approved first-party plugins.
         $plugin_slug = self::validate_manageable_basename(sanitize_text_field(wp_unslash($_POST['plugin_slug'])));
 
         if (false === $plugin_slug) {
@@ -296,7 +301,7 @@ class GSCFFF_FluentForm_Extensions
         }
 
         // Load required file
-        if (! function_exists('activate_plugin')) {
+        if (!function_exists('activate_plugin')) {
             require_once ABSPATH . 'wp-admin/includes/plugin.php';
         }
 

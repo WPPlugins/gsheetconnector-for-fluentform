@@ -2,7 +2,9 @@ document.addEventListener("DOMContentLoaded", function () {
   if (typeof gscfffFreeGlobal === "undefined") return;
 
   document
-    .querySelectorAll(".gscfff-activate-banner, .gscfff-upgrade-banner")
+    .querySelectorAll(
+      ".gscfff-global-notice .gscfff-activate-banner, .gscfff-global-notice .gscfff-upgrade-banner",
+    )
     .forEach(function (box) {
       box.querySelectorAll("[data-do]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -16,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
             method: "POST",
             body: data,
             credentials: "same-origin",
-            keepalive: true, // lets the request finish when the review link opens a new tab
+            keepalive: true,
           });
 
           box.style.display = "none";

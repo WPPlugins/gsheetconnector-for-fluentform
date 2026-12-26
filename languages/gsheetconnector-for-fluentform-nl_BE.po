@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 11:08+0530\n"
-"PO-Revision-Date: 2026-11-19 12:09+0530\n"
+"POT-Creation-Date: 2026-12-26 12:38+0530\n"
+"PO-Revision-Date: 2026-12-26 14:49+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: nl_BE <noreply@poforge.com>\n"
 "Language: nl_BE\n"
@@ -11,58 +11,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 
-msgid "Last 30 Days"
-msgstr "Laatste 30 Dagen"
-
-msgid "Entries Over Time (Last 30 Days)"
-msgstr "Invoeren in de Tijd (Laatste 30 Dagen)"
-
-msgid "Jetform Google Sheet Connector"
-msgstr "Jetform Google Sheet Connector"
-
-msgid ""
-"Automatically send JetFormBuilder form submissions to Google Sheets. Sync form "
-"entries, manage submitted data, and organize your form responses with smooth "
-"Google Sheets integration."
-msgstr ""
-"Stuur automatisch JetFormBuilder formulierindieningen naar Google Sheets. "
-"Synchroniseer formulierinvoer, beheer ingediende gegevens en organiseer uw "
-"formulierreacties met een soepele integratie met Google Sheets."
-
-msgid "Google Spreadsheet name"
-msgstr "Naam van het Google Spreadsheet"
-
-msgid "Google Spreadsheet ID"
-msgstr "Google Spreadsheet ID"
-
-msgid "Google Spreadsheet Tab Name"
-msgstr "Naam van het Google Spreadsheet Tabblad"
-
-msgid "Google Spreadsheet Tab ID"
-msgstr "Google Spreadsheet Tabblad ID"
-
-msgid ""
-"The Enable Conditional Logic option in the field settings allows you to create "
-"rules to dynamically display or hide the submission to google sheet based on "
-"values."
-msgstr ""
-"De optie Voorwaardelijke Logica inschakelen in de veldinstellingen stelt u in "
-"staat om regels te creëren om de indiening naar Google Sheets dynamisch weer te "
-"geven of te verbergen op basis van waarden."
-
-msgid "Process this feed if"
-msgstr "Verwerk deze feed als"
-
-msgid "of the following match:"
-msgstr "van de volgende overeenkomt:"
-
-msgid "No inactive plugins found."
-msgstr "Geen inactieve plugins gevonden."
-
-msgid "Fluent Forms - GSheetConnector"
-msgstr "Fluent Forms - GSheetConnector"
+msgid "GSheetConnector for Fluent Forms"
+msgstr "GSheetConnector voor Fluent Forms"
 
 msgid "Settings"
 msgstr "Instellingen"
@@ -165,6 +117,9 @@ msgstr "Maandelijks"
 msgid "Last Month"
 msgstr "Laatste maand"
 
+msgid "Last 30 Days"
+msgstr "Laatste 30 Dagen"
+
 msgid "Yearly"
 msgstr "Jaarlijks"
 
@@ -194,6 +149,9 @@ msgstr "Alle formulieren (%s)"
 
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
+
+msgid "Entries Over Time (Last 30 Days)"
+msgstr "Invoeren in de Tijd (Laatste 30 Dagen)"
 
 msgid "Entries by Status"
 msgstr "Vermeldingen per status"
@@ -803,6 +761,18 @@ msgstr ""
 "Volg digitale productverkopen, monitor transacties en beheer klantgegevens "
 "moeiteloos met realtime spreadsheetintegratie."
 
+msgid "Jetform Google Sheet Connector"
+msgstr "Jetform Google Sheet Connector"
+
+msgid ""
+"Automatically send JetFormBuilder form submissions to Google Sheets. Sync form "
+"entries, manage submitted data, and organize your form responses with smooth "
+"Google Sheets integration."
+msgstr ""
+"Stuur automatisch JetFormBuilder formulierindieningen naar Google Sheets. "
+"Synchroniseer formulierinvoer, beheer ingediende gegevens en organiseer uw "
+"formulierreacties met een soepele integratie met Google Sheets."
+
 msgid "Installed & Active Plugins"
 msgstr "Geïnstalleerde & Actieve Plugins"
 
@@ -870,8 +840,17 @@ msgstr "Annuleren"
 msgid "Invalid security token"
 msgstr "Ongeldig beveiligingstoken"
 
+msgid "You do not have permission to install plugin"
+msgstr "U heeft geen toestemming om de plugin te installeren"
+
 msgid "Invalid plugin data"
 msgstr "Ongeldige plugingegevens"
+
+msgid "Invalid download URL"
+msgstr "Ongeldig download-URL"
+
+msgid "You do not have permission to update plugins"
+msgstr "Je hebt geen toestemming om plugins bij te werken"
 
 msgid "Upgrade failed: "
 msgstr "Upgrade mislukt: "
@@ -936,13 +915,22 @@ msgstr "Handmatige Google Sheets Configuratie"
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "Verbind uw Google Sheet door de vereiste sheetinformatie in te voeren."
 
+msgid "Google Spreadsheet name"
+msgstr "Naam van het Google Spreadsheet"
+
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr ""
 "Voer de exacte naam van uw Google Spreadsheet in (zoals weergegeven in Google "
 "Sheets)."
 
+msgid "Google Spreadsheet ID"
+msgstr "Google Spreadsheet ID"
+
 msgid "Paste the Spreadsheet ID from your Google Sheet URL. (Example: "
 msgstr "Plak de Spreadsheet ID van uw Google Sheet-URL. (Voorbeeld: "
+
+msgid "Google Spreadsheet Tab Name"
+msgstr "Naam van het Google Spreadsheet Tabblad"
 
 msgid ""
 "Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
@@ -950,6 +938,9 @@ msgid ""
 msgstr ""
 "Voer de exacte naam van het bladtabblad in (bijv. Blad1) vanuit de onderkant van "
 "uw Google Spreadsheet."
+
+msgid "Google Spreadsheet Tab ID"
+msgstr "Google Spreadsheet Tabblad ID"
 
 msgid "Get the Tab ID from your sheet URL after gid=."
 msgstr "Haal de Tab-ID van uw blad-URL na gid=."
@@ -1033,17 +1024,11 @@ msgstr ""
 "Configureer automatisch je Google Sheets en begin met het synchroniseren van "
 "formulierinzendingen in realtime."
 
-msgid "Sheet Name"
-msgstr "Sheet Naam"
-
 msgid "Select"
 msgstr "Selecteer"
 
 msgid "Create New"
 msgstr "Nieuw aanmaken"
-
-msgid "Sheet Tab Name"
-msgstr "Naam van het Bladtabblad"
 
 msgid "Fetch Sheets"
 msgstr "Bladen ophalen"
@@ -1077,6 +1062,21 @@ msgstr "Label bewerken"
 
 msgid "Conditional Logic"
 msgstr "Voorwaardelijke logica"
+
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to create "
+"rules to dynamically display or hide the submission to google sheet based on "
+"values."
+msgstr ""
+"De optie Voorwaardelijke Logica inschakelen in de veldinstellingen stelt u in "
+"staat om regels te creëren om de indiening naar Google Sheets dynamisch weer te "
+"geven of te verbergen op basis van waarden."
+
+msgid "Process this feed if"
+msgstr "Verwerk deze feed als"
+
+msgid "of the following match:"
+msgstr "van de volgende overeenkomt:"
 
 msgid "Header Settings"
 msgstr "Headerinstellingen"
@@ -1248,6 +1248,34 @@ msgstr "Kies datum"
 msgid "Pick Time"
 msgstr "Kies tijd"
 
+msgid "Feed not found."
+msgstr "Feed niet gevonden."
+
+msgid "The form for this feed could not be found."
+msgstr "Het formulier voor deze feed kon niet worden gevonden."
+
+msgid "Please select a form."
+msgstr "Selecteer een formulier."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "Het importbestand is ongeldig of kon niet worden geüpload."
+
+msgid "%d feed imported."
+msgstr "%d feed geïmporteerd."
+
+msgid "%d feed skipped."
+msgstr "%d feed overgeslagen."
+
+msgid "The selected form name does not match the form this feed was exported from."
+msgstr ""
+"De geselecteerde formuliernaam komt niet overeen met het formulier waarvan deze "
+"feed is geëxporteerd."
+
+msgid "Your fields do not match this form. Missing on the selected form: %s"
+msgstr ""
+"Uw velden komen niet overeen met dit formulier. Ontbrekend op het geselecteerde "
+"formulier: %s"
+
 msgid "Existing Client / Secret Key (Auto Setup)."
 msgstr "Bestaande Klant / Geheime Sleutel (Auto-instelling)."
 
@@ -1298,6 +1326,9 @@ msgstr "+ Voeg Formulier Feed Toe"
 msgid "- Close Form Feed"
 msgstr "- Sluit Formulier Feed"
 
+msgid "Import"
+msgstr "Importeer"
+
 msgid "Create Sheet Sync Feeds"
 msgstr "Blad synchronisatie feeds creëren"
 
@@ -1329,6 +1360,12 @@ msgstr "Voorbeeld formulier"
 msgid "Edit feed"
 msgstr "Feed bewerken"
 
+msgid "Export feed"
+msgstr "Exporteer feed"
+
+msgid "Unable to export feed. Please try again."
+msgstr "Kon de feed niet exporteren. Probeer het opnieuw."
+
 msgid "Delete feed"
 msgstr "Feed verwijderen"
 
@@ -1343,6 +1380,39 @@ msgstr "« Vorige"
 
 msgid "Next »"
 msgstr "Volgende »"
+
+msgid "Import Feed"
+msgstr "Importeer Feed"
+
+msgid "Upload a GSheetConnector for FluentForm feed file to import."
+msgstr ""
+"Upload een GSheetConnector voor het FluentForm feed bestand om te importeren."
+
+msgid "Please select a form and a .json file."
+msgstr "Selecteer een formulier en een .json bestand."
+
+msgid "Unable to import feed. Please try again."
+msgstr "Kon de feed niet importeren. Probeer het opnieuw."
+
+msgid "Select the form to import this feed into."
+msgstr "Selecteer het formulier om deze feed in te importeren."
+
+msgid "Upload JSON File"
+msgstr "Upload JSON-bestand"
+
+msgid "Click to select your .json file"
+msgstr "Klik om je .json-bestand te selecteren"
+
+msgid "Google Sheet Connection Required"
+msgstr "Google Sheet Verbinding Vereist"
+
+msgid "Connect this feed to a Google Sheet before changing its status to enabled."
+msgstr ""
+"Verbind deze feed met een Google Sheet voordat u de status wijzigt naar "
+"ingeschakeld."
+
+msgid "Connect Feed"
+msgstr "Verbind Feed"
 
 msgid "Delete Feed"
 msgstr "Feed Verwijderen"
@@ -1447,9 +1517,6 @@ msgstr "Bekijk licentietypes"
 
 msgid "Compare Features"
 msgstr "Vergelijk functies"
-
-msgid "GSheetConnector for Fluent Forms"
-msgstr "GSheetConnector voor Fluent Forms"
 
 msgid "v"
 msgstr "v"
@@ -1598,6 +1665,139 @@ msgstr "Beta-instellingen succesvol bijgewerkt."
 
 msgid "Feed List with Connected Sheets"
 msgstr "Feedlijst met verbonden Sheets"
+
+msgid "The requested webhook could not be found."
+msgstr "De aangevraagde webhook kon niet worden gevonden."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "Het formulier voor deze webhook kon niet worden geladen."
+
+msgid "Form Field"
+msgstr "Formulierveld"
+
+msgid "Select a field"
+msgstr "Selecteer een veld"
+
+msgid "Webhook Key"
+msgstr "Webhook Sleutel"
+
+msgid "Something went wrong. Please try again."
+msgstr "Er is iets misgegaan. Probeer het opnieuw."
+
+msgid "Back to List"
+msgstr "Terug naar Lijst"
+
+msgid "Edit Webhook Feed"
+msgstr "Bewerk Webhook Feed"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "Kies een formulier en stel in waar zijn inzendingen naartoe worden gestuurd."
+
+msgid "Documentation"
+msgstr "Documentatie"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "Voer de naam en URL van de webhook in om deze webhook in te schakelen."
+
+msgid "Enable Webhook Feed"
+msgstr "Schakel Webhook Feed in"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "Zet aan om formuliergegevens naar de webhook-URL te sturen."
+
+msgid "Webhook Name"
+msgstr "Webhook-naam"
+
+msgid "Enter webhook name"
+msgstr "Voer webhooknaam in"
+
+msgid "Please fill out this field"
+msgstr "Vul dit veld in"
+
+msgid "Webhook URL"
+msgstr "Webhook-URL"
+
+msgid "Method"
+msgstr "Methode"
+
+msgid "Form Field Mapping"
+msgstr "Formulierveld Mapping"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "Koppel elk formulierveld aan de sleutel die jouw webhook verwacht."
+
+msgid "Maps to"
+msgstr "Kaart naar"
+
+msgid "Format"
+msgstr "Formaat"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "WordWrap"
+
+msgid "Webhook Notes"
+msgstr "Webhook Notities"
+
+msgid "Send Fluent Forms data to external services with webhooks."
+msgstr "Stuur Fluent Forms gegevens naar externe services met webhooks."
+
+msgid "Keep your webhook URL private."
+msgstr "Houd je webhook-URL privé."
+
+msgid "The webhook URL must start with https://"
+msgstr "De webhook-URL moet beginnen met https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "Selecteer een formulier voordat je zijn velden koppelt."
+
+msgid "Each webhook key should be unique."
+msgstr "Elke webhook-sleutel moet uniek zijn."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"Zet 'Schakel Webhook' aan, anders worden inzendingen niet verzonden. Zorg ervoor "
+"dat de Webhook-URL niet leeg is, anders kun je het niet inschakelen."
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools and "
+"CRM platforms. Do not use WordWrap with these, because the data will be sent blank."
+msgstr ""
+"Verzendt de inzending als gestructureerde gegevens in JSON-indeling. Gebruik het "
+"voor automatiseringstools en CRM-platforms. Gebruik geen WordWrap met deze, omdat "
+"de gegevens anders leeg worden verzonden."
+
+msgid "WordWrap:"
+msgstr "WordWrap:"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"Breekt lange teksten in kortere regels, zodat ze gemakkelijker te lezen zijn. "
+"Gebruik het voor tekstberichten in berichtenplatforms."
+
+msgid "To Test:"
+msgstr "Te Testen:"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "Plak een URL van %s en verzend het formulier."
+
+msgid "Sending..."
+msgstr "Verzenden..."
+
+msgid "Send Test Data"
+msgstr "Verzend Testgegevens"
+
+msgid "Saving..."
+msgstr "Opslaan..."
 
 msgid "Sheet URL"
 msgstr "Sheet-URL"
@@ -1889,6 +2089,9 @@ msgstr "Algemene Instellingen"
 msgid "Version Control"
 msgstr "Versiebeheer"
 
+msgid "Webhooks"
+msgstr "Webhooks"
+
 msgid "You do not have permission to access this page."
 msgstr "U heeft geen toestemming om deze pagina te openen."
 
@@ -2015,6 +2218,9 @@ msgstr "Geen enkele plugin is geactiveerd"
 
 msgid "Inactive Plugins"
 msgstr "Inactieve plugins"
+
+msgid "No inactive plugins found."
+msgstr "Geen inactieve plugins gevonden."
 
 msgid "Server"
 msgstr "Server"
@@ -2166,6 +2372,71 @@ msgstr "Bestand"
 
 msgid "No error logs found."
 msgstr "Geen foutlogboeken gevonden."
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Webhook Feed succesvol verwijderd."
+
+msgid "Webhooks Integrations"
+msgstr "Webhook Integraties"
+
+msgid "Configure webhook feeds to send your Fluent Forms submissions"
+msgstr "Configureer webhook feeds om je Fluent Forms inzendingen te sturen"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Voeg Webhook Feed toe"
+
+msgid "- Close"
+msgstr "- Sluit"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Fluent Form you want "
+"to connect."
+msgstr ""
+"Maak een webhook door een webhooknaam in te voeren en het Fluent Form te "
+"selecteren dat je wilt verbinden."
+
+msgid "Enter Webhook Name"
+msgstr "Voer Webhook Naam in"
+
+msgid "Please select this field"
+msgstr "Selecteer dit veld"
+
+msgid "Fluent Form"
+msgstr "Fluent Form"
+
+msgid "No webhooks found."
+msgstr "Geen webhooks gevonden."
+
+msgid "URL not set"
+msgstr "URL niet ingesteld"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "Stel de webhook-URL in om deze webhook in te schakelen."
+
+msgid "Enable or disable this webhook"
+msgstr "Schakel deze webhook in of uit"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "%d webhook"
+msgstr "%d webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "Ontgrendel meerdere webhook feeds"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+msgstr ""
+"De gratis versie omvat één webhook-feed. Upgrade naar Pro om meer formulieren aan "
+"te sluiten en inzendingen naar meerdere integratiediensten te verzenden."
+
+msgid "Delete Webhook Feed"
+msgstr "Verwijder Webhook Feed"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "Weet je zeker dat je deze webhook Feed wilt verwijderen?"
 
 msgid ""
 "Your Google connection for <strong>GSheetConnector for FluentForm</strong> is "
@@ -2534,3 +2805,82 @@ msgid ""
 msgstr ""
 "Momenteel verbonden als %s. Noteer dit account, u moet zich er opnieuw mee "
 "aanmelden."
+
+msgid "You do not have permission to manage webhooks."
+msgstr "Je hebt geen toestemming om webhooks te beheren."
+
+msgid "Webhook feed not found."
+msgstr "Webhook feed niet gevonden."
+
+msgid "Invalid webhook ID."
+msgstr "Ongeldige webhook-ID."
+
+msgid "The selected form could not be loaded."
+msgstr "Het geselecteerde formulier kon niet worden geladen."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Webhook Feed naam en URL zijn vereist."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "Voer een geldige openbare HTTPS-URL in."
+
+msgid "Choose a supported webhook format."
+msgstr "Kies een ondersteund webhook formaat."
+
+msgid "Invalid field mapping data."
+msgstr "Ongeldige veldmappinggegevens."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr "Kies een formulierveld en voer een webhook-sleutel in voor elke mapping."
+
+msgid "Each webhook key must be unique."
+msgstr "Elke webhook sleutel moet uniek zijn."
+
+msgid "Each form field can only be mapped once."
+msgstr "Elk formulierveld kan slechts eenmaal worden gemapt."
+
+msgid "Add at least one form field mapping."
+msgstr "Voeg minimaal één formulierveldmapping toe."
+
+msgid "Please enter a Webhook name and select a Fluent Form."
+msgstr "Voer een webhooknaam in en selecteer een Fluent Form."
+
+msgid "The selected form does not exist or has no fields."
+msgstr "Het geselecteerde formulier bestaat niet of heeft geen velden."
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"De gratis versie ondersteunt slechts één webhook feed. Upgrade naar de Pro-versie "
+"om meerdere webhook feeds te maken."
+
+msgid "Webhook feed saved successfully."
+msgstr "Webhook feed succesvol opgeslagen."
+
+msgid "Webhook Feed updated successfully."
+msgstr "Webhook Feed succesvol bijgewerkt."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "Zet 'Schakel Webhook Feed' aan om testgegevens te verzenden."
+
+msgid "Sample value for %s"
+msgstr "Voorbeeldwaarde voor %s"
+
+msgid "Test data sent successfully."
+msgstr "Testgegevens succesvol verzonden."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "Stel de webhook-URL in voordat je deze webhook inschakelt."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "De webhook-URL gaf HTTP-status %d terug."
+
+msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+
+msgid "Send your Fluent Forms data to your Google Sheets."
+msgstr "Verstuur uw Fluent Forms-gegevens naar uw Google Sheets."
+
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

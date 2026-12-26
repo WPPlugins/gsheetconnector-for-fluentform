@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for FluentForm\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 11:08+0530\n"
-"PO-Revision-Date: 2026-11-19 12:08+0530\n"
+"POT-Creation-Date: 2026-12-26 12:38+0530\n"
+"PO-Revision-Date: 2026-12-26 14:51+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: pt_PT <noreply@poforge.com>\n"
 "Language: pt_PT\n"
@@ -11,16 +11,48 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 
-msgid "Last 30 Days"
-msgstr "Últimos 30 Dias"
+msgid "Invalid download URL"
+msgstr "URL de download inválido"
 
-msgid "Google Spreadsheet name"
-msgstr "Nome da Planilha Google"
+msgid "Please select a form."
+msgstr "Por favor, selecione um formulário."
 
-msgid "Fluent Forms - GSheetConnector"
-msgstr "Fluent Forms - GSheetConnector"
+msgid "The selected form name does not match the form this feed was exported from."
+msgstr ""
+"O nome do formulário selecionado não corresponde ao formulário do qual este feed "
+"foi exportado."
+
+msgid "Upload a GSheetConnector for FluentForm feed file to import."
+msgstr ""
+"Faça upload de um GSheetConnector para o arquivo de feed do FluentForm para "
+"importar."
+
+msgid "Please select a form and a .json file."
+msgstr "Por favor, selecione um formulário e um arquivo .json."
+
+msgid "Send Fluent Forms data to external services with webhooks."
+msgstr "Envie dados do Fluent Forms para serviços externos com webhooks."
+
+msgid "Configure webhook feeds to send your Fluent Forms submissions"
+msgstr "Configure feeds de webhook para enviar suas submissões do Fluent Forms"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Fluent Form you want "
+"to connect."
+msgstr ""
+"Crie um webhook inserindo um nome de webhook e selecionando o Fluent Form que "
+"deseja conectar."
+
+msgid "Fluent Form"
+msgstr "Fluent Form"
+
+msgid "Please enter a Webhook name and select a Fluent Form."
+msgstr "Por favor, insira um nome de Webhook e selecione um Fluent Form."
+
+msgid "GSheetConnector for Fluent Forms"
+msgstr "GSheetConnector para Fluent Forms"
 
 msgid "Settings"
 msgstr "Configurações"
@@ -122,6 +154,9 @@ msgstr "Mensal"
 
 msgid "Last Month"
 msgstr "Último Mês"
+
+msgid "Last 30 Days"
+msgstr "Últimos 30 Dias"
 
 msgid "Yearly"
 msgstr "Anual"
@@ -846,8 +881,14 @@ msgstr "Cancelar"
 msgid "Invalid security token"
 msgstr "Token de segurança inválido"
 
+msgid "You do not have permission to install plugin"
+msgstr "Você não tem permissão para instalar o plugin"
+
 msgid "Invalid plugin data"
 msgstr "Dados do plugin inválidos"
+
+msgid "You do not have permission to update plugins"
+msgstr "Você não tem permissão para atualizar plugins"
 
 msgid "Upgrade failed: "
 msgstr "Atualização falhou: "
@@ -911,6 +952,9 @@ msgstr "Configuração Manual do Google Sheets"
 
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr "Conecte sua Google Sheet inserindo as informações da planilha necessárias."
+
+msgid "Google Spreadsheet name"
+msgstr "Nome da Planilha Google"
 
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
 msgstr "Insira o nome exato da sua Planilha Google (como mostrado no Google Sheets)."
@@ -1017,17 +1061,11 @@ msgstr ""
 "Configure automaticamente os seus Google Sheets e comece a sincronizar submissões "
 "de formulários em tempo real."
 
-msgid "Sheet Name"
-msgstr "Nome da Planilha"
-
 msgid "Select"
 msgstr "Selecionar"
 
 msgid "Create New"
 msgstr "Criar Novo"
-
-msgid "Sheet Tab Name"
-msgstr "Nome da Aba da Planilha"
 
 msgid "Fetch Sheets"
 msgstr "Buscar Planilhas"
@@ -1247,6 +1285,26 @@ msgstr "Escolher Data"
 msgid "Pick Time"
 msgstr "Escolher Hora"
 
+msgid "Feed not found."
+msgstr "Feed não encontrado."
+
+msgid "The form for this feed could not be found."
+msgstr "O formulário para este feed não pôde ser encontrado."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "O arquivo de importação é inválido ou não pôde ser carregado."
+
+msgid "%d feed imported."
+msgstr "%d feed importado."
+
+msgid "%d feed skipped."
+msgstr "%d feed ignorado."
+
+msgid "Your fields do not match this form. Missing on the selected form: %s"
+msgstr ""
+"Seus campos não correspondem a este formulário. Faltando no formulário "
+"selecionado: %s"
+
 msgid "Existing Client / Secret Key (Auto Setup)."
 msgstr "Cliente Existente / Chave Secreta (Configuração Automática)."
 
@@ -1297,6 +1355,9 @@ msgstr "+ Adicionar Feed de Formulário"
 msgid "- Close Form Feed"
 msgstr "- Fechar Feed de Formulário"
 
+msgid "Import"
+msgstr "Importar"
+
 msgid "Create Sheet Sync Feeds"
 msgstr "Criar Feeds de Sincronização de Folhas"
 
@@ -1328,6 +1389,12 @@ msgstr "Pré-visualizar formulário"
 msgid "Edit feed"
 msgstr "Editar feed"
 
+msgid "Export feed"
+msgstr "Exportar feed"
+
+msgid "Unable to export feed. Please try again."
+msgstr "Não foi possível exportar o feed. Por favor, tente novamente."
+
 msgid "Delete feed"
 msgstr "Eliminar feed"
 
@@ -1342,6 +1409,32 @@ msgstr "« Anterior"
 
 msgid "Next »"
 msgstr "Próximo »"
+
+msgid "Import Feed"
+msgstr "Importar Feed"
+
+msgid "Unable to import feed. Please try again."
+msgstr "Não foi possível importar o feed. Por favor, tente novamente."
+
+msgid "Select the form to import this feed into."
+msgstr "Selecione o formulário para importar este feed."
+
+msgid "Upload JSON File"
+msgstr "Carregar Arquivo JSON"
+
+msgid "Click to select your .json file"
+msgstr "Clique para selecionar seu arquivo .json"
+
+msgid "Google Sheet Connection Required"
+msgstr "Conexão com Google Sheets Requerida"
+
+msgid "Connect this feed to a Google Sheet before changing its status to enabled."
+msgstr ""
+"Conecte este feed a uma Planilha do Google antes de mudar seu status para "
+"habilitado."
+
+msgid "Connect Feed"
+msgstr "Conectar Feed"
 
 msgid "Delete Feed"
 msgstr "Eliminar Feed"
@@ -1447,9 +1540,6 @@ msgstr "Ver Tipos de Licença"
 
 msgid "Compare Features"
 msgstr "Comparar Recursos"
-
-msgid "GSheetConnector for Fluent Forms"
-msgstr "GSheetConnector para Fluent Forms"
 
 msgid "v"
 msgstr "v"
@@ -1597,6 +1687,136 @@ msgstr "Configurações beta atualizadas com sucesso."
 
 msgid "Feed List with Connected Sheets"
 msgstr "Lista de feeds com folhas ligadas"
+
+msgid "The requested webhook could not be found."
+msgstr "O webhook solicitado não pôde ser encontrado."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "O formulário para este webhook não pôde ser carregado."
+
+msgid "Form Field"
+msgstr "Campo do Formulário"
+
+msgid "Select a field"
+msgstr "Selecione um campo"
+
+msgid "Webhook Key"
+msgstr "Chave do Webhook"
+
+msgid "Something went wrong. Please try again."
+msgstr "Algo correu mal. Tente novamente."
+
+msgid "Back to List"
+msgstr "Voltar à Lista"
+
+msgid "Edit Webhook Feed"
+msgstr "Editar Feed do Webhook"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "Escolha um formulário e defina para onde suas entradas são enviadas."
+
+msgid "Documentation"
+msgstr "Documentação"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "Insira o nome do webhook e a URL para ativar este webhook."
+
+msgid "Enable Webhook Feed"
+msgstr "Habilitar Feed do Webhook"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "Ative para enviar dados do formulário para a URL do webhook."
+
+msgid "Webhook Name"
+msgstr "Nome do Webhook"
+
+msgid "Enter webhook name"
+msgstr "Insira o nome do webhook"
+
+msgid "Please fill out this field"
+msgstr "Por favor, preencha este campo"
+
+msgid "Webhook URL"
+msgstr "URL do Webhook"
+
+msgid "Method"
+msgstr "Método"
+
+msgid "Form Field Mapping"
+msgstr "Mapeamento de Campos do Formulário"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "Combine cada campo do formulário com a chave que seu webhook espera."
+
+msgid "Maps to"
+msgstr "Mapeia para"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "Quebra de Linha"
+
+msgid "Webhook Notes"
+msgstr "Notas do Webhook"
+
+msgid "Keep your webhook URL private."
+msgstr "Mantenha a sua URL do webhook privada."
+
+msgid "The webhook URL must start with https://"
+msgstr "A URL do webhook deve começar com https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "Selecione um formulário antes de mapear seus campos."
+
+msgid "Each webhook key should be unique."
+msgstr "Cada chave de webhook deve ser única."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"Ative 'Habilitar Webhook', ou as entradas não serão enviadas. Certifique-se de que "
+"a URL do Webhook não está em branco, caso contrário, você não poderá ativá-la."
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools and "
+"CRM platforms. Do not use WordWrap with these, because the data will be sent blank."
+msgstr ""
+"Envia a entrada como dados estruturados em formato JSON. Use-o para ferramentas de "
+"automação e plataformas de CRM. Não use WordWrap com eles, porque os dados serão "
+"enviados em branco."
+
+msgid "WordWrap:"
+msgstr "Quebra de Linha:"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"Quebra texto longo em linhas mais curtas, para que seja mais fácil de ler. Use "
+"isso para mensagens em plataformas de mensagens."
+
+msgid "To Test:"
+msgstr "Para Testar:"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "Cole uma URL de %s e, em seguida, envie o formulário."
+
+msgid "Sending..."
+msgstr "Enviando..."
+
+msgid "Send Test Data"
+msgstr "Enviar Dados de Teste"
+
+msgid "Saving..."
+msgstr "Salvando..."
 
 msgid "Sheet URL"
 msgstr "URL da Planilha"
@@ -1890,6 +2110,9 @@ msgstr "Configurações Gerais"
 msgid "Version Control"
 msgstr "Controle de Versão"
 
+msgid "Webhooks"
+msgstr "Webhooks"
+
 msgid "You do not have permission to access this page."
 msgstr "Você não tem permissão para acessar esta página."
 
@@ -2171,6 +2394,58 @@ msgstr "Arquivo"
 
 msgid "No error logs found."
 msgstr "Nenhum registo de erro encontrado."
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Webhook Feed eliminado com sucesso."
+
+msgid "Webhooks Integrations"
+msgstr "Integrações de Webhooks"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Adicionar Webhook Feed"
+
+msgid "- Close"
+msgstr "- Fechar"
+
+msgid "Enter Webhook Name"
+msgstr "Insira o Nome do Webhook"
+
+msgid "Please select this field"
+msgstr "Por favor, selecione este campo"
+
+msgid "No webhooks found."
+msgstr "Nenhum webhook encontrado."
+
+msgid "URL not set"
+msgstr "URL não definida"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "Defina a URL do webhook para ativar este webhook."
+
+msgid "Enable or disable this webhook"
+msgstr "Ativar ou desativar este webhook"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "%d webhook"
+msgstr "%d webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "Desbloquear vários feeds de webhook"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+msgstr ""
+"A versão gratuita inclui um feed de webhook. Atualize para Pro para conectar mais "
+"formulários e enviar entradas para vários serviços de integração."
+
+msgid "Delete Webhook Feed"
+msgstr "Excluir Feed do Webhook"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "Você tem certeza de que deseja excluir este Feed do webhook?"
 
 msgid ""
 "Your Google connection for <strong>GSheetConnector for FluentForm</strong> is "
@@ -2539,3 +2814,80 @@ msgid ""
 msgstr ""
 "Atualmente conectado como %s. Anote esta conta, você precisará iniciar sessão com "
 "ela novamente."
+
+msgid "You do not have permission to manage webhooks."
+msgstr "Você não tem permissão para gerenciar webhooks."
+
+msgid "Webhook feed not found."
+msgstr "Feed de webhook não encontrado."
+
+msgid "Invalid webhook ID."
+msgstr "ID de webhook inválido."
+
+msgid "The selected form could not be loaded."
+msgstr "O formulário selecionado não pôde ser carregado."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "O nome e a URL do Webhook Feed são obrigatórios."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "Insira uma URL pública HTTPS válida."
+
+msgid "Choose a supported webhook format."
+msgstr "Escolha um formato de webhook suportado."
+
+msgid "Invalid field mapping data."
+msgstr "Dados de mapeamento de campo inválidos."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr ""
+"Escolha um campo do formulário e insira uma chave de webhook para cada mapeamento."
+
+msgid "Each webhook key must be unique."
+msgstr "Cada chave de webhook deve ser única."
+
+msgid "Each form field can only be mapped once."
+msgstr "Cada campo do formulário só pode ser mapeado uma vez."
+
+msgid "Add at least one form field mapping."
+msgstr "Adicione pelo menos um mapeamento de campo do formulário."
+
+msgid "The selected form does not exist or has no fields."
+msgstr "O formulário selecionado não existe ou não possui campos."
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"A versão gratuita suporta apenas um feed de webhook. Atualize para a versão Pro "
+"para criar vários feeds de webhook."
+
+msgid "Webhook feed saved successfully."
+msgstr "Feed do webhook salvo com sucesso."
+
+msgid "Webhook Feed updated successfully."
+msgstr "Webhook Feed atualizado com sucesso."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "Ative Habilitar Feed do Webhook para enviar dados de teste."
+
+msgid "Sample value for %s"
+msgstr "Valor de exemplo para %s"
+
+msgid "Test data sent successfully."
+msgstr "Dados de teste enviados com sucesso."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "Defina a URL do webhook antes de ativar este webhook."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "A URL do webhook retornou o status HTTP %d."
+
+msgid "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
+
+msgid "Send your Fluent Forms data to your Google Sheets."
+msgstr "Envie seus dados do Fluent Forms para suas Google Sheets."
+
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

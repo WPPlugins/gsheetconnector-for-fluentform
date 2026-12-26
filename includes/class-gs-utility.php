@@ -5,7 +5,6 @@
  * @since 1.0.0
  */
 
-// Exit if accessed directly
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -33,7 +32,7 @@ class GSCFFF_Fluentform_Connector_Utility
     }
 
     /**
-     * Add Sub Menu in Formidable Forms
+     * Add Sub Menu
      *
      * @return singleton instance of GSCFFF_Fluentform_Connector_Utility
      */
@@ -58,17 +57,13 @@ class GSCFFF_Fluentform_Connector_Utility
         if (WP_DEBUG === true) {
 
             if (is_array($message) || is_object($message)) {
-                $message = wp_json_encode($message); // safer than print_r
+                $message = wp_json_encode($message);
             }
-
-            // Use your custom logger instead of error_log
             if (class_exists('GSCFFF_Fluentform_Connector_Utility')) {
                 GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log($message);
             }
         }
     }
-
-
 
     /**
      * Display error or success message in the admin section
@@ -123,8 +118,6 @@ class GSCFFF_Fluentform_Connector_Utility
 
     public function get_current_user_role()
     {
-        // P8: memoize per user for the request so we don't re-scan every role on
-        // each call (e.g. repeated menu/permission checks in one render).
         static $role_cache = array();
 
         $user_id = get_current_user_id();
@@ -161,10 +154,7 @@ class GSCFFF_Fluentform_Connector_Utility
 
     public function save_api_credentials()
     {
-        // Create a nonce
         $nonce = wp_create_nonce('gscfff_fluentform_free_api_creds');
-
-        // Prepare parameters for the API call
         $params = array(
             'action' => 'get_data',
             'nonce' => $nonce,
@@ -172,37 +162,24 @@ class GSCFFF_Fluentform_Connector_Utility
             'method' => 'get',
         );
 
-        // Add nonce and any other security parameters to the API request
         $api_url = add_query_arg($params, GSCFFF_FLUENTFORM_CONNECTOR_API_URL);
-
-        // Make the API call using wp_remote_get
         $response = wp_remote_get($api_url);
 
-        // Check for errors
         if (is_wp_error($response)) {
-            // Handle error
             self::gscfff_debug_log(__METHOD__ . ' Error: ' . $response->get_error_message());
         } else {
-            // API call was successful, process the data
             $response = wp_remote_retrieve_body($response);
-
-
             $decoded_response = json_decode($response);
-
             if (isset($decoded_response->api_creds) && (!empty($decoded_response->api_creds))) {
-
                 $api_creds = GSCFFF_Credential_Crypto::encrypt_array(wp_parse_args($decoded_response->api_creds));
                 if (is_multisite()) {
-                    // If it's a multisite, update the site option (network-wide)
                     update_site_option('gscfff_fluentform_free_api_creds', $api_creds);
                 } else {
-                    // If it's not a multisite, update the regular option
                     update_option('gscfff_fluentform_free_api_creds', $api_creds);
                 }
             }
         }
     }
-
 
     /**
      * Live email option => option keeping the last connected email, which
@@ -210,6 +187,7 @@ class GSCFFF_Fluentform_Connector_Utility
      *
      * @since 1.1.3
      */
+
     const LAST_EMAIL_OPTIONS = array(
         'gscfff_fluentform_email_account' => 'gscfff_free_last_connected_email',
     );
@@ -220,6 +198,7 @@ class GSCFFF_Fluentform_Connector_Utility
      * @since 1.1.3
      * @return void
      */
+
     public static function register_last_email_hooks()
     {
         foreach (array_keys(self::LAST_EMAIL_OPTIONS) as $option_name) {
@@ -236,10 +215,10 @@ class GSCFFF_Fluentform_Connector_Utility
      * @param string $option_name Option name.
      * @return mixed Unchanged new value.
      */
+
     public static function keep_email_on_update($value, $old_value, $option_name)
     {
         self::remember_connected_email($option_name, is_string($value) && '' !== trim($value) ? $value : $old_value);
-
         return $value;
     }
 
@@ -248,6 +227,7 @@ class GSCFFF_Fluentform_Connector_Utility
      * @param string $option_name Option about to be deleted.
      * @return void
      */
+
     public static function keep_email_on_delete($option_name)
     {
         if (isset(self::LAST_EMAIL_OPTIONS[$option_name])) {
@@ -261,6 +241,7 @@ class GSCFFF_Fluentform_Connector_Utility
      * @param mixed  $email       Email address.
      * @return void
      */
+
     private static function remember_connected_email($option_name, $email)
     {
         $email = is_string($email) ? sanitize_email($email) : '';
@@ -270,7 +251,6 @@ class GSCFFF_Fluentform_Connector_Utility
         }
 
         $last_option = self::LAST_EMAIL_OPTIONS[$option_name];
-
         if (get_option($last_option) !== $email) {
             update_option($last_option, $email, false);
         }
@@ -282,11 +262,11 @@ class GSCFFF_Fluentform_Connector_Utility
      * @since 1.1.3
      * @return string Email, or an empty string when none is known.
      */
+
     public static function gscfff_get_connected_email()
     {
         $email = trim((string) get_option('gscfff_fluentform_email_account', ''));
 
-        // Fall back to the account last connected, which survives disconnects.
         if ('' === $email) {
             $email = trim((string) get_option(self::LAST_EMAIL_OPTIONS['gscfff_fluentform_email_account'], ''));
         }
@@ -303,6 +283,7 @@ class GSCFFF_Fluentform_Connector_Utility
      * @param string $class   Extra CSS classes.
      * @return void
      */
+
     public static function gscfff_render_connected_email($message, $class = '')
     {
         $email = self::gscfff_get_connected_email();
@@ -317,10 +298,10 @@ class GSCFFF_Fluentform_Connector_Utility
             wp_kses(sprintf($message, '<strong>' . esc_html($email) . '</strong>'), array('strong' => array()))
         );
     }
+
     public static function gscfff_debug_log($error)
     {
 
-        // DATABASE LOG
         if (class_exists('gsff_error_logs')) {
             gsff_error_logs::log_from_debug($error);
         }
@@ -337,6 +318,7 @@ class GSCFFF_Fluentform_Connector_Utility
      * @param array $form_config Decoded `form_fields` config (with a 'fields' key).
      * @return array Map of field name => label (always includes 'Submission ID').
      */
+
     public static function build_field_label_map($form_config)
     {
         $field_labels = array('Submission ID' => 'Submission ID');
@@ -347,15 +329,12 @@ class GSCFFF_Fluentform_Connector_Utility
 
         foreach ($form_config['fields'] as $field) {
             self::extract_field_label($field, $field_labels);
-
-            // Composite sub-fields (e.g. name / address).
             if (!empty($field['fields']) && is_array($field['fields'])) {
                 foreach ($field['fields'] as $sub_field) {
                     self::extract_field_label($sub_field, $field_labels);
                 }
             }
 
-            // Fields nested inside container columns.
             if (!empty($field['columns']) && is_array($field['columns'])) {
                 foreach ($field['columns'] as $column) {
                     if (!empty($column['fields']) && is_array($column['fields'])) {
@@ -380,6 +359,7 @@ class GSCFFF_Fluentform_Connector_Utility
      * @param array $labels Label map passed by reference.
      * @return void
      */
+
     private static function extract_field_label($field, &$labels)
     {
         $name = isset($field['attributes']['name']) ? $field['attributes']['name'] : '';
@@ -388,8 +368,8 @@ class GSCFFF_Fluentform_Connector_Utility
         }
 
         $admin_label = isset($field['settings']['admin_field_label']) ? $field['settings']['admin_field_label'] : '';
-        $label       = isset($field['settings']['label']) ? $field['settings']['label'] : '';
-        $title       = isset($field['editor_options']['title']) ? $field['editor_options']['title'] : '';
+        $label = isset($field['settings']['label']) ? $field['settings']['label'] : '';
+        $title = isset($field['editor_options']['title']) ? $field['editor_options']['title'] : '';
 
         $labels[$name] = $admin_label ?: ($label ?: ($title ?: $name));
     }
@@ -406,6 +386,7 @@ class GSCFFF_Fluentform_Connector_Utility
      * @param mixed $raw Stored value (JSON string, legacy serialized string, or array).
      * @return array Decoded details.
      */
+
     public static function decode_sheet_details($raw)
     {
         if (is_array($raw)) {
@@ -416,13 +397,11 @@ class GSCFFF_Fluentform_Connector_Utility
             return array();
         }
 
-        // Preferred (new) format: JSON.
         $json = json_decode($raw, true);
         if (is_array($json)) {
             return $json;
         }
 
-        // Legacy format: PHP-serialized (read-only). Never instantiate objects.
         if (function_exists('is_serialized') && is_serialized($raw)) {
             $data = @unserialize($raw, array('allowed_classes' => false));
             return is_array($data) ? $data : array();
@@ -438,10 +417,12 @@ class GSCFFF_Fluentform_Connector_Utility
      * @param array $data Details to store.
      * @return string JSON string ('[]'/'{}' safe default on bad input).
      */
+
     public static function encode_sheet_details($data)
     {
         return wp_json_encode(is_array($data) ? $data : array());
     }
+
     /**
      * Get all editable system roles.
      *
@@ -489,10 +470,9 @@ class GSCFFF_Fluentform_Connector_Utility
             }
         }
 
-        // Whitelist: only these roles will be displayed, in this order
         $allowed_roles = array(
-            'editor'      => __('Editor', 'gsheetconnector-for-fluentform'),
-            'author'      => __('Author', 'gsheetconnector-for-fluentform'),
+            'editor' => __('Editor', 'gsheetconnector-for-fluentform'),
+            'author' => __('Author', 'gsheetconnector-for-fluentform'),
             'contributor' => __('Contributor', 'gsheetconnector-for-fluentform'),
         );
 
@@ -501,7 +481,6 @@ class GSCFFF_Fluentform_Connector_Utility
         $selected_row .= "<div class='gsc-access-box bg-white pt-15 pb-15 pl-15 pr-15'> 
     <div class='para-heading fw-600 mb-20'>" . esc_html__('Allowed Roles', 'gsheetconnector-for-fluentform') . "</div>";
 
-        // Administrator - always checked, disabled
         $selected_row .= "<div class='gsc-role-card mb-10'>
     <div class='custom-check d-flex justify-between alien-center'>
     <label class='role-label gsc-switch'> ";
@@ -511,10 +490,8 @@ class GSCFFF_Fluentform_Connector_Utility
         $selected_row .= "</div>";
         $selected_row .= "</div>";
 
-        // Only loop through whitelisted roles, and only if they actually exist in the system
         foreach ($allowed_roles as $role => $display_name) {
 
-            // Make sure the role actually exists on this site
             if (!array_key_exists($role, $system_roles)) {
                 continue;
             }

@@ -9,7 +9,6 @@ jQuery(document).ready(function () {
    */
 
   jQuery(document).on("click", "#gscfff-save-code", function () {
-    // jQuery("#gscfff-save-code").prop("disabled");
     var $btn = jQuery("#gscfff-save-code");
     $btn.addClass("common-disable").prop("disabled", true);
     jQuery(".loading-sign").addClass("loading");
@@ -38,6 +37,7 @@ jQuery(document).ready(function () {
       }
     });
   });
+
   /**
    * Save FluentForm feed via AJAX on submit button click.
    *
@@ -46,6 +46,7 @@ jQuery(document).ready(function () {
    * - Displays success or error messages
    * - Optionally reloads page after successful creation
    */
+
   jQuery(document).on("input", "#feed_name", function () {
     jQuery(this).next(".input-msg").addClass("d-none");
   });
@@ -59,13 +60,10 @@ jQuery(document).ready(function () {
 
     var feed_name = jQuery(".feedName").val().trim();
     var gscfff_fluentforms = jQuery(".gsc-fluentforms").val();
-
-    // Hide old messages
     jQuery(".feed-success-message").hide().html("");
     jQuery(".feed-error-message").hide().html("");
 
     if (feed_name !== "" && gscfff_fluentforms !== "") {
-      // Show loader
       jQuery(".gscfff-fetch-load").addClass("loading");
 
       jQuery.post(
@@ -77,18 +75,12 @@ jQuery(document).ready(function () {
           gscfff_fluentforms: gscfff_fluentforms,
         },
         function (response) {
-          // Hide loader
           jQuery(".gscfff-fetch-load").removeClass("loading");
 
           if (response.success) {
-            //  SUCCESS MESSAGE SHOW
             jQuery(".feed-success-message").html(response.data).fadeIn(200);
-
-            // Reset fields
             jQuery(".feedName").val("");
             jQuery(".gsc-fluentforms").val("");
-
-            // Optional reload
             setTimeout(function () {
               location.reload();
             }, 1000);
@@ -109,6 +101,7 @@ jQuery(document).ready(function () {
     }
   });
 });
+
 /**
  * Delete a FluentForm feed via AJAX on delete button click.
  *
@@ -116,6 +109,7 @@ jQuery(document).ready(function () {
  * - Sends feed ID to server
  * - Shows success message and reloads page on success
  */
+
 jQuery(document).ready(function ($) {
   let deleteFeedId = null;
   let $deleteLoader = null;
@@ -133,13 +127,11 @@ jQuery(document).ready(function ($) {
       .addClass(type === "error" ? "gsc-error" : "gsc-success")
       .text(text);
 
-    // Auto-hide after 3 seconds
     msgTimer = setTimeout(function () {
       $msg.addClass("d-none").text("");
     }, 3000);
   }
 
-  // Open popup
   $(document).on("click", ".delete-feed", function (e) {
     e.preventDefault();
 
@@ -148,14 +140,12 @@ jQuery(document).ready(function ($) {
     $popup.removeClass("d-none");
   });
 
-  // Cancel delete
   $cancelBtn.on("click", function () {
     deleteFeedId = null;
     $deleteLoader = null;
     $popup.addClass("d-none");
   });
 
-  // Confirm delete
   $confirmBtn.on("click", function () {
     if (!deleteFeedId) return;
 
@@ -198,6 +188,7 @@ jQuery(document).ready(function ($) {
       });
   });
 });
+
 /**
  * Toggle visibility of the add-feed form and buttons on click.
  *
@@ -205,22 +196,17 @@ jQuery(document).ready(function ($) {
  */
 
 jQuery(document).ready(function ($) {
-  // Ensure $ alias is used within this function scope
-
-  // Hide the close-feed button initially
   $("#close-feed").hide();
   $(".gsc-fluent-feed").hide();
 
-  // Show the add-feed form and toggle buttons
   $(document).on("click", "#add-new-feed", function () {
     $(".gsc-fluent-feed").show();
     $("#add-new-feed").hide();
     $("#close-feed").show();
   });
 
-  // Hide the add-feed form and toggle buttons
   $(document).on("click", "#close-feed", function (event) {
-    event.preventDefault(); // Prevent default link behavior
+    event.preventDefault();
     $("#add-new-feed").show();
     $("#close-feed").hide();
     $(".gsc-fluent-feed").hide();
@@ -233,20 +219,20 @@ jQuery(document).ready(function ($) {
   jQuery(document).on("click", ".closefluentformgscView", function () {
     jQuery("button.closefluentformgscView").addClass("gscfff-logs");
     jQuery(".gscfff-logs").text("View").removeClass("closefluentformgscView");
-    jQuery(".gscfff-system-error-logs").toggle(); // Close the div
+    jQuery(".gscfff-system-error-logs").toggle();
   });
 
   jQuery(document).on("click", ".gscfff-logs", function () {
     jQuery(".gscfff-logs").text("Close").addClass("closefluentformgscView");
     jQuery("button.gscfff-logs").removeClass("gscfff-logs");
-    jQuery(".gscfff-system-error-logs").toggle(); // Open the div
+    jQuery(".gscfff-system-error-logs").toggle();
   });
 });
+
 jQuery(document).ready(function ($) {
   $(".gsc-fluentform-sub-btn").on("click", function () {
     let isValid = true;
 
-    // Feed name validation
     let feedName = $("#feed_name").val().trim();
     if (feedName === "") {
       $("#feed_name").next(".input-msg").removeClass("d-none");
@@ -255,7 +241,6 @@ jQuery(document).ready(function ($) {
       $("#feed_name").next(".input-msg").addClass("d-none");
     }
 
-    // Form select validation
     let selectedForm = $("#gsc-fluentform_form_select").val();
     if (selectedForm === "") {
       $("#gsc-fluentform_form_select").next(".input-msg").removeClass("d-none");
@@ -264,38 +249,75 @@ jQuery(document).ready(function ($) {
       $("#gsc-fluentform_form_select").next(".input-msg").addClass("d-none");
     }
 
-    // Stop submit if invalid
     if (!isValid) {
       return false;
     }
   });
 });
+
 jQuery(document).ready(function ($) {
-  $(document).on("change", ".check-toggle", function () {
-    const feedId = this.id.replace("gscfff_fluentform_status_", "");
+  const $popup = $("#gscfff-feed-not-connected-popup");
+
+  $(document).on("change", ".gscfff-feed-status", function () {
+    const $toggle = $(this);
     const isChecked = this.checked;
 
-    const $gscfff_row = $("#feed-" + feedId);
-
-    if (isChecked) {
-      $gscfff_row.removeClass("gscfffrow-disabled");
-    } else {
-      $gscfff_row.addClass("gscfffrow-disabled");
+    if (isChecked && $toggle.attr("data-sheet-connected") !== "1") {
+      $toggle.prop("checked", false);
+      $("#gscfff-connect-feed-link").attr(
+        "href",
+        $toggle.attr("data-feed-url"),
+      );
+      $popup.removeClass("d-none");
+      return;
     }
 
-    // AJAX Save
+    function revert(message) {
+      $toggle.prop("checked", !isChecked);
+      window.alert(message || "Unable to update feed status.");
+    }
+
+    $toggle.prop("disabled", true);
+
     $.ajax({
       url: ajaxurl,
       type: "POST",
+      dataType: "json",
       data: {
         action: "gscfff_toggle_feed_status",
-        feed_id: feedId,
+        feed_id: $toggle.data("feed-id"),
         status: isChecked ? 1 : 0,
         security: $("#gscfff-ajax-nonce").val(),
       },
-    });
+    })
+      .done(function (response) {
+        if (!response || !response.success) {
+          revert(response && response.data);
+        }
+      })
+      .fail(function () {
+        revert();
+      })
+      .always(function () {
+        $toggle.prop("disabled", false);
+      });
+  });
+
+  $(document).on("click", ".gscfff-feed-not-connected-close", function () {
+    $popup.addClass("d-none");
+  });
+  $popup.on("click", function (e) {
+    if (e.target === this) {
+      $popup.addClass("d-none");
+    }
+  });
+  $(document).on("keydown", function (e) {
+    if (e.key === "Escape") {
+      $popup.addClass("d-none");
+    }
   });
 });
+
 jQuery(document).ready(function ($) {
   const $saveBtn = $("#execute-save");
 
@@ -324,16 +346,15 @@ jQuery(document).ready(function ($) {
     $saveBtn.prop("disabled", !allFilled);
   }
 
-  // Initial check
   toggleSaveButton();
 
-  // Attach listeners safely
   $inputs.forEach(function ($input) {
     if ($input.length) {
       $input.on("keyup change paste", toggleSaveButton);
     }
   });
 });
+
 jQuery(document).ready(function ($) {
   $("#gscfff_fluentform_auth_method").on("change", function () {
     const value = $(this).val();
@@ -343,20 +364,19 @@ jQuery(document).ready(function ($) {
     }
   });
 
-  // Close popup (Cancel button)
   $(document).on("click", ".gscfff-popup-close-pro", function () {
     $("#gscfff-confirm-manual-popup-pro").addClass("d-none");
-    $("#gscfff_fluentform_auth_method").val("0");
+    $("#gscfff_fluentform_auth_method").val("0").trigger("change");
   });
 
-  // Close popup on overlay click
   $(document).on("click", "#gscfff-confirm-manual-popup-pro", function (e) {
     if ($(e.target).is(this)) {
       $(this).addClass("d-none");
-      $("#gscfff_fluentform_auth_method").val("0");
+      $("#gscfff_fluentform_auth_method").val("0").trigger("change");
     }
   });
 });
+
 jQuery(document).ready(function ($) {
   $("#gscfff_fluentform_auth_method").on("change", function () {
     const value = $(this).val();
@@ -366,20 +386,19 @@ jQuery(document).ready(function ($) {
     }
   });
 
-  // Close popup (Cancel button)
   $(document).on("click", ".gscfff-popup-service-close-pro", function () {
     $("#gscfff-confirm-service-popup-pro").addClass("d-none");
-    $("#gscfff_fluentform_auth_method").val("0");
+    $("#gscfff_fluentform_auth_method").val("0").trigger("change");
   });
 
-  // Close popup on overlay click
   $(document).on("click", "#gscfff-confirm-service-popup-pro", function (e) {
     if ($(e.target).is(this)) {
       $(this).addClass("d-none");
-      $("#gscfff_fluentform_auth_method").val("0");
+      $("#gscfff_fluentform_auth_method").val("0").trigger("change");
     }
   });
 });
+
 jQuery(document).ready(function ($) {
   $(document).on("click", "#deactivate-log", function (e) {
     e.preventDefault();
@@ -387,19 +406,16 @@ jQuery(document).ready(function ($) {
     $("#gscfff-confirm-deactive-popup-free").removeClass("d-none");
   });
 
-  // Cancel button
   $(document).on("click", "#gscfff-deactive-popup-free-cancel", function () {
     $("#gscfff-confirm-deactive-popup-free").addClass("d-none");
   });
 
-  // Click outside popup to close
   $(document).on("click", "#gscfff-confirm-deactive-popup-free", function (e) {
     if ($(e.target).is(this)) {
       $(this).addClass("d-none");
     }
   });
 
-  // Confirm Deactivate
   $(document).on("click", "#gscfff-deactive-popup-free-confirm", function () {
     $("#gscfff-confirm-deactive-popup-free").addClass("d-none");
     $(".loading-sign-deactive").addClass("loading");
@@ -414,7 +430,7 @@ jQuery(document).ready(function ($) {
       $("#gsc-validation-deactivate-message").empty();
 
       if (response === -1) {
-        return false; // Invalid nonce
+        return false;
       }
 
       if (!response.success) {
@@ -433,9 +449,6 @@ jQuery(document).ready(function ($) {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  // ======================
-  // ADD BADGE (only if value exists)
-  // ======================
   var el = document.querySelector(".gsff-free .selected-method");
 
   if (el && el.dataset.value && el.dataset.value.trim() !== "") {
@@ -449,8 +462,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (href.indexOf("tab=integration") !== -1) {
           tab.style.position = "relative";
-
-          // prevent duplicate badge
           if (tab.querySelector(".gscfff-selected-badge")) return;
 
           if (getvalue == "Auth Required") {
@@ -498,7 +509,6 @@ document.addEventListener("DOMContentLoaded", function () {
       const code = (cols[2].innerText || "").trim();
       const message = (cols[3].innerText || "").trim();
 
-      //  Proper details extraction
       const detailsCell = cols[4];
       const details = detailsCell.querySelector("pre")
         ? detailsCell.querySelector("pre").innerText.trim()
@@ -582,10 +592,8 @@ jQuery(document).ready(function ($) {
     }
   }
   checkTableEmpty();
-  /* =========================
-     AUTO MOVE TO STEP 4
-  ========================== */
 });
+
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".gsc-slider-wrapper").forEach(function (wrapper) {
     const slider = wrapper.querySelector(".gsc-slider");
@@ -609,7 +617,6 @@ document.addEventListener("DOMContentLoaded", function () {
       updateSlider();
     });
 
-    //  attach function
     wrapper.goToSlide = function (index) {
       current = index;
       updateSlider();
@@ -632,18 +639,17 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    // Hide all slides, show Step-4 (index 3)
     slides.forEach(function (slide, i) {
       slide.style.display = i === 3 ? "block" : "none";
     });
 
-    // Scroll to slider
     sliderWrapper.scrollIntoView({
       behavior: "smooth",
       block: "center",
     });
   }, 800);
 });
+
 jQuery(document).ready(function ($) {
   var track = $(".notification-gsc-slider-track");
   var slides = track.find(".notification-gsc-slide");
@@ -659,7 +665,6 @@ jQuery(document).ready(function ($) {
     $(".notification-gsc-slider-arrows").show();
   }
 
-  // Next/Prev arrows
   $(document).on("click", ".notification-gsc-slider-btn.next", function () {
     var current = track.find(".notification-gsc-slide:visible");
     var idx = slides.index(current);
@@ -698,7 +703,6 @@ jQuery(document).ready(function ($) {
     remaining.hide().eq(nextIndex).show();
   }
 
-  // Dismiss
   $(document).on("click", ".gsc-upgrade-close, .gsc-dismiss-btn", function () {
     var key = $(this).data("key");
     var currentSlide = $(this).closest(".notification-gsc-slide");
@@ -716,7 +720,6 @@ jQuery(document).ready(function ($) {
     );
   });
 
-  // Snooze
   $(document).on("click", ".gsc-btn-later", function () {
     var key = $(this).data("key");
     var currentSlide = $(this).closest(".notification-gsc-slide");
@@ -734,6 +737,7 @@ jQuery(document).ready(function ($) {
     );
   });
 });
+
 jQuery(document).ready(function ($) {
   $(".gsff-free #pro-dismiss-header-notice").on("click", function () {
     $(".gsff-free #pro-notice-bar").slideUp(200);
@@ -744,6 +748,7 @@ jQuery(document).ready(function ($) {
     });
   });
 });
+
 jQuery(document).on("click", "#gscfff-clear-logs-btn", function (e) {
   e.preventDefault();
 
@@ -755,7 +760,6 @@ jQuery(document).on("click", "#gscfff-clear-logs-btn", function (e) {
     $msg.removeClass("d-none success error").addClass(type).text(text);
   }
 
-  // $btn.prop("disabled", true);
   $loader.addClass("loading");
   $msg.addClass("d-none").text("Logs cleared successfully.");
 
@@ -792,17 +796,11 @@ jQuery(document).on("click", "#gscfff-clear-logs-btn", function (e) {
     });
 });
 document.addEventListener("DOMContentLoaded", function () {
-  // Check if URL has "code" parameter
   const code = new URLSearchParams(window.location.search).get("code");
 
   if (!code) return;
-
-  //  possible targets
   const selectors = ["#gscfff-code"];
-
   let target = null;
-
-  //  find which ID exists
   for (let sel of selectors) {
     if (document.querySelector(sel)) {
       target = sel;
@@ -811,10 +809,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (target) {
-    //   set hash (URL update)
     window.location.hash = target.replace("#", "");
-
-    //   scroll to element
     document.querySelector(target).scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -825,20 +820,10 @@ document.addEventListener("DOMContentLoaded", function () {
 /*
  * GDPR & Privacy Policy tab: notice editors, live form preview and save.
  */
+
 jQuery(function ($) {
   "use strict";
 
-  /**
-   * Wires up one notice block (editor, live preview, enable toggle) so
-   * Privacy Policy and GDPR behave identically.
-   *
-   * The live preview target is the actual notice markup rendered inside the
-   * "Form Preview" CF7 embed by gscfff_append_frontend_privacy_notice()
-   * (identified by cssClass). That embed's HTML can be swapped wholesale
-   * when the previewed form changes, so the node is looked up fresh on
-   * every edit (and created on the fly if the notice isn't enabled/saved
-   * yet) instead of being cached once at init time.
-   */
   function initNoticeBlock(prefix, editorId, cssClass) {
     var $editorTextarea = $("#" + editorId);
     var $enable = $("#" + prefix + "_enable");
@@ -857,8 +842,6 @@ jQuery(function ($) {
       return $node;
     }
 
-    // The Visual tab is TinyMCE; the Code tab edits the textarea directly.
-    // Read from whichever is currently active.
     function getContent() {
       if (typeof tinymce !== "undefined") {
         var ed = tinymce.get(editorId);
@@ -876,16 +859,6 @@ jQuery(function ($) {
       var isOn = !$enable.length || $enable.is(":checked");
       getPreviewNode().toggle(isOn);
     }
-
-    // applyAll() runs on initial setup and after every preview reload (form
-    // switch, save), when the preview node is either freshly server-rendered
-    // with the correct saved text or not yet touched by the user at all.
-    // Calling applyText() here too would immediately overwrite that correct
-    // text with whatever getContent() reads back at that exact moment --
-    // often stale or empty right after a TinyMCE (re)initialization -- so
-    // only visibility is synced automatically. Text stays in sync purely
-    // through the real input/change listeners below, which only fire once
-    // the admin actually edits the notice.
     function applyAll() {
       applyEnabled();
     }
@@ -909,12 +882,6 @@ jQuery(function ($) {
     };
   }
 
-  // The GDPR/Privacy notice is rendered by wpcf7_form_elements, so it ends
-  // up inside .wpcf7-form -- and therefore inside the .wpcf7 box that gets a
-  // fixed max-height + overflow-y:auto to keep the form preview compact.
-  // That drags the notice text into the scrollable area along with the form
-  // fields. Pull it out so it always renders fully visible below the form
-  // preview instead of being scrolled.
   function moveNoticesOutOfPreviewScroll() {
     var $wrap = $("#gscfff_form_preview");
     if (!$wrap.length) {
@@ -941,13 +908,6 @@ jQuery(function ($) {
     $privacySection.toggleClass("d-none", !privacyOn);
   }
 
-  // A TinyMCE editor that initializes while its container is display:none
-  // (the toggle for this notice was off on page load) never renders its
-  // iframe correctly -- getContent() then keeps returning an empty string
-  // even though the underlying textarea has the right value, so Save
-  // silently stores empty text. Re-creating the editor once its section
-  // becomes visible fixes that; this is the standard WordPress pattern for
-  // an editor inside a tab/accordion that starts hidden.
   function refreshHiddenEditor(editorId) {
     if (typeof tinymce === "undefined" || !editorId) {
       return;
@@ -980,11 +940,6 @@ jQuery(function ($) {
   $("#gscfff_branding_enable").on("change", syncSectionVisibility);
 
   syncSectionVisibility();
-
-  // Privacy Policy notice is intentionally not live-previewed here: on the
-  // real front end it only ever appears on the site's designated Privacy
-  // Policy page, never on this generic form preview, so injecting it here
-  // would be misleading.
   moveNoticesOutOfPreviewScroll();
 
   var privacyBlock = initNoticeBlock("gscfff_privacy", "gscfffprivacytext");
@@ -998,11 +953,7 @@ jQuery(function ($) {
     var $btn = $(this);
     var $loader = $(".gscfff_privacy_loder");
     var $msg = $("#gscfff-privacy-popup");
-
-    // Show loader.
     $loader.addClass("loading");
-
-    // Keep button visible but prevent double click.
     $btn.prop("disabled", true);
 
     var data = {
@@ -1065,13 +1016,8 @@ jQuery(function ($) {
       },
 
       complete: function () {
-        // Hide loader.
         $loader.removeClass("loading");
-
-        // Enable Save button again.
         $btn.prop("disabled", false);
-
-        // Hide message after 2.5 seconds.
         setTimeout(function () {
           $msg.addClass("d-none");
           location.reload();
@@ -1079,7 +1025,7 @@ jQuery(function ($) {
       },
     });
   });
-  var previewXhr = null; // declare once, outside the handler
+  var previewXhr = null;
 
   $("#gscfff_preview_form").on("change", function () {
     var formId = $(this).val();
@@ -1132,7 +1078,7 @@ jQuery(function ($) {
         }
       },
       error: function (xhr, status) {
-        if (status === "abort") return; // ignore our own aborts
+        if (status === "abort") return;
         $preview.text("Unable to load form preview.");
       },
       complete: function () {
@@ -1142,7 +1088,6 @@ jQuery(function ($) {
     });
   });
 
-  // Load the first form's preview on page load
   $("#gscfff_preview_form").trigger("change");
 });
 
@@ -1150,6 +1095,7 @@ jQuery(function ($) {
  * Settings > General: "Delete Plugin Data on Uninstall" toggle.
  * Turning it on asks for confirmation; Save is only enabled after a change.
  */
+
 jQuery(document).ready(function ($) {
   var $toggle = $("#gscfff_fluentform_uninstall_settings_free");
 
@@ -1235,4 +1181,680 @@ jQuery(document).ready(function ($) {
       },
     });
   }
+});
+
+/**
+ * Feed Import / Export.
+ *
+ * @since 1.1.5
+ */
+
+jQuery(document).ready(function ($) {
+  const $popup = $("#gscfff-import-popup");
+  const $form = $("#gscfff-import-form");
+  const $error = $("#gscfff-import-error");
+  const $submit = $("#gscfff-import-submit");
+  const $filename = $("#gscfff-import-filename");
+  let messageTimer = null;
+
+  function showListMessage(type, text) {
+    const $msg = $(
+      type === "error" ? ".feed-error-message" : ".feed-success-message",
+    ).first();
+
+    clearTimeout(messageTimer);
+    $(".feed-error-message, .feed-success-message").addClass("d-none").text("");
+    $msg.removeClass("d-none").text(text);
+
+    messageTimer = setTimeout(function () {
+      $msg.addClass("d-none").text("");
+    }, 6000);
+  }
+
+  function closePopup() {
+    if ($form.length) {
+      $form[0].reset();
+    }
+    $filename.text($filename.data("default"));
+    $error.addClass("d-none").text("");
+    $popup.addClass("d-none");
+  }
+
+  $(document).on("click", "#gscfff-open-import", function () {
+    $popup.removeClass("d-none");
+  });
+
+  $(document).on("click", "#gscfff-import-cancel", closePopup);
+  $popup.on("click", function (e) {
+    if (e.target === this) {
+      closePopup();
+    }
+  });
+  $(document).on("keydown", function (e) {
+    if (e.key === "Escape" && $popup.length && !$popup.hasClass("d-none")) {
+      closePopup();
+    }
+  });
+
+  $("#gscfff_import_file").on("change", function () {
+    $filename.text(
+      this.files.length ? this.files[0].name : $filename.data("default"),
+    );
+  });
+
+  $form.on("submit", function (e) {
+    e.preventDefault();
+
+    const failure = $form.data("error");
+
+    if (
+      !$form.find("[name='gscfff_target_form']").val() ||
+      !$("#gscfff_import_file")[0].files.length
+    ) {
+      $error.removeClass("d-none").text($form.data("missing"));
+      return;
+    }
+
+    $error.addClass("d-none").text("");
+    $submit.prop("disabled", true);
+
+    $.ajax({
+      url: ajaxurl,
+      type: "POST",
+      data: new FormData($form[0]),
+      processData: false,
+      contentType: false,
+      dataType: "json",
+    })
+      .done(function (response) {
+        const message =
+          response && typeof response.data === "string"
+            ? response.data
+            : failure;
+
+        closePopup();
+
+        if (response && response.success) {
+          showListMessage("success", message);
+          setTimeout(function () {
+            window.location.reload();
+          }, 2500);
+          return;
+        }
+        showListMessage("error", message);
+      })
+      .fail(function (xhr) {
+        const response = xhr.responseJSON;
+        closePopup();
+        showListMessage(
+          "error",
+          response && typeof response.data === "string"
+            ? response.data
+            : failure,
+        );
+      })
+      .always(function () {
+        $submit.prop("disabled", false);
+      });
+  });
+
+  $(document).on("click", ".gscfff-export-feed", function (e) {
+    e.preventDefault();
+
+    const failure = $(this).data("error");
+
+    fetch(this.href, { credentials: "same-origin" })
+      .then(function (response) {
+        const type = response.headers.get("Content-Type") || "";
+
+        if (!response.ok || !/application\/json/i.test(type)) {
+          throw new Error(failure);
+        }
+
+        const disposition = response.headers.get("Content-Disposition") || "";
+        const match = disposition.match(/filename="?([^";]+)"?/i);
+
+        return response.blob().then(function (file) {
+          const url = window.URL.createObjectURL(file);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = match ? match[1] : "feed-export.json";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(function () {
+            window.URL.revokeObjectURL(url);
+          }, 1000);
+        });
+      })
+      .catch(function () {
+        showListMessage("error", failure);
+      });
+  });
+});
+
+/**
+ * Toggle visibility of the add-feed form and buttons on click.
+ *
+ * @since 1.0.0
+ */
+
+jQuery(document).ready(function () {
+  jQuery("#close-webhook-feed").hide();
+  jQuery(".gscfff-webhook-create").hide();
+  jQuery(document).on("click", "#add-new-webhook", function () {
+    if (String(jQuery(this).attr("data-limit-reached")) === "1") {
+      jQuery(".gsc-webhook-list__limit-popup").removeClass("d-none");
+      return;
+    }
+    jQuery(".gscfff-webhook-create").show();
+    jQuery("#add-new-webhook").hide();
+    jQuery("#close-webhook-feed").show();
+  });
+
+  jQuery(document).on("click", ".gsc-webhook-list__limit-close", function () {
+    jQuery(".gsc-webhook-list__limit-popup").addClass("d-none");
+  });
+
+  jQuery(document).on(
+    "click",
+    ".gsc-webhook-list__limit-popup",
+    function (event) {
+      if (event.target === this) {
+        jQuery(this).addClass("d-none");
+      }
+    },
+  );
+
+  jQuery(document).on("keydown", function (event) {
+    if ("Escape" === event.key) {
+      jQuery(".gsc-webhook-list__limit-popup").addClass("d-none");
+    }
+  });
+
+  jQuery(document).on("click", "#close-webhook-feed", function (event) {
+    event.preventDefault();
+    jQuery("#add-new-webhook").show();
+    jQuery("#close-webhook-feed").hide();
+    jQuery(".gscfff-webhook-create").hide();
+  });
+});
+
+jQuery(document).on("click", ".gscfff-webhook-btn", function (e) {
+  e.preventDefault();
+  var $name = jQuery(".webhookname");
+  var $form = jQuery(".gsc_webhook_form_ids");
+  var webhook_name = $name.val().trim();
+  var form_id = $form.val();
+
+  jQuery(".webhook-success-message").hide().html("");
+  jQuery(".webhook-error-message").hide().html("");
+
+  $name.siblings(".input-msg").toggleClass("d-none", webhook_name !== "");
+  $form.siblings(".input-msg").toggleClass("d-none", form_id !== "");
+
+  if (webhook_name !== "" && form_id !== "") {
+    jQuery(".gscfff-webhook-create-load").addClass("loading");
+
+    jQuery.post(
+      ajaxurl,
+      {
+        action: "gscfff_save_webhook",
+        security: jQuery("#gscfff-webhook-nonce").val(),
+        webhook_name: webhook_name,
+        form_id: form_id,
+      },
+      function (response) {
+        jQuery(".gscfff-webhook-create-load").removeClass("loading");
+
+        if (response.success) {
+          jQuery(".webhook-success-message")
+            .text(response.data.message)
+            .fadeIn(200);
+
+          jQuery(".webhookname").val("");
+          jQuery(".gsc_webhook_form_ids").val("");
+
+          setTimeout(function () {
+            location.reload();
+          }, 1000);
+        } else {
+          jQuery(".webhook-error-message").html(response.data).fadeIn(200);
+
+          setTimeout(function () {
+            jQuery(".webhook-error-message").fadeOut(300);
+          }, 2000);
+        }
+      },
+      "json",
+    );
+  }
+});
+
+// Clear a field's error as soon as it has a value.
+jQuery(document).on(
+  "input change",
+  ".webhookname, .gsc_webhook_form_ids",
+  function () {
+    if (jQuery(this).val().trim() !== "") {
+      jQuery(this).siblings(".input-msg").addClass("d-none");
+    }
+  },
+);
+
+/* Webhook editor: field mapping rows, test data and save. */
+jQuery(function ($) {
+  $(document).on("change", "#gsc-webhook-form", function () {
+    var data = ($(this).data("forms") || {})[$(this).val()];
+    var $form = $(this).closest("form");
+    var $rows = $form.find(".gsc-webhook-editor__mapping-rows");
+    var template = document.getElementById("gsc-webhook-editor__row-template");
+
+    if (!data || !template) {
+      return;
+    }
+
+    var fieldSelect = template.content.querySelector(
+      ".gsc-webhook-editor__field-select",
+    );
+    $(fieldSelect).children().not(":first").remove();
+    var container = fieldSelect;
+    var openGroup = "";
+    data.fields.forEach(function (field) {
+      var group = field.group || "";
+
+      if (group !== openGroup) {
+        container = fieldSelect;
+        if (group) {
+          container = document.createElement("optgroup");
+          container.label = group;
+          fieldSelect.appendChild(container);
+        }
+        openGroup = group;
+      }
+      container.appendChild(new Option(field.label, field.id));
+    });
+
+    $rows.empty();
+    $.each(data.mapping, function (index, row) {
+      var $row = $(template.innerHTML.trim().replace(/__index__/g, index));
+
+      $row.find(".gsc-webhook-editor__field-select").val(row.field_id);
+      $row.find('input[name$="[field_id]"]').val(row.field_id);
+      $row.find('input[name$="[key]"]').val(row.key);
+      $rows.append($row);
+    });
+    $rows.attr("data-next-index", data.mapping.length);
+
+    $form
+      .find(".gsc-webhook-editor__ajax-message")
+      .removeClass("gsc-success gsc-error")
+      .empty();
+  });
+
+  $(document).on("submit", ".gsc-webhook-editor__card", function (e) {
+    e.preventDefault();
+  });
+
+  function syncWebhookEnableState($form) {
+    var $toggle = $form.find('input[name="enabled"]');
+    var $label = $toggle.closest(".gsc-webhook-editor__enable");
+    var ready =
+      $.trim($form.find('[name="feed_name"]').val()) !== "" &&
+      $.trim($form.find('[name="webhook_url"]').val()) !== "";
+
+    if (!ready) {
+      $toggle.prop("checked", false);
+    }
+
+    $toggle.prop("disabled", !ready);
+    $label.toggleClass("is-locked", !ready);
+    $label.attr("title", ready ? "" : $label.data("locked-title") || "");
+    syncWebhookTestButton($form);
+  }
+
+  function syncWebhookTestButton($form) {
+    var isOn = $form.find('input[name="enabled"]').is(":checked");
+
+    $form.find(".gsc-webhook-editor__test").prop("disabled", !isOn);
+  }
+
+  $(document).on(
+    "change",
+    '.gsc-webhook-editor__card input[name="enabled"]',
+    function () {
+      syncWebhookTestButton($(this).closest("form"));
+    },
+  );
+
+  $(document).on(
+    "input change",
+    '.gsc-webhook-editor__card [name="feed_name"], .gsc-webhook-editor__card [name="webhook_url"]',
+    function () {
+      if ($.trim($(this).val()) !== "") {
+        $(this).siblings(".input-msg").addClass("d-none");
+      }
+      syncWebhookEnableState($(this).closest("form"));
+    },
+  );
+
+  $(".gsc-webhook-editor__card").each(function () {
+    syncWebhookEnableState($(this));
+  });
+
+  function sendWebhookForm($button, action) {
+    var $form = $button.closest("form");
+    var $message = $form.find(".gsc-webhook-editor__ajax-message");
+    var $buttons = $form.find("button.gsc-webhook-editor__button");
+    var originalLabel = $button.text();
+    var data = $form.serializeArray();
+    var $empty = $();
+
+    $form.find('[name="feed_name"], [name="webhook_url"]').each(function () {
+      var isEmpty = $.trim($(this).val()) === "";
+      $(this).siblings(".input-msg").toggleClass("d-none", !isEmpty);
+      if (isEmpty) {
+        $empty = $empty.add(this);
+      }
+    });
+
+    if ($empty.length) {
+      clearTimeout($message.data("hideTimer"));
+      $message.removeClass("gsc-success gsc-error").empty();
+      $empty[0].focus({ preventScroll: true });
+      $("html, body")
+        .stop()
+        .animate(
+          {
+            scrollTop: Math.max(
+              0,
+              $empty.first().closest(".gsc-webhook-editor__field").offset()
+                .top - 80,
+            ),
+          },
+          400,
+        );
+      return;
+    }
+
+    jQuery(".gscfff-webhook-editor-load").addClass("loading");
+
+    data.push({ name: "action", value: action });
+    data.push({
+      name: "security",
+      value: $form.find('[name="gsc_webhook_nonce"]').val(),
+    });
+
+    function showMessage(isSuccess, response) {
+      var message =
+        response && response.data && response.data.message
+          ? response.data.message
+          : $form.data("error");
+
+      $message.addClass(isSuccess ? "gsc-success" : "gsc-error").text(message);
+
+      jQuery(".gscfff-webhook-editor-load").removeClass("loading");
+      if (isSuccess) {
+        $message.data(
+          "hideTimer",
+          setTimeout(function () {
+            $message.removeClass("gsc-success gsc-error").empty();
+          }, 3000),
+        );
+      }
+    }
+
+    clearTimeout($message.data("hideTimer"));
+    $message.removeClass("gsc-success gsc-error").empty();
+    $buttons.prop("disabled", true);
+    $button.text($button.data("busy-label"));
+
+    $.ajax({
+      url: ajaxurl,
+      type: "POST",
+      dataType: "json",
+      data: data,
+    })
+      .done(function (response) {
+        showMessage(!!(response && response.success), response);
+      })
+      .fail(function (xhr) {
+        showMessage(false, xhr.responseJSON);
+      })
+      .always(function () {
+        $buttons.prop("disabled", false);
+        $button.text(originalLabel);
+        syncWebhookTestButton($form);
+      });
+  }
+
+  $(document).on("click", ".gs-edit-webhook", function () {
+    sendWebhookForm($(this), "gscfff_update_webhook");
+  });
+
+  $(document).on("click", ".gsc-webhook-editor__test", function () {
+    sendWebhookForm($(this), "gscfff_test_webhook");
+  });
+});
+
+/* Webhook listing: full URL tooltip. Appended to <body> so the scrolling table wrapper cannot clip it. */
+jQuery(function ($) {
+  var $tip = null;
+
+  function hideTip() {
+    if ($tip) {
+      $tip.remove();
+      $tip = null;
+    }
+  }
+
+  $(document)
+    .on("mouseenter", ".gsc-webhook-list__url[data-full-url]", function () {
+      var $cell = $(this);
+      hideTip();
+      $tip = $('<div class="gsc-webhook-list__tooltip" role="tooltip"></div>')
+        .text($cell.attr("data-full-url"))
+        .appendTo("body");
+
+      var rect = this.getBoundingClientRect();
+      var tipWidth = $tip.outerWidth();
+      var tipHeight = $tip.outerHeight();
+      var left = Math.max(
+        8,
+        Math.min(rect.left, $(window).width() - tipWidth - 8),
+      );
+
+      var style = window.getComputedStyle(this);
+      var textTop = rect.top + (parseFloat(style.paddingTop) || 0);
+      var textBottom = rect.bottom - (parseFloat(style.paddingBottom) || 0);
+      var top = textTop - tipHeight - 4;
+      if (top < 8) {
+        top = textBottom + 4;
+      }
+      $tip.css({ left: left, top: top });
+    })
+    .on("mouseleave", ".gsc-webhook-list__url[data-full-url]", hideTip);
+
+  $(window).on("scroll resize", hideTip);
+  $(document).on("scroll", ".gsc-webhook-list__table-wrap", hideTip);
+  $(".gsc-webhook-list__table-wrap").on("scroll", hideTip);
+});
+
+/* Webhook listing: enable/disable and delete. */
+jQuery(function ($) {
+  function showWebhookError($list, response) {
+    var message =
+      response && response.data && response.data.message
+        ? response.data.message
+        : $list.data("error");
+
+    $list
+      .find(".gsc-webhook-list__message")
+      .addClass("notice notice-error")
+      .text(message);
+  }
+
+  function setWebhookStatus($toggle, isEnabled) {
+    $toggle.prop("checked", isEnabled);
+  }
+
+  $(document).on("change", ".gsc-webhook-list__toggle", function () {
+    var $toggle = $(this);
+    var $list = $toggle.closest(".gsc-webhook-list");
+    var isEnabled = $toggle.is(":checked");
+
+    $list
+      .find(".gsc-webhook-list__message")
+      .removeClass("notice notice-error")
+      .empty();
+    $toggle.prop("disabled", true);
+
+    $.post(
+      ajaxurl,
+      {
+        action: "gscfff_toggle_webhook",
+        security: $list.data("nonce"),
+        webhook_id: $toggle.data("webhook-id"),
+        enabled: isEnabled ? 1 : 0,
+      },
+      null,
+      "json",
+    )
+      .done(function (response) {
+        if (response && response.success) {
+          setWebhookStatus($toggle, isEnabled);
+        } else {
+          setWebhookStatus($toggle, !isEnabled);
+          showWebhookError($list, response);
+        }
+      })
+      .fail(function (xhr) {
+        setWebhookStatus($toggle, !isEnabled);
+        showWebhookError($list, xhr.responseJSON);
+      })
+      .always(function () {
+        $toggle.prop("disabled", false);
+      });
+  });
+
+  function closeDeletePopup($list) {
+    $list.find(".gsc-webhook-list__popup").addClass("d-none");
+    $list.find(".gsc-webhook-list__popup-confirm").prop("disabled", false);
+  }
+
+  /* Open the confirmation popup for the clicked webhook. */
+  $(document).on("click", ".gsc-webhook-list__button--delete", function () {
+    var $button = $(this);
+    var $popup = $button
+      .closest(".gsc-webhook-list")
+      .find(".gsc-webhook-list__popup");
+
+    $popup.data("webhook-id", $button.data("webhook-id")).removeClass("d-none");
+    $popup.find(".gsc-webhook-list__popup-cancel").trigger("focus");
+  });
+
+  $(document).on("click", ".gsc-webhook-list__popup-cancel", function () {
+    closeDeletePopup($(this).closest(".gsc-webhook-list"));
+  });
+
+  $(document).on("keydown", function (e) {
+    if ("Escape" === e.key) {
+      closeDeletePopup($(".gsc-webhook-list"));
+    }
+  });
+
+  $(document).on("click", ".gsc-webhook-list__popup-confirm", function () {
+    var $confirm = $(this);
+    var $list = $confirm.closest(".gsc-webhook-list");
+    var webhookId = $list.find(".gsc-webhook-list__popup").data("webhook-id");
+
+    /* Show the loader only on the row of the webhook being deleted. */
+    var $loader = $list
+      .find(".gsc-webhook-list__button--delete")
+      .filter(function () {
+        return String($(this).data("webhook-id")) === String(webhookId);
+      })
+      .closest(".gsc-webhook-list__actions")
+      .find(".gscfff-loading-webhook");
+
+    /* Close the popup right away; the id is already captured above. */
+    closeDeletePopup($list);
+    $loader.addClass("loading");
+
+    $.post(
+      ajaxurl,
+      {
+        action: "gscfff_delete_webhook",
+        security: $list.data("nonce"),
+        webhook_id: webhookId,
+      },
+      null,
+      "json",
+    )
+      .done(function (response) {
+        if (response && response.success) {
+          $loader.removeClass("loading");
+          /* .webhook-success-message lives in the hidden create form, so use the list's own message area. */
+          $list
+            .find(".gsc-webhook-list__message")
+            .removeClass("notice notice-error")
+            .addClass("gsc-msg gsc-success fw-400 text-dark text-center")
+            .text(
+              $list.data("deleted") || "Webhook Feed deleted successfully.",
+            );
+          /* Give the user time to read the message before reloading. */
+          setTimeout(function () {
+            window.location.reload();
+          }, 1500);
+          return;
+        }
+        $loader.removeClass("loading");
+        showWebhookError($list, response);
+      })
+      .fail(function (xhr) {
+        $loader.removeClass("loading");
+        showWebhookError($list, xhr.responseJSON);
+      });
+  });
+});
+
+/** Styled dropdown for "Choose Google API Setting" on the Integration tab. */
+jQuery(document).ready(function ($) {
+  const $select = $("#gscfff_fluentform_auth_method");
+  if (!$select.length) {
+    return;
+  }
+
+  const $wrapper = $('<div class="auto-select"></div>');
+  const $display = $('<div class="auto-select-display"></div>');
+  const $options = $('<div class="auto-select-options"></div>');
+
+  $select.find("option").each(function (index) {
+    $('<div class="auto-select-option"></div>')
+      .text($.trim($(this).text()))
+      .on("click", function () {
+        $options.hide();
+        $select.prop("selectedIndex", index).trigger("change");
+      })
+      .appendTo($options);
+  });
+
+  $select.before($wrapper).hide();
+  $wrapper.append($display, $options, $select);
+
+  // Keep the visible text in step with the real select.
+  function sync() {
+    $display.text($.trim($select.find("option:selected").text()));
+  }
+  $select.on("change", sync);
+  sync();
+
+  $display.on("click", function () {
+    $options.toggle();
+  });
+  $(document).on("click", function (e) {
+    if (!$wrapper[0].contains(e.target)) {
+      $options.hide();
+    }
+  });
 });

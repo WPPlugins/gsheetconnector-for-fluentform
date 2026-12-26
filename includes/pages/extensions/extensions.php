@@ -1,32 +1,19 @@
 <?php
 if (!defined('ABSPATH')) {
-    exit; // Exit if accessed directly
+    exit;
 }
 ?>
 <div class="wrap w-100 m-0">
     <div class="inner-wrap  w-100 bg-white p-40">
-        <!-- Start About Section -->
         <div class="gsc-about-wrapper animated-border">
-
-            <!-- Hero -->
             <div class="gsc-about-hero">
-
                 <div class="gsc-about-hero-content">
-
                     <div class="about-us-heading fw-500 mb-20 text-center">
                         <?php esc_html_e('About GSheetConnector', 'gsheetconnector-for-fluentform'); ?>
                     </div>
                     <div class="about-us-subheading fw-300 mb-20 text-center">
                         <?php esc_html_e('Built by Experts. Trusted by Thousands.', 'gsheetconnector-for-fluentform'); ?>
                     </div>
-
-                    <!--<p class="text-dark about-us-descs text-center">  
-                        < ?php esc_html_e(
-                            'We build smart automation tools that connect WordPress with Google Sheets - helping you save time and scale faster.',
-                            'gsheetconnector-for-fluentform'
-                        ); ?>
-                    </p>-->
-
                     <p class="text-dark about-us-descs text-center mb-10">
                         <?php esc_html_e(
                             'Led by experienced developers and powered by a passionate team, GSheetConnector helps WordPress users automate their workflows with confidence.',
@@ -44,7 +31,8 @@ if (!defined('ABSPATH')) {
                     <div class="gsc-connection-box flex-wrap gsc-founder-card mt-30 justify-between">
                         <div class="d-flex flex-wrap align-center gap-10 responsive-center">
                             <div>
-                                <img src="<?php echo esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL); ?>/assets/img/founder.webp" alt="Founder">
+                                <img src="<?php echo esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL); ?>/assets/img/founder.webp"
+                                    alt="Founder">
                             </div>
                             <div class="responsive-text-center">
                                 <p class="gsc-name">
@@ -81,17 +69,10 @@ if (!defined('ABSPATH')) {
                         <img src="<?php echo esc_url($gscfff . 'avatar-4.png'); ?>" alt="">
                         <img src="<?php echo esc_url($gscfff . 'avatar.jpeg'); ?>" alt="">
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- Content -->
             <div class="gsc-about-content">
-
-
-                <!-- Left -->
                 <div class="gsc-about-text">
 
                     <div class="heading mt-0">
@@ -107,20 +88,13 @@ if (!defined('ABSPATH')) {
 
 
                     <ul class="gsc-about-list">
-
                         <li><?php esc_html_e('Fast & Reliable Data Sync', 'gsheetconnector-for-fluentform'); ?></li>
-
                         <li><?php esc_html_e('100% Secure Authentication', 'gsheetconnector-for-fluentform'); ?></li>
-
-                        <li><?php esc_html_e('Real-Time Google Sheets Updates', 'gsheetconnector-for-fluentform'); ?></li>
-
+                        <li><?php esc_html_e('Real-Time Google Sheets Updates', 'gsheetconnector-for-fluentform'); ?>
+                        </li>
                         <li><?php esc_html_e('Easy Setup & Configuration', 'gsheetconnector-for-fluentform'); ?></li>
-
                         <li><?php esc_html_e('Dedicated Support Team', 'gsheetconnector-for-fluentform'); ?></li>
-
-
                     </ul>
-
                 </div>
 
 
@@ -165,8 +139,10 @@ if (!defined('ABSPATH')) {
         </div>
         <!-- End About Section -->
         <div class="extensions-list">
-            <div class="heading mt-40"><?php esc_html_e('Add-ons & Extensions', 'gsheetconnector-for-fluentform'); ?></div>
-            <p><?php echo esc_html__('Extend your Google Sheets integration with powerful add-ons. Install, manage, and activate extensions to unlock advanced features.', 'gsheetconnector-for-fluentform'); ?></p>
+            <div class="heading mt-40"><?php esc_html_e('Add-ons & Extensions', 'gsheetconnector-for-fluentform'); ?>
+            </div>
+            <p><?php echo esc_html__('Extend your Google Sheets integration with powerful add-ons. Install, manage, and activate extensions to unlock advanced features.', 'gsheetconnector-for-fluentform'); ?>
+            </p>
 
             <?php
             $gscfffall_plugins = get_plugins();
@@ -195,20 +171,14 @@ if (!defined('ABSPATH')) {
                 'contact-form-7/wp-contact-form-7.php' => [
                     'connector' => 'cf7-google-sheets-connector/google-sheet-connector.php',
                     'connector-pro' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
-
                     'name' => __('CF7 Google Sheet Connector', 'gsheetconnector-for-fluentform'),
-
                     'link' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
                     'img' => esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL) . '/assets/img/pro-cf7-gsc.webp',
-
                     'text' => __('Easily connect Contact Form 7 to Google Sheets and automatically sync form submissions in real-time. Every entry is instantly added to your selected spreadsheet, helping you manage leads, inquiries, and customer data efficiently without manual export.', 'gsheetconnector-for-fluentform'),
-
                     'pro_plugin_active' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
                     'url' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
-
                     'button' => __('Install', 'gsheetconnector-for-fluentform'),
-                    'badge'  => __('PRO', 'gsheetconnector-for-fluentform'),
-
+                    'badge' => __('PRO', 'gsheetconnector-for-fluentform'),
                     'freeLink' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
                     'downloadLink' => 'https://downloads.wordpress.org/plugin/cf7-google-sheets-connector.zip',
                     'buyLink' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
@@ -388,7 +358,7 @@ if (!defined('ABSPATH')) {
                     'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-core-lite/',
                     'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-core-lite.zip',
                     'buyLink' => 'https://www.gsheetconnector.com/gsheetconnector-for-wp-core',
-                    'mainPlugin' =>  ['gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php', 'fluentform/fluentform.php', 'fluentformpro/fluentformpro.php'],
+                    'mainPlugin' => ['gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php', 'fluentform/fluentform.php', 'fluentformpro/fluentformpro.php'],
                     'theme' => 'gsheetconnector-for-wp-core',
                     'docs' => 'https://www.gsheetconnector.com/docs/gsheetconnector-for-wp-core',
                     'demo' => ''
@@ -453,7 +423,9 @@ if (!defined('ABSPATH')) {
             ];
             ?>
             <div class="gsc-market-header">
-                <div class="extensions-sub-heading"><?php echo esc_html(__('Installed & Active Plugins', 'gsheetconnector-for-fluentform')); ?></div>
+                <div class="extensions-sub-heading">
+                    <?php echo esc_html(__('Installed & Active Plugins', 'gsheetconnector-for-fluentform')); ?>
+                </div>
                 <div>
                     <p><?php echo esc_html(__('View and manage all currently installed and active connectors on your site. You can activate, deactivate, or upgrade plugins from here.', 'gsheetconnector-for-fluentform')); ?>
                     </p>
@@ -463,13 +435,10 @@ if (!defined('ABSPATH')) {
 
                 <?php
                 foreach ($plugins as $plugin => $gscfff_details) {
-                    // =========================
-                    // MAIN PLUGIN CHECK
-                    // =========================
-                    $gscfff_is_main_installed = false;
-                    $gscfff_is_main_active    = false;
 
-                    // Theme based (Divi / Avada)
+                    $gscfff_is_main_installed = false;
+                    $gscfff_is_main_active = false;
+
                     if (in_array($gscfff_details['theme'], array('Divi', 'Avada'), true)) {
 
                         $gscfff_theme = wp_get_theme();
@@ -479,15 +448,11 @@ if (!defined('ABSPATH')) {
                             strtolower($gscfff_theme->get_template()) === strtolower($gscfff_details['theme'])
                         ) {
                             $gscfff_is_main_installed = true;
-                            $gscfff_is_main_active    = true;
+                            $gscfff_is_main_active = true;
                         }
                     } else {
-
-                        // Plugin based
                         if (!empty($gscfff_details['mainPlugin']) && is_array($gscfff_details['mainPlugin'])) {
-
                             foreach ($gscfff_details['mainPlugin'] as $gscfff_main_plugin) {
-
                                 if (isset($gscfff_all_plugins[$gscfff_main_plugin])) {
                                     $gscfff_is_main_installed = true;
                                 }
@@ -500,13 +465,10 @@ if (!defined('ABSPATH')) {
                         } elseif (!empty($gscfff_details['mainPlugin']) && is_string($gscfff_details['mainPlugin'])) {
 
                             $gscfff_is_main_installed = isset($gscfff_all_plugins[$gscfff_details['mainPlugin']]);
-                            $gscfff_is_main_active    = is_plugin_active($gscfff_details['mainPlugin']);
+                            $gscfff_is_main_active = is_plugin_active($gscfff_details['mainPlugin']);
                         }
                     }
 
-                    // =========================
-                    // FREE / PRO STATUS
-                    // =========================
                     $gscfff_is_pro_installed = !empty($gscfff_details['pro_plugin_active']) &&
                         isset($gscfff_all_plugins[$gscfff_details['pro_plugin_active']]);
 
@@ -519,25 +481,20 @@ if (!defined('ABSPATH')) {
                     $gscfff_is_free_active = !empty($gscfff_details['connector']) &&
                         is_plugin_active($gscfff_details['connector']);
 
-                    // =========================
-                    // MAIN INACTIVE → HIDE
-                    // =========================
+
                     if (!$gscfff_is_main_active) {
                         continue;
                     }
-                    // =========================
-                    // PRO ACTIVE → SHOW PRO
-                    // =========================
+
                     if ($gscfff_is_pro_active) {
-                ?>
+                        ?>
                         <div class="gsheetconnector-list-item gsc-ext-card">
                             <div class="addon-item-header">
                                 <div class="extension-bg-color-set">
                                     <div class="gsc-ext-top">
                                         <a href="<?php echo esc_url($gscfff_details['link']); ?>" target="_blank">
                                             <img src="<?php echo esc_url($gscfff_details['img']); ?>"
-                                                alt="<?php echo esc_attr($gscfff_details['name']); ?>"
-                                                class="gsc-ext-icon">
+                                                alt="<?php echo esc_attr($gscfff_details['name']); ?>" class="gsc-ext-icon">
                                         </a>
                                         <div class="plugin-premium gsc-ext-badge pro-badge">
                                             <?php esc_html_e('Pro', 'gsheetconnector-for-fluentform'); ?>
@@ -546,8 +503,7 @@ if (!defined('ABSPATH')) {
                                 </div>
                                 <div class="addon-item-header-meta">
                                     <div class="addon-item-meta-title">
-                                        <a href="<?php echo esc_url($gscfff_details['link']); ?>"
-                                            target="_blank"
+                                        <a href="<?php echo esc_url($gscfff_details['link']); ?>" target="_blank"
                                             class="addon-link">
                                             <?php echo esc_html($gscfff_details['name']); ?>
                                         </a>
@@ -557,14 +513,12 @@ if (!defined('ABSPATH')) {
                                     </div>
                                     <div class="addon-item-footer">
                                         <div class="activated gsc-ext-actions">
-                                            <a href="<?php echo esc_url($gscfff_details['docs']); ?>"
-                                                target="_blank"
+                                            <a href="<?php echo esc_url($gscfff_details['docs']); ?>" target="_blank"
                                                 class="addon-link btn btn-default link-hover-white">
                                                 <?php esc_attr_e('View Docs', 'gsheetconnector-for-fluentform'); ?>
                                             </a>
                                             <?php if (!$gscfff_hide_actions): ?>
-                                                <a href="javascript:void(0);"
-                                                    class="btn deactivate-btn gscfff-deactivate-plugin"
+                                                <a href="javascript:void(0);" class="btn deactivate-btn gscfff-deactivate-plugin"
                                                     data-download="<?php echo esc_attr($gscfff_details['connector-pro']); ?>"
                                                     data-plugin="<?php echo esc_attr($gscfff_details['connector-pro']); ?>">
                                                     <?php esc_html_e('Deactivate', 'gsheetconnector-for-fluentform'); ?>
@@ -577,20 +531,17 @@ if (!defined('ABSPATH')) {
                                 </div>
                             </div>
                         </div>
-                    <?php
-                        // =========================
-                        // FREE ACTIVE → SHOW FREE
-                        // =========================
+                        <?php
+
                     } elseif ($gscfff_is_free_active) {
-                    ?>
+                        ?>
                         <div class="gsheetconnector-list-item gsc-ext-card">
                             <div class="addon-item-header">
                                 <div class="extension-bg-color-set">
                                     <div class="gsc-ext-top">
                                         <a href="<?php echo esc_url($gscfff_details['buyLink']); ?>" target="_blank">
                                             <img src="<?php echo esc_url($gscfff_details['img']); ?>"
-                                                alt="<?php echo esc_attr($gscfff_details['name']); ?>"
-                                                class="gsc-ext-icon">
+                                                alt="<?php echo esc_attr($gscfff_details['name']); ?>" class="gsc-ext-icon">
                                         </a>
                                         <div class="plugin-free gsc-ext-badge free-green">
                                             <?php esc_html_e('Free', 'gsheetconnector-for-fluentform'); ?>
@@ -599,8 +550,7 @@ if (!defined('ABSPATH')) {
                                 </div>
                                 <div class="addon-item-header-meta">
                                     <div class="addon-item-meta-title">
-                                        <a href="<?php echo esc_url($gscfff_details['buyLink']); ?>"
-                                            target="_blank"
+                                        <a href="<?php echo esc_url($gscfff_details['buyLink']); ?>" target="_blank"
                                             class="addon-link">
                                             <?php echo esc_html($gscfff_details['name']); ?>
                                         </a>
@@ -610,16 +560,14 @@ if (!defined('ABSPATH')) {
                                     </div>
                                     <div class="activated gsc-ext-actions">
 
-                                        <a href="<?php echo esc_url($gscfff_details['docs']); ?>"
-                                            target="_blank"
+                                        <a href="<?php echo esc_url($gscfff_details['docs']); ?>" target="_blank"
                                             class="addon-link btn btn-default link-hover-white">
 
                                             <?php esc_attr_e('View Docs', 'gsheetconnector-for-fluentform'); ?>
 
                                         </a>
                                         <?php if (!$gscfff_hide_actions): ?>
-                                            <a href="javascript:void(0);"
-                                                class="btn deactivate-btn gscfff-deactivate-plugin"
+                                            <a href="javascript:void(0);" class="btn deactivate-btn gscfff-deactivate-plugin"
                                                 data-download="<?php echo esc_attr($gscfff_details['connector']); ?>"
                                                 data-plugin="<?php echo esc_attr($gscfff_details['connector']); ?>">
 
@@ -631,13 +579,9 @@ if (!defined('ABSPATH')) {
 
                                     </div>
                                 </div>
-
-
                             </div>
-
                         </div>
-
-                <?php
+                        <?php
                     }
                 }
                 ?>
@@ -650,7 +594,8 @@ if (!defined('ABSPATH')) {
                     <?php echo esc_html(__('Recommended Plugins', 'gsheetconnector-for-fluentform')); ?>
                 </div>
                 <div>
-                    <p><?php echo esc_html(__('Discover recommended plugins that enhance your workflow and help you get more value from your Google Sheets integration.', 'gsheetconnector-for-fluentform')); ?></p>
+                    <p><?php echo esc_html(__('Discover recommended plugins that enhance your workflow and help you get more value from your Google Sheets integration.', 'gsheetconnector-for-fluentform')); ?>
+                    </p>
                 </div>
             </div>
             <div class="gsheetconnector-addons-list gsc-ext-grid">
@@ -666,23 +611,24 @@ if (!defined('ABSPATH')) {
                             }
                         }
                     }
-                    $gscfffactive_theme      = wp_get_theme();
+                    $gscfffactive_theme = wp_get_theme();
                     $gscfffactive_theme_slug = $gscfffactive_theme->get_stylesheet();
-                    $gscfff_theme_match    = ($gscfffactive_theme_slug === $gscfffdata['theme']);
-                    $gscfff_pro_installed  = !empty($gscfffdata['pro_plugin_active']) && isset($gscfffall_plugins[$gscfffdata['pro_plugin_active']]);
-                    $gscfff_pro_active     = !empty($gscfffdata['pro_plugin_active']) && is_plugin_active($gscfffdata['pro_plugin_active']);
+                    $gscfff_theme_match = ($gscfffactive_theme_slug === $gscfffdata['theme']);
+                    $gscfff_pro_installed = !empty($gscfffdata['pro_plugin_active']) && isset($gscfffall_plugins[$gscfffdata['pro_plugin_active']]);
+                    $gscfff_pro_active = !empty($gscfffdata['pro_plugin_active']) && is_plugin_active($gscfffdata['pro_plugin_active']);
                     $gscfff_free_installed = !empty($gscfffdata['connector']) && isset($gscfffall_plugins[$gscfffdata['connector']]);
-                    $gscfff_free_active    = !empty($gscfffdata['connector']) && is_plugin_active($gscfffdata['connector']);
+                    $gscfff_free_active = !empty($gscfffdata['connector']) && is_plugin_active($gscfffdata['connector']);
 
 
                     if ($gscfff_pro_active) {
                         continue;
                     }
                     if (!$gscfff_theme_match) {
-                        if (!$gscfff_main_active) continue;
-                        if ($gscfff_free_active && !$gscfff_pro_installed) continue;
+                        if (!$gscfff_main_active)
+                            continue;
+                        if ($gscfff_free_active && !$gscfff_pro_installed)
+                            continue;
 
-                        // Hide card when the Install button would be empty
                         $gscfff_will_show_install_btn = !$gscfff_pro_installed
                             && !($gscfff_free_installed && !$gscfff_free_active);
 
@@ -693,7 +639,7 @@ if (!defined('ABSPATH')) {
                             continue;
                         }
                     }
-                ?>
+                    ?>
                     <?php if ($gscfff_theme_match): ?>
                         <div class="gsheetconnector-list-item gsc-ext-card">
                             <div class="addon-item-header">
@@ -711,7 +657,8 @@ if (!defined('ABSPATH')) {
                                         <?php echo esc_html(__('Pro', 'gsheetconnector-for-fluentform')); ?>
                                     </div>
                                     <div class="addon-item-meta-title">
-                                        <a href="<?php echo esc_url($gscfffdata['buyLink']); ?>" target="_blank" class="addon-link">
+                                        <a href="<?php echo esc_url($gscfffdata['buyLink']); ?>" target="_blank"
+                                            class="addon-link">
                                             <?php echo esc_html($gscfffdata['name']); ?>
                                         </a>
                                     </div>
@@ -725,7 +672,8 @@ if (!defined('ABSPATH')) {
                                                 <?php esc_html_e('View Docs', 'gsheetconnector-for-fluentform'); ?>
                                             </a>
                                             <?php if (!$gscfff_pro_installed): ?>
-                                                <a href="<?php echo esc_url($gscfffdata['link']); ?>" target="_blank" class="btn activate">
+                                                <a href="<?php echo esc_url($gscfffdata['link']); ?>" target="_blank"
+                                                    class="btn activate">
                                                     <?php echo esc_html($gscfffdata['button']); ?>
                                                 </a>
                                             <?php else: ?>
@@ -749,8 +697,7 @@ if (!defined('ABSPATH')) {
                                     <div class="gsc-ext-top">
                                         <a href="<?php echo esc_url($gscfffdata['url']); ?>" target="_blank">
                                             <img src="<?php echo esc_url($gscfffdata['img']); ?>"
-                                                alt="<?php echo esc_attr($gscfffdata['name']); ?>"
-                                                class="gsc-ext-icon">
+                                                alt="<?php echo esc_attr($gscfffdata['name']); ?>" class="gsc-ext-icon">
                                         </a>
                                         <?php if ($gscfff_pro_installed && !$gscfff_pro_active): ?>
                                             <div class="plugin-premium gsc-ext-badge pro-badge">
@@ -827,25 +774,30 @@ if (!defined('ABSPATH')) {
             <div class="gsc-marketplace">
                 <div class="gsc-market-header">
                     <div>
-                        <div class="extensions-sub-heading"><?php echo esc_html(__('Explore More Plugins', 'gsheetconnector-for-fluentform')); ?></div>
+                        <div class="extensions-sub-heading">
+                            <?php echo esc_html(__('Explore More Plugins', 'gsheetconnector-for-fluentform')); ?>
+                        </div>
                         <div>
-                            <p class="mt-15 mb-0"><?php echo esc_html(__('Discover the right connector for your workflow and automate data syncing.', 'gsheetconnector-for-fluentform')); ?>
+                            <p class="mt-15 mb-0">
+                                <?php echo esc_html(__('Discover the right connector for your workflow and automate data syncing.', 'gsheetconnector-for-fluentform')); ?>
                             </p>
                         </div>
                     </div>
                     <div class="gsc-market-tabs d-flex flex-wrap gap-10 pt-15 pb-15 pl-15 pr-15">
 
-                        <button class="market-tab active fw-600" data-filter="all"><?php echo esc_html(__('All', 'gsheetconnector-for-fluentform')); ?></button>
-                        <button class="market-tab fw-600" data-filter="forms"><?php echo esc_html(__('Forms', 'gsheetconnector-for-fluentform')); ?></button>
-                        <button class="market-tab fw-600" data-filter="builders"><?php echo esc_html(__('Page Builders', 'gsheetconnector-for-fluentform')); ?></button>
-                        <button class="market-tab fw-600" data-filter="shop"><?php echo esc_html(__('eCommerce', 'gsheetconnector-for-fluentform')); ?></button>
+                        <button class="market-tab active fw-600"
+                            data-filter="all"><?php echo esc_html(__('All', 'gsheetconnector-for-fluentform')); ?></button>
+                        <button class="market-tab fw-600"
+                            data-filter="forms"><?php echo esc_html(__('Forms', 'gsheetconnector-for-fluentform')); ?></button>
+                        <button class="market-tab fw-600"
+                            data-filter="builders"><?php echo esc_html(__('Page Builders', 'gsheetconnector-for-fluentform')); ?></button>
+                        <button class="market-tab fw-600"
+                            data-filter="shop"><?php echo esc_html(__('eCommerce', 'gsheetconnector-for-fluentform')); ?></button>
                     </div>
                 </div>
                 <div class="gsheetconnector-addons-list gsc-ext-grid">
                     <?php foreach ($plugins as $plugin => $gscfffdata):
-                        // ---------------------------------
-                        // MAIN PLUGIN ACTIVE CHECK
-                        // ---------------------------------
+
                         $gscfff_main_active = false;
                         if (!empty($gscfffdata['mainPlugin'])) {
                             if (is_array($gscfffdata['mainPlugin'])) {
@@ -859,21 +811,15 @@ if (!defined('ABSPATH')) {
                                 $gscfff_main_active = is_plugin_active($gscfffdata['mainPlugin']);
                             }
                         }
-                        // ---------------------------------
-                        // FREE / PRO INSTALLED CHECK
-                        // ---------------------------------
+
                         $gscfff_free_installed = !empty($gscfffdata['connector'])
                             && isset($gscfffall_plugins[$gscfffdata['connector']]);
 
-                        $gscfff_pro_installed  = !empty($gscfffdata['pro_plugin_active'])
+                        $gscfff_pro_installed = !empty($gscfffdata['pro_plugin_active'])
                             && isset($gscfffall_plugins[$gscfffdata['pro_plugin_active']]);
 
-                        $gscfff_pro_active     = !empty($gscfffdata['pro_plugin_active']) && is_plugin_active($gscfffdata['pro_plugin_active']);
-                        /**
-                         * HIDE ADDON WHEN:
-                         * - Main plugin IS ACTIVE (plugin-based check)
-                         * - OR Active theme matches builder theme (Avada/Divi/elements)
-                         */
+                        $gscfff_pro_active = !empty($gscfffdata['pro_plugin_active']) && is_plugin_active($gscfffdata['pro_plugin_active']);
+
                         if ($gscfff_main_active) {
                             continue;
                         }
@@ -883,33 +829,33 @@ if (!defined('ABSPATH')) {
                         ) {
                             continue;
                         }
-                        // ---------------------------------
-                        // $gscfffcategory (FILTERING SAFE)
-                        // ---------------------------------
+
                         $gscfffcategory = 'forms';
                         if (in_array($gscfffdata['theme'], ['Avada', 'Divi', 'elements'], true)) {
                             $gscfffcategory = 'builders';
                         } elseif (in_array($gscfffdata['theme'], ['woocommerce', 'easy-digital-downloads'], true)) {
                             $gscfffcategory = 'shop';
                         }
-                    ?>
-                        <div class="gsheetconnector-list-item gsc-ext-card gsc-market-item <?php echo esc_attr($gscfffcategory); ?>">
+                        ?>
+                        <div
+                            class="gsheetconnector-list-item gsc-ext-card gsc-market-item <?php echo esc_attr($gscfffcategory); ?>">
                             <div class="extension-bg-color-set">
                                 <div class="gsc-ext-top">
                                     <a href="<?php echo esc_url($gscfffdata['link']); ?>" target="_blank">
                                         <img src="<?php echo esc_url($gscfffdata['img']); ?>" class="gsc-ext-icon" alt="">
                                     </a>
                                     <?php if (!empty($gscfffdata['freeLink'])): ?>
-                                        <span class="plugin-free gsc-ext-badge free-green"><?php echo esc_html(__('Free', 'gsheetconnector-for-fluentform')); ?></span>
+                                        <span
+                                            class="plugin-free gsc-ext-badge free-green"><?php echo esc_html(__('Free', 'gsheetconnector-for-fluentform')); ?></span>
                                     <?php else: ?>
-                                        <span class="plugin-premium gsc-ext-badge pro-badge"><?php echo esc_html(__('Pro', 'gsheetconnector-for-fluentform')); ?></span>
+                                        <span
+                                            class="plugin-premium gsc-ext-badge pro-badge"><?php echo esc_html(__('Pro', 'gsheetconnector-for-fluentform')); ?></span>
                                     <?php endif; ?>
                                 </div>
                             </div>
                             <div class="addon-item-header-meta">
                                 <div class="addon-item-meta-title">
-                                    <a href="<?php echo esc_url($gscfffdata['link']); ?>"
-                                        target="_blank"
+                                    <a href="<?php echo esc_url($gscfffdata['link']); ?>" target="_blank"
                                         class="addon-link">
                                         <?php echo esc_html($gscfffdata['name']); ?>
                                     </a>
@@ -946,13 +892,21 @@ if (!defined('ABSPATH')) {
         <div id="gscfff-confirm-dective-popup-free" class="gscfff-popup-overlay d-none">
             <div class="gscfff-popup  text-center">
                 <div class="gsc-modal-icon">
-                    <svg width="30px" height="30px" viewBox="-0.5 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18.2202 21.25H5.78015C5.14217 21.2775 4.50834 21.1347 3.94373 20.8364C3.37911 20.5381 2.90402 20.095 2.56714 19.5526C2.23026 19.0101 2.04372 18.3877 2.02667 17.7494C2.00963 17.111 2.1627 16.4797 2.47015 15.92L8.69013 5.10999C9.03495 4.54078 9.52077 4.07013 10.1006 3.74347C10.6804 3.41681 11.3346 3.24518 12.0001 3.24518C12.6656 3.24518 13.3199 3.41681 13.8997 3.74347C14.4795 4.07013 14.9654 4.54078 15.3102 5.10999L21.5302 15.92C21.8376 16.4797 21.9907 17.111 21.9736 17.7494C21.9566 18.3877 21.7701 19.0101 21.4332 19.5526C21.0963 20.095 20.6211 20.5381 20.0565 20.8364C19.4919 21.1347 18.8581 21.2775 18.2202 21.25V21.25Z" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <path d="M10.8809 17.15C10.8809 17.0021 10.9102 16.8556 10.9671 16.7191C11.024 16.5825 11.1074 16.4586 11.2125 16.3545C11.3175 16.2504 11.4422 16.1681 11.5792 16.1124C11.7163 16.0567 11.8629 16.0287 12.0109 16.03C12.2291 16.034 12.4413 16.1021 12.621 16.226C12.8006 16.3499 12.9398 16.5241 13.0211 16.7266C13.1023 16.9292 13.122 17.1512 13.0778 17.3649C13.0335 17.5786 12.9272 17.7745 12.7722 17.9282C12.6172 18.0818 12.4203 18.1863 12.2062 18.2287C11.9921 18.2711 11.7703 18.2494 11.5685 18.1663C11.3666 18.0833 11.1938 17.9426 11.0715 17.7618C10.9492 17.5811 10.8829 17.3683 10.8809 17.15ZM11.2409 14.42L11.1009 9.20001C11.0876 9.07453 11.1008 8.94766 11.1398 8.82764C11.1787 8.70761 11.2424 8.5971 11.3268 8.5033C11.4112 8.40949 11.5144 8.33449 11.6296 8.28314C11.7449 8.2318 11.8697 8.20526 11.9959 8.20526C12.1221 8.20526 12.2469 8.2318 12.3621 8.28314C12.4774 8.33449 12.5805 8.40949 12.6649 8.5033C12.7493 8.5971 12.8131 8.70761 12.852 8.82764C12.8909 8.94766 12.9042 9.07453 12.8909 9.20001L12.7609 14.42C12.7609 14.6215 12.6808 14.8149 12.5383 14.9574C12.3957 15.0999 12.2024 15.18 12.0009 15.18C11.7993 15.18 11.606 15.0999 11.4635 14.9574C11.321 14.8149 11.2409 14.6215 11.2409 14.42Z" fill="#d97706"></path>
+                    <svg width="30px" height="30px" viewBox="-0.5 0 25 25" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M18.2202 21.25H5.78015C5.14217 21.2775 4.50834 21.1347 3.94373 20.8364C3.37911 20.5381 2.90402 20.095 2.56714 19.5526C2.23026 19.0101 2.04372 18.3877 2.02667 17.7494C2.00963 17.111 2.1627 16.4797 2.47015 15.92L8.69013 5.10999C9.03495 4.54078 9.52077 4.07013 10.1006 3.74347C10.6804 3.41681 11.3346 3.24518 12.0001 3.24518C12.6656 3.24518 13.3199 3.41681 13.8997 3.74347C14.4795 4.07013 14.9654 4.54078 15.3102 5.10999L21.5302 15.92C21.8376 16.4797 21.9907 17.111 21.9736 17.7494C21.9566 18.3877 21.7701 19.0101 21.4332 19.5526C21.0963 20.095 20.6211 20.5381 20.0565 20.8364C19.4919 21.1347 18.8581 21.2775 18.2202 21.25V21.25Z"
+                            stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path
+                            d="M10.8809 17.15C10.8809 17.0021 10.9102 16.8556 10.9671 16.7191C11.024 16.5825 11.1074 16.4586 11.2125 16.3545C11.3175 16.2504 11.4422 16.1681 11.5792 16.1124C11.7163 16.0567 11.8629 16.0287 12.0109 16.03C12.2291 16.034 12.4413 16.1021 12.621 16.226C12.8006 16.3499 12.9398 16.5241 13.0211 16.7266C13.1023 16.9292 13.122 17.1512 13.0778 17.3649C13.0335 17.5786 12.9272 17.7745 12.7722 17.9282C12.6172 18.0818 12.4203 18.1863 12.2062 18.2287C11.9921 18.2711 11.7703 18.2494 11.5685 18.1663C11.3666 18.0833 11.1938 17.9426 11.0715 17.7618C10.9492 17.5811 10.8829 17.3683 10.8809 17.15ZM11.2409 14.42L11.1009 9.20001C11.0876 9.07453 11.1008 8.94766 11.1398 8.82764C11.1787 8.70761 11.2424 8.5971 11.3268 8.5033C11.4112 8.40949 11.5144 8.33449 11.6296 8.28314C11.7449 8.2318 11.8697 8.20526 11.9959 8.20526C12.1221 8.20526 12.2469 8.2318 12.3621 8.28314C12.4774 8.33449 12.5805 8.40949 12.6649 8.5033C12.7493 8.5971 12.8131 8.70761 12.852 8.82764C12.8909 8.94766 12.9042 9.07453 12.8909 9.20001L12.7609 14.42C12.7609 14.6215 12.6808 14.8149 12.5383 14.9574C12.3957 15.0999 12.2024 15.18 12.0009 15.18C11.7993 15.18 11.606 15.0999 11.4635 14.9574C11.321 14.8149 11.2409 14.6215 11.2409 14.42Z"
+                            fill="#d97706"></path>
                     </svg>
                 </div>
-                <div class="gsc-modal-title"><?php echo esc_html__('Deactivate plugin', 'gsheetconnector-for-fluentform'); ?></div>
-                <p class="gsc-modal-text"><?php echo esc_html__(' Are you sure you want to deactivate this plugin?', 'gsheetconnector-for-fluentform'); ?>
+                <div class="gsc-modal-title">
+                    <?php echo esc_html__('Deactivate plugin', 'gsheetconnector-for-fluentform'); ?>
+                </div>
+                <p class="gsc-modal-text">
+                    <?php echo esc_html__(' Are you sure you want to deactivate this plugin?', 'gsheetconnector-for-fluentform'); ?>
                 </p>
                 <div class="popup-actions d-flex justify-center gap-10">
                     <button type="button" class="btn deactivate-btn" id="gscfff-dective-popup-cancel-free">
@@ -968,16 +922,19 @@ if (!defined('ABSPATH')) {
             <div class="gscfff-popup text-center">
 
                 <div class="gsc-modal-icon">
-                    <svg width="30px" height="30px" viewBox="-0.5 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18.2202 21.25H5.78015C5.14217 21.2775 4.50834 21.1347 3.94373 20.8364C3.37911 20.5381 2.90402 20.095 2.56714 19.5526C2.23026 19.0101 2.04372 18.3877 2.02667 17.7494C2.00963 17.111 2.1627 16.4797 2.47015 15.92L8.69013 5.10999C9.03495 4.54078 9.52077 4.07013 10.1006 3.74347C10.6804 3.41681 11.3346 3.24518 12.0001 3.24518C12.6656 3.24518 13.3199 3.41681 13.8997 3.74347C14.4795 4.07013 14.9654 4.54078 15.3102 5.10999L21.5302 15.92C21.8376 16.4797 21.9907 17.111 21.9736 17.7494C21.9566 18.3877 21.7701 19.0101 21.4332 19.5526C21.0963 20.095 20.6211 20.5381 20.0565 20.8364C19.4919 21.1347 18.8581 21.2775 18.2202 21.25V21.25Z" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <path d="M10.8809 17.15C10.8809 17.0021 10.9102 16.8556 10.9671 16.7191C11.024 16.5825 11.1074 16.4586 11.2125 16.3545C11.3175 16.2504 11.4422 16.1681 11.5792 16.1124C11.7163 16.0567 11.8629 16.0287 12.0109 16.03C12.2291 16.034 12.4413 16.1021 12.621 16.226C12.8006 16.3499 12.9398 16.5241 13.0211 16.7266C13.1023 16.9292 13.122 17.1512 13.0778 17.3649C13.0335 17.5786 12.9272 17.7745 12.7722 17.9282C12.6172 18.0818 12.4203 18.1863 12.2062 18.2287C11.9921 18.2711 11.7703 18.2494 11.5685 18.1663C11.3666 18.0833 11.1938 17.9426 11.0715 17.7618C10.9492 17.5811 10.8829 17.3683 10.8809 17.15ZM11.2409 14.42L11.1009 9.20001C11.0876 9.07453 11.1008 8.94766 11.1398 8.82764C11.1787 8.70761 11.2424 8.5971 11.3268 8.5033C11.4112 8.40949 11.5144 8.33449 11.6296 8.28314C11.7449 8.2318 11.8697 8.20526 11.9959 8.20526C12.1221 8.20526 12.2469 8.2318 12.3621 8.28314C12.4774 8.33449 12.5805 8.40949 12.6649 8.5033C12.7493 8.5971 12.8131 8.70761 12.852 8.82764C12.8909 8.94766 12.9042 9.07453 12.8909 9.20001L12.7609 14.42C12.7609 14.6215 12.6808 14.8149 12.5383 14.9574C12.3957 15.0999 12.2024 15.18 12.0009 15.18C11.7993 15.18 11.606 15.0999 11.4635 14.9574C11.321 14.8149 11.2409 14.6215 11.2409 14.42Z" fill="#d97706"></path>
+                    <svg width="30px" height="30px" viewBox="-0.5 0 25 25" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M18.2202 21.25H5.78015C5.14217 21.2775 4.50834 21.1347 3.94373 20.8364C3.37911 20.5381 2.90402 20.095 2.56714 19.5526C2.23026 19.0101 2.04372 18.3877 2.02667 17.7494C2.00963 17.111 2.1627 16.4797 2.47015 15.92L8.69013 5.10999C9.03495 4.54078 9.52077 4.07013 10.1006 3.74347C10.6804 3.41681 11.3346 3.24518 12.0001 3.24518C12.6656 3.24518 13.3199 3.41681 13.8997 3.74347C14.4795 4.07013 14.9654 4.54078 15.3102 5.10999L21.5302 15.92C21.8376 16.4797 21.9907 17.111 21.9736 17.7494C21.9566 18.3877 21.7701 19.0101 21.4332 19.5526C21.0963 20.095 20.6211 20.5381 20.0565 20.8364C19.4919 21.1347 18.8581 21.2775 18.2202 21.25V21.25Z"
+                            stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path
+                            d="M10.8809 17.15C10.8809 17.0021 10.9102 16.8556 10.9671 16.7191C11.024 16.5825 11.1074 16.4586 11.2125 16.3545C11.3175 16.2504 11.4422 16.1681 11.5792 16.1124C11.7163 16.0567 11.8629 16.0287 12.0109 16.03C12.2291 16.034 12.4413 16.1021 12.621 16.226C12.8006 16.3499 12.9398 16.5241 13.0211 16.7266C13.1023 16.9292 13.122 17.1512 13.0778 17.3649C13.0335 17.5786 12.9272 17.7745 12.7722 17.9282C12.6172 18.0818 12.4203 18.1863 12.2062 18.2287C11.9921 18.2711 11.7703 18.2494 11.5685 18.1663C11.3666 18.0833 11.1938 17.9426 11.0715 17.7618C10.9492 17.5811 10.8829 17.3683 10.8809 17.15ZM11.2409 14.42L11.1009 9.20001C11.0876 9.07453 11.1008 8.94766 11.1398 8.82764C11.1787 8.70761 11.2424 8.5971 11.3268 8.5033C11.4112 8.40949 11.5144 8.33449 11.6296 8.28314C11.7449 8.2318 11.8697 8.20526 11.9959 8.20526C12.1221 8.20526 12.2469 8.2318 12.3621 8.28314C12.4774 8.33449 12.5805 8.40949 12.6649 8.5033C12.7493 8.5971 12.8131 8.70761 12.852 8.82764C12.8909 8.94766 12.9042 9.07453 12.8909 9.20001L12.7609 14.42C12.7609 14.6215 12.6808 14.8149 12.5383 14.9574C12.3957 15.0999 12.2024 15.18 12.0009 15.18C11.7993 15.18 11.606 15.0999 11.4635 14.9574C11.321 14.8149 11.2409 14.6215 11.2409 14.42Z"
+                            fill="#d97706"></path>
                     </svg>
                 </div>
                 <div class="popup-actions-active justify-center">
                     <div class="popup-actions-active-msg-free mb-20"></div>
-                    <button type="button"
-                        class="btn btn-active"
-                        id="gscfff-popup-active-free">
+                    <button type="button" class="btn btn-active" id="gscfff-popup-active-free">
                         <?php echo esc_html__('Cancel', 'gsheetconnector-for-fluentform'); ?>
                     </button>
 

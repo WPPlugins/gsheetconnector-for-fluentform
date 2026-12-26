@@ -92,9 +92,9 @@ class GSCFFF_Fluentform_role_settings
    public function add_role_setting_page()
    {
       if (!current_user_can('administrator')) {
-?>
+         ?>
          <span class="per_not_allo"><?php echo esc_html__("Permission Not Allowed", 'gsheetconnector-for-fluentform'); ?></span>
-      <?php
+         <?php
          return;
       }
       $gscfff_fluentform_page_roles = get_option($this->gsc_fluentform_page_roles_setting_option_name);
@@ -112,7 +112,8 @@ class GSCFFF_Fluentform_role_settings
 
             <div class="gsc-pro-header">
                <div class="gsc-pro-icon">
-                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
                      <path d="M5 19c-1 1-2 1-3 1 0-1 0-2 1-3l4-4"></path>
                      <path d="M14 3l7 7"></path>
                      <path d="M9 18l-4 4"></path>
@@ -123,15 +124,20 @@ class GSCFFF_Fluentform_role_settings
                </div>
 
                <div>
-                  <div class="unlock-header"><?php echo esc_html(__('Unlock Role-Based Access Control', 'gsheetconnector-for-fluentform')); ?></div>
-                  <span class="gsc-pro-badge"><?php echo esc_html(__('Advanced options are available in PRO', 'gsheetconnector-for-fluentform')); ?></span>
+                  <div class="unlock-header">
+                     <?php echo esc_html(__('Unlock Role-Based Access Control', 'gsheetconnector-for-fluentform')); ?>
+                  </div>
+                  <span
+                     class="gsc-pro-badge"><?php echo esc_html(__('Advanced options are available in PRO', 'gsheetconnector-for-fluentform')); ?></span>
                </div>
             </div>
 
             <!-- Feature Tabs -->
             <div class="gsc-pro-tabs pt-20 pb-20 pl-20 pr-20">
                <div>
-                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header"><?php echo esc_html(__('Role Permissions', 'gsheetconnector-for-fluentform')); ?></div>
+                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header">
+                     <?php echo esc_html(__('Role Permissions', 'gsheetconnector-for-fluentform')); ?>
+                  </div>
                   <div class="gsc-pro-grid">
                      <ul>
                         <li><?php esc_html_e('Allow specific WordPress roles', 'gsheetconnector-for-fluentform'); ?></li>
@@ -143,7 +149,9 @@ class GSCFFF_Fluentform_role_settings
                </div>
 
                <div>
-                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header"><?php echo esc_html(__('Security Control', 'gsheetconnector-for-fluentform')); ?></div>
+                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header">
+                     <?php echo esc_html(__('Security Control', 'gsheetconnector-for-fluentform')); ?>
+                  </div>
                   <div class="gsc-pro-grid">
                      <ul>
                         <li><?php esc_html_e('Prevent unauthorized changes', 'gsheetconnector-for-fluentform'); ?></li>
@@ -155,7 +163,9 @@ class GSCFFF_Fluentform_role_settings
                </div>
 
                <div>
-                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header"><?php echo esc_html(__('Management Benefits', 'gsheetconnector-for-fluentform')); ?></div>
+                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header">
+                     <?php echo esc_html(__('Management Benefits', 'gsheetconnector-for-fluentform')); ?>
+                  </div>
                   <div class="gsc-pro-grid">
                      <ul>
                         <li><?php esc_html_e('Grant access to trusted editors', 'gsheetconnector-for-fluentform'); ?></li>
@@ -167,7 +177,9 @@ class GSCFFF_Fluentform_role_settings
                </div>
 
                <div>
-                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header"><?php echo esc_html(__('Audit & Monitoring', 'gsheetconnector-for-fluentform')); ?></div>
+                  <div class="mb-20 fw-600 text-dark pro-roll-sub-header">
+                     <?php echo esc_html(__('Audit & Monitoring', 'gsheetconnector-for-fluentform')); ?>
+                  </div>
                   <div class="gsc-pro-grid">
                      <ul>
                         <li><?php esc_html_e('Track role-based changes', 'gsheetconnector-for-fluentform'); ?></li>
@@ -181,8 +193,7 @@ class GSCFFF_Fluentform_role_settings
 
             <!-- CTA -->
             <div class="gsc-pro-footer text-center">
-               <a href="https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro"
-                  target="_blank"
+               <a href="https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro" target="_blank"
                   class="btn btn-primary text-decoration-none link-hover-white">
                   <?php echo esc_html(__('Upgrade to Unlock', 'gsheetconnector-for-fluentform')); ?>
                </a>
@@ -194,8 +205,10 @@ class GSCFFF_Fluentform_role_settings
          <div class="gscfff-role-settings" id="gsc-googlesheet">
             <div class="wrap w-100 m-0">
                <div class="inner-wrap w-100 bg-white p-40 blur-pro-feature">
-                  <div class="heading mt-0"><?php echo esc_html__('Access Control', 'gsheetconnector-for-fluentform'); ?></div>
-                  <p><?php echo esc_html__('Control which user roles are allowed to access and manage the Google Sheets integration for your forms.', 'gsheetconnector-for-fluentform'); ?></p>
+                  <div class="heading mt-0"><?php echo esc_html__('Access Control', 'gsheetconnector-for-fluentform'); ?>
+                  </div>
+                  <p><?php echo esc_html__('Control which user roles are allowed to access and manage the Google Sheets integration for your forms.', 'gsheetconnector-for-fluentform'); ?>
+                  </p>
                   <div class="gscfff_fluentform-card">
                      <?php
                      GSCFFF_Fluentform_Connector_Utility::instance()->gscfff_fluentform_checkbox_roles_multi(
@@ -205,14 +218,26 @@ class GSCFFF_Fluentform_role_settings
                      ?>
                   </div>
                   <div class="gsc-access-info">
-                     <div class="para-heading fw-600 mb-20"><?php echo esc_html__('Permission Guidelines', 'gsheetconnector-for-fluentform'); ?></div>
+                     <div class="para-heading fw-600 mb-20">
+                        <?php echo esc_html__('Permission Guidelines', 'gsheetconnector-for-fluentform'); ?>
+                     </div>
                      <ul>
-              <li><?php echo esc_html__('Control which user roles can access the GSheetConnector plugin', 'gsheetconnector-for-fluentform'); ?></li>
-              <li><?php echo esc_html__('Allow selected users to manage Google Sheets integration settings', 'gsheetconnector-for-fluentform'); ?></li>
-              <li><?php echo esc_html__('Restrict access to sensitive features like feeds, logs, and configurations', 'gsheetconnector-for-fluentform'); ?></li>
-              <li><?php echo esc_html__('Only enabled roles will see the plugin menu in the admin panel', 'gsheetconnector-for-fluentform'); ?></li>
-              <li><?php echo esc_html__('Recommended: Allow only Administrators and trusted Editors', 'gsheetconnector-for-fluentform'); ?></li>
-            </ul>
+                        <li>
+                           <?php echo esc_html__('Control which user roles can access the GSheetConnector plugin', 'gsheetconnector-for-fluentform'); ?>
+                        </li>
+                        <li>
+                           <?php echo esc_html__('Allow selected users to manage Google Sheets integration settings', 'gsheetconnector-for-fluentform'); ?>
+                        </li>
+                        <li>
+                           <?php echo esc_html__('Restrict access to sensitive features like feeds, logs, and configurations', 'gsheetconnector-for-fluentform'); ?>
+                        </li>
+                        <li>
+                           <?php echo esc_html__('Only enabled roles will see the plugin menu in the admin panel', 'gsheetconnector-for-fluentform'); ?>
+                        </li>
+                        <li>
+                           <?php echo esc_html__('Recommended: Allow only Administrators and trusted Editors', 'gsheetconnector-for-fluentform'); ?>
+                        </li>
+                     </ul>
                   </div>
                </div>
                <div class="">
@@ -226,7 +251,7 @@ class GSCFFF_Fluentform_role_settings
       </form>
       </div>
       </div>
-<?php
+      <?php
    }
 }
 

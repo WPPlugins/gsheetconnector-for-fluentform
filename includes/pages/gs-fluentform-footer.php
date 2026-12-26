@@ -17,13 +17,13 @@ if (!defined('ABSPATH')) {
 
 function gscfff_remove_footer_admin()
 {
-?>
+      ?>
       <!---Start Footer Section--->
-      <div class="gsff-free">
-            <!--NEW FOOTER ONE--->
-            <div class="gsc-admin-footer-bar gsff-free">
+<div class="gsff-free">
+      <!--NEW FOOTER ONE--->
+      <div class="gsc-admin-footer-bar gsff-free">
 
-                  <!-- Left -->
+            <!-- Left -->
                   <div class="gsc-footer-left">
                         <?php echo esc_html__('Please rate', 'gsheetconnector-for-fluentform'); ?>
 
@@ -35,7 +35,8 @@ function gscfff_remove_footer_admin()
 
                         <?php echo esc_html__('on', 'gsheetconnector-for-fluentform'); ?>
 
-                        <a href="https://wordpress.org/support/plugin/gsheetconnector-for-fluentform/reviews/" target="_blank">
+                        <a href="https://wordpress.org/support/plugin/gsheetconnector-for-fluentform/reviews/"
+                              target="_blank">
                               <?php echo esc_html__('WordPress.org', 'gsheetconnector-for-fluentform'); ?>
                         </a>
 
@@ -48,31 +49,30 @@ function gscfff_remove_footer_admin()
 
                         <div class="gsc-footer-social">
 
-                              <a href="https://www.facebook.com/gsheetconnectorofficial" target="_blank" aria-label="Facebook">
+                              <a href="https://www.facebook.com/gsheetconnectorofficial" target="_blank"
+                                    aria-label="Facebook">
                                     <svg viewBox="0 0 24 24">
                                           <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
                                     </svg>
                               </a>
 
                               <a href="https://www.instagram.com/gsheetconnector" target="_blank" aria-label="Instagram">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"
-                                          xmlns="http://www.w3.org/2000/svg">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                                           <rect x="2" y="2" width="20" height="20" rx="5" />
                                           <circle cx="12" cy="12" r="4" fill="#fff" />
                                           <circle cx="17.5" cy="6.5" r="1.2" fill="#fff" />
                                     </svg>
                               </a>
 
-                              <a href="https://www.linkedin.com/company/gsheetconnector/" target="_blank" aria-label="Linkdin">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"
-                                          xmlns="http://www.w3.org/2000/svg">
+                              <a href="https://www.linkedin.com/company/gsheetconnector/" target="_blank"
+                                    aria-label="Linkdin">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                                           <rect x="2" y="2" width="20" height="20" rx="3" />
                                           <circle cx="7" cy="7" r="1.2" fill="#fff" />
                                           <rect x="6" y="10" width="2.5" height="7" fill="#fff" />
                                           <path d="M11 10h2v1.2c.5-.8 1.5-1.4 2.8-1.4
                         2 0 3.2 1.2 3.2 3.6V17h-2.5v-3.2
-                        c0-1.2-.4-2-1.6-2s-1.9.8-1.9 2V17H11z"
-                                                fill="#fff" />
+                        c0-1.2-.4-2-1.6-2s-1.9.8-1.9 2V17H11z" fill="#fff" />
                                     </svg>
                               </a>
 
@@ -112,8 +112,6 @@ function gscfff_remove_footer_admin()
                               ?>
                         </div>
 
-
-
                   </div>
 
             </div>
@@ -123,13 +121,15 @@ function gscfff_remove_footer_admin()
 
                   <!-- Bear Icon -->
                   <div class="assistant-icon" id="assistantBtn">
-                        <img src="<?php echo esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL); ?>/assets/img/gsheet-logo.svg" alt="GSheetConnectorSupport">
+                        <img src="<?php echo esc_url(GSCFFF_FLUENTFORM_CONNECTOR_URL); ?>/assets/img/gsheet-logo.svg"
+                              alt="GSheetConnectorSupport">
                   </div>
 
                   <!-- Popup Menu -->
                   <div class="assistant-menu" id="assistantMenu">
 
-                        <a href="https://gsheetconnector.com/docs/fluent-forms-gsheetconnector" target="_blank" class="menu-item d-flex align-center gap-10 fw-500">
+                        <a href="https://gsheetconnector.com/docs/fluent-forms-gsheetconnector" target="_blank"
+                              class="menu-item d-flex align-center gap-10 fw-500">
                               <span class="menu-icon">
                                     <!-- Docs Icon -->
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -138,7 +138,8 @@ function gscfff_remove_footer_admin()
                                     </svg>
                               </span> <?php echo esc_html__('Docs', 'gsheetconnector-for-fluentform'); ?>
                         </a>
-                        <a href="https://www.gsheetconnector.com/plugins" target="_blank" class="menu-item d-flex align-center gap-10 fw-500">
+                        <a href="https://www.gsheetconnector.com/plugins" target="_blank"
+                              class="menu-item d-flex align-center gap-10 fw-500">
                               <span class="menu-icon">
                                     <!-- Plugin Icon -->
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -148,7 +149,8 @@ function gscfff_remove_footer_admin()
                                     </svg>
                               </span><?php echo esc_html__('Plugins', 'gsheetconnector-for-fluentform'); ?>
                         </a>
-                        <a href="https://wordpress.org/support/plugin/gsheetconnector-for-fluentform/" target="_blank" class="menu-item d-flex align-center gap-10 fw-500">
+                        <a href="https://wordpress.org/support/plugin/gsheetconnector-for-fluentform/" target="_blank"
+                              class="menu-item d-flex align-center gap-10 fw-500">
                               <span class="menu-icon">
                                     <!-- Support Icon -->
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -168,12 +170,12 @@ function gscfff_remove_footer_admin()
             const btn = document.getElementById("assistantBtn");
             const menu = document.getElementById("assistantMenu");
 
-            btn.addEventListener("click", function() {
+            btn.addEventListener("click", function () {
                   menu.classList.toggle("active");
             });
 
             // Close when clicking outside
-            document.addEventListener("click", function(e) {
+            document.addEventListener("click", function (e) {
 
                   if (!btn.contains(e.target) && !menu.contains(e.target)) {
                         menu.classList.remove("active");
@@ -183,7 +185,7 @@ function gscfff_remove_footer_admin()
       </script>
 
 
-<?php
+      <?php
 }
 add_filter('admin_footer_text', 'gscfff_remove_footer_admin');
 

@@ -4,7 +4,7 @@
  * Plugin Name: GSheetConnector for FluentForm
  * Plugin URI: https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro
  * Description: Send your Fluent Forms data to your Google Sheets.
- * Version: 1.1.4
+ * Version: 1.1.5
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Author: GSheetConnector
@@ -19,13 +19,15 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
 /**
  * phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
  * phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
  */
+
 if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for-fluentform/gsheetconnector-for-fluentform.php')) {
 
-    if (! function_exists('gscfff_ff')) {
+    if (!function_exists('gscfff_ff')) {
 
         // Create a helper function for easy SDK access.
 
@@ -33,27 +35,27 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
         {
             global $gscfff_ff;
 
-            if (! isset($gscfff_ff)) {
+            if (!isset($gscfff_ff)) {
                 // Activate multisite network integration.
-                if (! defined('WP_FS__PRODUCT_20928_MULTISITE')) {
+                if (!defined('WP_FS__PRODUCT_20928_MULTISITE')) {
                     define('WP_FS__PRODUCT_20928_MULTISITE', true);
                 }
                 // Include Freemius SDK.
                 require_once dirname(__FILE__) . '/lib/vendor/freemius/start.php';
                 $gscfff_ff = fs_dynamic_init(array(
-                    'id'                  => '20928',
-                    'slug'                => 'gsheetconnector-for-fluentform',
-                    'type'                => 'plugin',
-                    'public_key'          => 'pk_aec51fceb5febbc08b0a0d651a6de',
-                    'is_premium'          => false,
-                    'has_addons'          => false,
-                    'has_paid_plans'      => false,
-                    'is_org_compliant'    => true,
-                    'menu'                => array(
-                        'slug'           => 'fluentform-google-sheet-config',
+                    'id' => '20928',
+                    'slug' => 'gsheetconnector-for-fluentform',
+                    'type' => 'plugin',
+                    'public_key' => 'pk_aec51fceb5febbc08b0a0d651a6de',
+                    'is_premium' => false,
+                    'has_addons' => false,
+                    'has_paid_plans' => false,
+                    'is_org_compliant' => true,
+                    'menu' => array(
+                        'slug' => 'fluentform-google-sheet-config',
                         'first-path' => (!is_multisite() ? 'admin.php?page=fluentform-google-sheet-config' : 'plugins.php'),
-                        'account'        => false,
-                        'support'        => false,
+                        'account' => false,
+                        'support' => false,
                     ),
                 ));
             }
@@ -76,8 +78,8 @@ if (is_plugin_active('gsheetconnector-for-fluentform-pro/gsheetconnector-for-flu
 
 // Declare some global constants
 
-define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.1.4');
-define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.1.4');
+define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION', '1.1.5');
+define('GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION', '1.1.5');
 define('GSCFFF_FLUENTFORM_CONNECTOR_ROOT', __DIR__);
 define('GSCFFF_FLUENTFORM_CONNECTOR_BASE_NAME', plugin_basename(__FILE__));
 define('GSCFFF_FLUENTFORM_CONNECTOR_PATH', plugin_dir_path(__FILE__));
@@ -91,6 +93,7 @@ define('GSCFFF_FLUENTFORM_CONNECTOR_VERSION_API_URL', 'https://oauth.gsheetconne
 if (!class_exists('GSCFFF_Fluentform_Connector_Utility')) {
     include GSCFFF_FLUENTFORM_CONNECTOR_ROOT . '/includes/class-gs-utility.php';
 }
+
 GSCFFF_Fluentform_Connector_Utility::register_last_email_hooks();
 
 if (!class_exists('GSCFFF_Credential_Crypto')) {
@@ -127,7 +130,6 @@ class GSCFFF_FluentForm_Connector_Init
         // Run on plugin uninstall
         register_uninstall_hook(__FILE__, array('GSCFFF_FluentForm_Connector_Init', 'gscfff_fluentform_connector_uninstall'));
 
-
         // Run upgrade tasks
         add_action('admin_init', array($this, 'run_on_upgrade'));
 
@@ -156,19 +158,25 @@ class GSCFFF_FluentForm_Connector_Init
 
         // Invalidate the cached form-field map whenever a Fluent Form is saved.
         add_action('fluentform_after_form_update', array($this, 'flush_form_fields_cache'), 10, 1);
+
         // redirect plugin after activation
         add_action('admin_init', array($this, 'gscfff_maybe_redirect_after_activation'));
 
+        // Ensure the plugin's database and options are set up for the current site.
         add_action('admin_init', array($this, 'gscfff_ensure_site_setup'));
+
+        // Setup new site in a multisite network when a new site is created.
         add_action('wp_initialize_site', array($this, 'gscfff_setup_new_site'), 99, 1);
 
         // Display widget to dashboard
         add_action('wp_dashboard_setup', array($this, 'gscfff_fluentform_summary_widget'));
     }
+
     /**
      * Called on activation.
      * Creates the options and DB (required by per site)
      */
+
     private function gscfff_setup_current_site()
     {
         $this->add_admin_database();
@@ -181,6 +189,14 @@ class GSCFFF_FluentForm_Connector_Init
         update_option('gscfff_site_db_version', GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION, false);
     }
 
+    /**
+     * Ensure the plugin's database and options are set up for the current site.
+     * This is called on admin_init to handle cases where the plugin is activated
+     * on a multisite network and new sites are created after activation.
+     *
+     * @since 1.0.0
+     */
+
     public function gscfff_ensure_site_setup()
     {
         if (is_network_admin()) {
@@ -191,6 +207,13 @@ class GSCFFF_FluentForm_Connector_Init
         }
         $this->gscfff_setup_current_site();
     }
+
+    /**
+     * Setup new site in a multisite network when a new site is created.
+     *
+     * @param WP_Site $new_site The newly created site object.
+     * @since 1.0.0
+     */
 
     public function gscfff_setup_new_site($new_site)
     {
@@ -211,7 +234,7 @@ class GSCFFF_FluentForm_Connector_Init
     public function gscfff_fluentform_summary_widget()
     {
         $title = "<img style='width:30px;margin-right: 10px;' src='" . GSCFFF_FLUENTFORM_CONNECTOR_URL . "assets/img/fluent-forms-gsc.png'>";
-        $title .= '<span>' . __('Fluent Forms - GSheetConnector', 'gsheetconnector-for-fluentform') . '</span>';
+        $title .= '<span>' . __('GSheetConnector for Fluent Forms', 'gsheetconnector-for-fluentform') . '</span>';
 
         wp_add_dashboard_widget(
             'gscfff_dashboard',
@@ -230,6 +253,7 @@ class GSCFFF_FluentForm_Connector_Init
     {
         include_once GSCFFF_FLUENTFORM_CONNECTOR_PATH . '/includes/pages/gs-fluentform-dashboard-widget.php';
     }
+
     /**
      * Adds a settings link to the plugin action row on the WordPress plugins page.
      *
@@ -239,9 +263,7 @@ class GSCFFF_FluentForm_Connector_Init
 
     public function gscfff_connector_settings_plugin_action_links($links)
     {
-        // We shouldn't encourage editing our plugin directly.
         unset($links['edit']);
-        // Add our custom links to the returned array value.
         return array_merge(
             array(
                 '<a href="' . admin_url('admin.php?page=fluentform-google-sheet-config&tab=dashboard') . '">' . __('Settings', 'gsheetconnector-for-fluentform') . '</a>',
@@ -258,6 +280,7 @@ class GSCFFF_FluentForm_Connector_Init
      * @param int $form_id The Fluent Form ID that was updated.
      * @return void
      */
+
     public function flush_form_fields_cache($form_id)
     {
         $form_id = absint($form_id);
@@ -309,8 +332,6 @@ class GSCFFF_FluentForm_Connector_Init
         }
     }
 
-
-
     /**
      * Send Fluent Forms form submission data to connected Google Sheets feed.
      *
@@ -333,15 +354,12 @@ class GSCFFF_FluentForm_Connector_Init
         try {
             $gscfff_form_id = $gscfff_form->id;
 
-            // Get submission object using FluentForm model
             $submission = \FluentForm\App\Models\Submission::find($entry_id);
             if (!$submission) {
                 return;
             }
 
-            // Decode response data from JSON
             $response_raw = $submission->response;
-
             $responseData = json_decode($response_raw, true);
             if (!is_array($responseData)) {
                 $responseData = [];
@@ -353,18 +371,15 @@ class GSCFFF_FluentForm_Connector_Init
             if (false === $gscfff_form_config) {
                 global $wpdb;
 
-                // Fetch form structure to get field labels
                 $gscfff_form_row = $wpdb->get_row(
                     $wpdb->prepare("SELECT form_fields FROM {$wpdb->prefix}fluentform_forms WHERE id = %d", $gscfff_form_id)
                 );
 
-                if (! $gscfff_form_row) {
+                if (!$gscfff_form_row) {
                     return;
                 }
 
                 $gscfff_form_config = json_decode($gscfff_form_row->form_fields, true);
-
-                // Cache the final array for 1 day
                 wp_cache_set($gscfff_cache_key, $gscfff_form_config, '', DAY_IN_SECONDS);
             }
 
@@ -389,7 +404,6 @@ class GSCFFF_FluentForm_Connector_Init
             $source_url = isset($_SERVER['_wp_http_referer']) ? sanitize_text_field(wp_unslash($_SERVER['_wp_http_referer'])) : '';
             $user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
 
-
             $user = strtolower($user_agent);
             if (strpos($user, 'windows') !== false) {
                 $device_type = 'Windows';
@@ -410,7 +424,6 @@ class GSCFFF_FluentForm_Connector_Init
             $flat_data['Browser'] = $user_agent;
             $flat_data['Device'] = $device_type;
 
-
             $mapped_data = [];
             foreach ($flat_data as $key => $gscfff_value) {
                 $label = $field_labels[$key] ?? ucwords(str_replace(['_', '-'], ' ', $key));
@@ -420,13 +433,8 @@ class GSCFFF_FluentForm_Connector_Init
             global $wpdb;
 
             $gscfff_table_name = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
-
-            // Current Fluent Form ID
             $gscfff_form_id = $gscfff_form->id;
 
-
-
-            // 2. Concatenate the query string instead of interpolating it inside braces
             $gscfff_feeds = $wpdb->get_results(
                 $wpdb->prepare(
                     "SELECT * FROM " . esc_sql($gscfff_table_name) . " WHERE form_id = %d AND status = %d",
@@ -443,8 +451,6 @@ class GSCFFF_FluentForm_Connector_Init
             include_once GSCFFF_FLUENTFORM_CONNECTOR_ROOT . '/lib/google-sheets.php';
 
             foreach ($gscfff_feeds as $gscfff_feed) {
-
-                //  Decode sheet details (JSON, with legacy serialized fallback).
                 $spreadsheetData = GSCFFF_Fluentform_Connector_Utility::decode_sheet_details($gscfff_feed->sheet_details);
 
                 if (empty($spreadsheetData)) {
@@ -452,35 +458,31 @@ class GSCFFF_FluentForm_Connector_Init
                 }
 
                 $spreadsheet_id = $spreadsheetData['sheet-id'] ?? '';
-                $gscfff_tab_name       = $spreadsheetData['sheet-tab-name'] ?? '';
-                $gscfff_tab_id         = $spreadsheetData['tab-id'] ?? '';
+                $gscfff_tab_name = $spreadsheetData['sheet-tab-name'] ?? '';
+                $gscfff_tab_id = $spreadsheetData['tab-id'] ?? '';
 
                 if (!$spreadsheet_id || !$gscfff_tab_name) {
 
                     continue;
                 }
 
-                //  Send data to Google Sheet. (add_row_feed() resolves the token
-                //  itself, so no separate auth() call is needed — P6.)
                 $doc = new GSC_FluentForm_GoogleSheet();
                 $doc->setSpreadsheetId($spreadsheet_id);
                 $doc->setWorkTabId($gscfff_tab_id);
 
                 $gscfff_success = $doc->add_row_feed($spreadsheet_id, $gscfff_tab_name, $mapped_data, false);
-
-                // Record the outcome in the activity log.
                 $this->log_sync_activity($gscfff_form, $entry_id, $spreadsheet_id, $gscfff_success);
 
-                // Never lose a submission: queue any failure for a scheduled retry.
                 if (!$gscfff_success) {
                     $this->enqueue_failed_row(array(
                         'spreadsheet_id' => $spreadsheet_id,
-                        'tab_name'       => $gscfff_tab_name,
-                        'tab_id'         => $gscfff_tab_id,
-                        'data'           => $mapped_data,
-                        'form_id'        => (int) $gscfff_form_id,
-                        'entry_id'       => (int) $entry_id,
-                        'attempts'       => 0,
+                        'tab_name' => $gscfff_tab_name,
+                        'tab_id' => $gscfff_tab_id,
+                        'data' => $mapped_data,
+                        'feed_id' => (int) $gscfff_feed->id,
+                        'form_id' => (int) $gscfff_form_id,
+                        'entry_id' => (int) $entry_id,
+                        'attempts' => 0,
                     ));
                 }
             }
@@ -488,6 +490,7 @@ class GSCFFF_FluentForm_Connector_Init
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log('FluentForms GSheetConnector Error (Entry ID: ' . $entry_id . '): ' . $e->getMessage());
         }
     }
+
     /**
      * Check if the given array is associative.
      *
@@ -515,6 +518,7 @@ class GSCFFF_FluentForm_Connector_Init
      * @param bool   $success  Whether the row was appended successfully.
      * @return void
      */
+
     private function log_sync_activity($form, $entry_id, $sheet_id, $success)
     {
         global $wpdb;
@@ -525,17 +529,17 @@ class GSCFFF_FluentForm_Connector_Init
         $wpdb->insert(
             $table,
             array(
-                'date'       => current_time('mysql'),
-                'form_id'    => isset($form->id) ? (int) $form->id : 0,
-                'form_name'  => isset($form->title) ? sanitize_text_field($form->title) : '',
-                'entry_id'   => (int) $entry_id,
-                'status'     => $success ? 'success' : 'failed',
+                'date' => current_time('mysql'),
+                'form_id' => isset($form->id) ? (int) $form->id : 0,
+                'form_name' => isset($form->title) ? sanitize_text_field($form->title) : '',
+                'entry_id' => (int) $entry_id,
+                'status' => $success ? 'success' : 'failed',
                 'error_type' => $success ? '' : 'sheet_append_failed',
-                'message'    => $success
+                'message' => $success
                     ? 'Row appended to Google Sheet.'
                     : 'Failed to append row; queued for retry.',
-                'sheet_id'   => sanitize_text_field((string) $sheet_id),
-                'user_id'    => get_current_user_id(),
+                'sheet_id' => sanitize_text_field((string) $sheet_id),
+                'user_id' => get_current_user_id(),
                 'ip_address' => isset($_SERVER['REMOTE_ADDR'])
                     ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR']))
                     : '',
@@ -552,6 +556,7 @@ class GSCFFF_FluentForm_Connector_Init
      * @param array $payload Row payload (spreadsheet_id, tab_name, tab_id, data, ...).
      * @return void
      */
+
     public function enqueue_failed_row($payload)
     {
         $queue = get_option('gscfff_failed_row_queue', array());
@@ -559,7 +564,6 @@ class GSCFFF_FluentForm_Connector_Init
             $queue = array();
         }
 
-        // Cap the queue so a persistent outage cannot bloat the options table.
         if (count($queue) >= 200) {
             array_shift($queue);
         }
@@ -580,6 +584,7 @@ class GSCFFF_FluentForm_Connector_Init
      * @since 1.1.1
      * @return void
      */
+
     public function process_failed_row_queue()
     {
         $queue = get_option('gscfff_failed_row_queue', array());
@@ -594,6 +599,20 @@ class GSCFFF_FluentForm_Connector_Init
         foreach ($queue as $item) {
             if (empty($item['spreadsheet_id']) || empty($item['data'])) {
                 continue;
+            }
+
+            if (!empty($item['feed_id'])) {
+                global $wpdb;
+                $status = $wpdb->get_var(
+                    $wpdb->prepare("SELECT status FROM {$wpdb->prefix}gscfff_fluentforms_db_settings WHERE id = %d", (int) $item['feed_id'])
+                );
+                if (null === $status) {
+                    continue;
+                }
+                if (1 !== (int) $status) {
+                    $remaining[] = $item;
+                    continue;
+                }
             }
 
             $doc = new GSC_FluentForm_GoogleSheet();
@@ -618,14 +637,13 @@ class GSCFFF_FluentForm_Connector_Init
             } else {
                 GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log(
                     '[GSheet] Dropping submission ' . (isset($item['entry_id']) ? $item['entry_id'] : '?') .
-                        ' after 5 failed retry attempts.'
+                    ' after 5 failed retry attempts.'
                 );
             }
         }
 
         update_option('gscfff_failed_row_queue', $remaining, false);
 
-        // Reschedule if work remains.
         if (!empty($remaining) && !wp_next_scheduled('gscfff_retry_failed_rows')) {
             wp_schedule_single_event(time() + 600, 'gscfff_retry_failed_rows');
         }
@@ -638,7 +656,7 @@ class GSCFFF_FluentForm_Connector_Init
     public function add_admin_menu()
     {
 
-        if (! current_user_can('manage_options')) {
+        if (!current_user_can('manage_options')) {
             return;
         }
 
@@ -662,7 +680,6 @@ class GSCFFF_FluentForm_Connector_Init
         include(GSCFFF_FLUENTFORM_CONNECTOR_PATH . "includes/pages/google-sheet-settings.php");
     }
 
-
     /**
      * Called on activation.
      * Creates the site_options (required for all the sites in a multi-site setup)
@@ -673,7 +690,6 @@ class GSCFFF_FluentForm_Connector_Init
 
     private function run_on_activation()
     {
-        // Save plugin version.
         $plugin_options = get_site_option('gscfff_google_sheet_info');
 
         if (false === $plugin_options) {
@@ -686,7 +702,6 @@ class GSCFFF_FluentForm_Connector_Init
             $this->run_on_upgrade();
         }
 
-        // Fetch and save the API credentails.
         GSCFFF_Fluentform_Connector_Utility::instance()->save_api_credentials();
         $this->add_admin_database();
     }
@@ -702,12 +717,10 @@ class GSCFFF_FluentForm_Connector_Init
         $this->run_on_activation();
 
         if (function_exists('is_multisite') && is_multisite()) {
-            // check if it is a network activation - if so, run the activation function for each blog id
             if ($network_wide) {
-                // Get all blog IDs using native WP core function to bypass $wpdb
                 $sites = get_sites([
                     'fields' => 'ids',
-                    'number' => 0, // 0 retrieves all sites across the network
+                    'number' => 0,
                 ]);
 
                 if (!empty($sites)) {
@@ -721,7 +734,6 @@ class GSCFFF_FluentForm_Connector_Init
             }
         }
 
-        // for non-network sites only
         $this->run_for_site();
         set_transient('gscfff_activation_redirect', true, 30);
     }
@@ -757,6 +769,7 @@ class GSCFFF_FluentForm_Connector_Init
         wp_safe_redirect(admin_url('admin.php?page=fluentform-google-sheet-config&tab=dashboard'));
         exit;
     }
+
     /**
      * Called on activation.
      * Creates the options and DB (required by per site)
@@ -786,13 +799,12 @@ class GSCFFF_FluentForm_Connector_Init
             if (!get_option('gscfff_free_install_time')) {
                 update_option('gscfff_free_install_time', time());
             }
-            // GDPR notice, "Powered by" credit and Privacy Policy notice start enabled.
-            // Only seeded when nothing is saved, so a choice made by the admin is kept.
+
             if (false === get_option('gscfff_free_privacy_settings')) {
                 add_option('gscfff_free_privacy_settings', array(
-                    'privacy'  => array('enabled' => 1, 'text' => '', 'page_id' => 0),
-                    'gdpr'     => array('enabled' => 1, 'text' => '', 'page_id' => 0),
-                    'branding' => array('enabled' => 1, 'display' => 'visible', 'nofollow' => 1),
+                    'privacy' => array('enabled' => 0, 'text' => '', 'page_id' => 0),
+                    'gdpr' => array('enabled' => 0, 'text' => '', 'page_id' => 0),
+                    'branding' => array('enabled' => 0, 'display' => 'visible', 'nofollow' => 1),
                 ));
             }
         } catch (Exception $e) {
@@ -808,27 +820,12 @@ class GSCFFF_FluentForm_Connector_Init
 
     public function gscfff_fluentform_connector_deactivate($network_wide)
     {
-        // Clear the scheduled retry event so no orphaned cron job remains.
+
         $timestamp = wp_next_scheduled('gscfff_retry_failed_rows');
         if ($timestamp) {
             wp_unschedule_event($timestamp, 'gscfff_retry_failed_rows');
         }
         wp_clear_scheduled_hook('gscfff_retry_failed_rows');
-    }
-
-    /**
-     * Called on uninstall - deletes site_options
-     *
-     * @since 1.0.0
-     */
-
-    private static function run_on_uninstall_free()
-    {
-        if (!defined('ABSPATH') && !defined('WP_UNINSTALL_PLUGIN')) {
-            exit();
-        }
-
-        delete_site_option('gscfff_google_sheet_info');
     }
 
     /**
@@ -841,19 +838,17 @@ class GSCFFF_FluentForm_Connector_Init
     public static function gscfff_fluentform_connector_uninstall()
     {
         if (function_exists('is_multisite') && is_multisite()) {
-            // Get all blog IDs using native WP core function to bypass $wpdb and handle caching
             $blog_ids = get_sites([
                 'fields' => 'ids',
-                'number' => 0, // 0 retrieves all sites across the network
+                'number' => 0,
             ]);
 
-            $all_opted_in = true; // NEW
+            $all_opted_in = true;
 
             if (!empty($blog_ids)) {
                 foreach ($blog_ids as $blog_id) {
                     switch_to_blog($blog_id);
 
-                    // NEW: read this BEFORE delete_for_site(), which removes the setting.
                     if (get_option('gscfff_uninstall_setting') !== '1') {
                         $all_opted_in = false;
                     }
@@ -863,7 +858,6 @@ class GSCFFF_FluentForm_Connector_Init
                 }
             }
 
-            // NEW: shared network data is removed only if every site chose to delete its data.
             if ($all_opted_in) {
                 delete_site_option('gscfff_google_sheet_info');
                 delete_site_option('gscfff_fluentform_free_api_creds');
@@ -872,20 +866,6 @@ class GSCFFF_FluentForm_Connector_Init
         }
 
         GSCFFF_FluentForm_Connector_Init::delete_for_site();
-    }
-    /**
-     * Called on uninstall - deletes site_options
-     *
-     * @since 1.0.0
-     */
-
-    private static function run_on_uninstall()
-    {
-        if (!defined('ABSPATH') && !defined('WP_UNINSTALL_PLUGIN')) {
-            exit();
-        }
-
-        delete_site_option('gscfff_google_sheet_info');
     }
 
     /**
@@ -929,6 +909,10 @@ class GSCFFF_FluentForm_Connector_Init
             // Failed-row retry queue
             delete_option('gscfff_failed_row_queue');
 
+            // Webhook feeds
+            delete_option('gscfff_webhooks');
+            delete_option('gscfff_webhook_next_id');
+
             // Performance migration flag
             delete_option('gscfff_feed_index_v1');
 
@@ -957,8 +941,6 @@ class GSCFFF_FluentForm_Connector_Init
 
             global $wpdb;
 
-            // Dismissible notices ("gscfff_free_notice_<key>" and "..._<key>_time").
-            // The "free" sub-prefix keeps the Pro add-on's notices untouched.
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time uninstall cleanup.
             $gscfff_notice_options = $wpdb->get_col(
                 $wpdb->prepare(
@@ -970,26 +952,18 @@ class GSCFFF_FluentForm_Connector_Init
                 delete_option($gscfff_notice_option);
             }
 
-            // 1. Clear any cached references to this table or its structure to satisfy NoCaching
             wp_cache_delete('gscfff_db_settings_table', 'time_to_live');
 
-            // 2. Run the drop operation
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange
             $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}gscfff_fluentforms_db_settings");
 
-            // Activity log table (free plugin only).
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange
             $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}gsc_fluentform_activity_log");
 
-           
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange
             $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}gsff_error_logs");
-        
-
-            // The preference itself goes last, once everything else is cleaned up.
             delete_option('gscfff_uninstall_setting');
 
-            // 3. Clear the main object cache after modifying structural database parameters
             wp_cache_flush();
         }
         try {
@@ -1015,6 +989,7 @@ class GSCFFF_FluentForm_Connector_Init
      *
      * @since 1.1.3
      */
+
     private function gscfff_enqueue_chart_assets()
     {
         wp_enqueue_script(
@@ -1045,7 +1020,7 @@ class GSCFFF_FluentForm_Connector_Init
 
     public function add_js_files()
     {
-        if (! is_admin()) {
+        if (!is_admin()) {
             return;
         }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -1070,7 +1045,7 @@ class GSCFFF_FluentForm_Connector_Init
             'gsc_vars',
             array(
                 'ajaxurl' => admin_url('admin-ajax.php'),
-                'nonce'   => wp_create_nonce('gscfff-ajax-nonce'),
+                'nonce' => wp_create_nonce('gscfff-ajax-nonce'),
             )
         );
 
@@ -1090,9 +1065,6 @@ class GSCFFF_FluentForm_Connector_Init
             true
         );
 
-        // P7: defer these non-critical admin scripts (WP 6.3+ loading strategy;
-        // ignored gracefully on older cores). They already load in the footer
-        // with a jQuery dependency, so execution order is preserved.
         if (function_exists('wp_script_add_data')) {
             foreach (
                 array(
@@ -1115,7 +1087,7 @@ class GSCFFF_FluentForm_Connector_Init
     public function add_css_files()
     {
 
-        if (! is_admin()) {
+        if (!is_admin()) {
             return;
         }
 
@@ -1213,6 +1185,13 @@ class GSCFFF_FluentForm_Connector_Init
         if (!class_exists('GSCFFF_Feed_Service')) {
             include GSCFFF_FLUENTFORM_CONNECTOR_PATH . 'includes/pages/feed/gs-feed-service.php';
         }
+        if (!class_exists('GSCFFF_Webhook')) {
+            include GSCFFF_FLUENTFORM_CONNECTOR_PATH . 'includes/webhook/class-gscfff-webhook.php';
+        }
+        GSCFFF_Webhook::instance();
+        if (!class_exists('GSCFFF_Feed_Import_Export')) {
+            include GSCFFF_FLUENTFORM_CONNECTOR_PATH . 'includes/pages/feed/gs-feed-import-export.php';
+        }
         if (!class_exists('GSCFFF_Fluentform_role_settings')) {
             include(GSCFFF_FLUENTFORM_CONNECTOR_PATH . 'includes/pages/gs-fluentform-role-setting.php');
         }
@@ -1237,18 +1216,14 @@ class GSCFFF_FluentForm_Connector_Init
         if (!empty($plugin_options) && $plugin_options['version'] == "1.0.11") {
             $this->upgrade_database_20();
         }
-        // update the version value
+
         $gscfff_GS_info = array(
             'version' => GSCFFF_FLUENTFORM_CONNECTOR_VERSION,
             'db_version' => GSCFFF_FLUENTFORM_CONNECTOR_DB_VERSION
         );
         update_site_option('gscfff_google_sheet_info', $gscfff_GS_info);
         $this->run_for_site();
-
-        // Encrypt Existing Method credentials saved in plaintext by older versions (runs once).
         $this->maybe_migrate_credentials_encryption();
-
-        // P4: ensure the feed table has the (form_id, status) index (runs once).
         $this->ensure_feed_table_indexes();
     }
 
@@ -1266,9 +1241,10 @@ class GSCFFF_FluentForm_Connector_Init
      * @since 1.1.3
      * @return void
      */
+
     private function maybe_migrate_credentials_encryption()
     {
-        if (get_option('gscfff_credentials_encrypted_v1') || ! GSCFFF_Credential_Crypto::is_available()) {
+        if (get_option('gscfff_credentials_encrypted_v1') || !GSCFFF_Credential_Crypto::is_available()) {
             return;
         }
 
@@ -1276,7 +1252,7 @@ class GSCFFF_FluentForm_Connector_Init
 
         // OAuth token.
         $token = get_option('gscfff_fluentform_token');
-        if (is_string($token) && '' !== $token && ! GSCFFF_Credential_Crypto::is_encrypted($token)) {
+        if (is_string($token) && '' !== $token && !GSCFFF_Credential_Crypto::is_encrypted($token)) {
             $encrypted = GSCFFF_Credential_Crypto::encrypt($token);
 
             if (GSCFFF_Credential_Crypto::is_encrypted($encrypted) && GSCFFF_Credential_Crypto::decrypt($encrypted) === $token) {
@@ -1294,10 +1270,10 @@ class GSCFFF_FluentForm_Connector_Init
 
         if (is_array($creds)) {
             $encrypted_creds = $creds;
-            $changed         = false;
+            $changed = false;
 
             foreach ($creds as $creds_key => $creds_value) {
-                if (! is_string($creds_value) || '' === $creds_value || GSCFFF_Credential_Crypto::is_encrypted($creds_value)) {
+                if (!is_string($creds_value) || '' === $creds_value || GSCFFF_Credential_Crypto::is_encrypted($creds_value)) {
                     continue;
                 }
 
@@ -1305,7 +1281,7 @@ class GSCFFF_FluentForm_Connector_Init
 
                 if (GSCFFF_Credential_Crypto::is_encrypted($encrypted) && GSCFFF_Credential_Crypto::decrypt($encrypted) === $creds_value) {
                     $encrypted_creds[$creds_key] = $encrypted;
-                    $changed                     = true;
+                    $changed = true;
                 } else {
                     $all_done = false;
                 }
@@ -1338,6 +1314,7 @@ class GSCFFF_FluentForm_Connector_Init
      * @since 1.1.2
      * @return void
      */
+
     public function ensure_feed_table_indexes()
     {
         if (get_option('gscfff_feed_index_v1')) {
@@ -1347,14 +1324,12 @@ class GSCFFF_FluentForm_Connector_Init
         global $wpdb;
         $table = $wpdb->prefix . 'gscfff_fluentforms_db_settings';
 
-        // Only touch the table if it exists.
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table)));
         if ($exists !== $table) {
             return;
         }
 
-        // Add the index only if it is not already present (avoids duplicates).
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $has_index = $wpdb->get_var(
             $wpdb->prepare(
@@ -1371,16 +1346,22 @@ class GSCFFF_FluentForm_Connector_Init
         update_option('gscfff_feed_index_v1', 1, false);
     }
 
+    /**
+     * Upgrade the database to version 2.0.
+     *
+     * This method is called during plugin upgrade to ensure that the database
+     * schema is updated for all sites in a multisite network or for a single site.
+     *
+     * @since 2.0.0
+     */
+
     public function upgrade_database_20()
     {
-        // global $wpdb; // No longer needed as we bypass direct SQL execution
 
-        // look through each of the blogs and upgrade the DB
         if (function_exists('is_multisite') && is_multisite()) {
-            // Fetch all network site IDs using the standard core API to ensure caching and compliance
             $blog_ids = get_sites([
                 'fields' => 'ids',
-                'number' => 0, // Retrieves all sites across the network safely
+                'number' => 0,
             ]);
 
             if (!empty($blog_ids)) {
@@ -1396,11 +1377,17 @@ class GSCFFF_FluentForm_Connector_Init
         $this->upgrade_helper_20();
     }
 
+    /**
+     * Helper function to perform the database upgrade for a single site.
+     *
+     * @since 2.0.0
+     */
+
     public function upgrade_helper_20()
     {
-        // Add the transient to redirect.
         $this->add_admin_database();
     }
+
     /**
      * Function for creating database table
      * @since 1.0.0
@@ -1473,18 +1460,14 @@ class GSCFFF_FluentForm_Connector_Init
      * @return array Amended array of links.    * 
      * @since 1.5
      */
+
     public function gscfff_connector_plugin_action_links($links)
     {
-        // Define the text for the "Get Pro" link
         $go_pro_text = esc_html__('Upgrade to Pro', 'gsheetconnector-for-fluentform');
-
-        // Check if the Pro version of the plugin is installed and activated
         if (is_plugin_active('gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro')) {
-            // If Pro version is active, return the links without adding the "Get Pro" link
             return $links;
         }
 
-        // Add the action link to the plugin page with green color styling
         $links['go_pro'] = sprintf(
             '<a href="%s" target="_blank" class="gsheetconnector-pro-link" style="color: green;">%s</a>',
             esc_url('https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro'),
@@ -1494,5 +1477,5 @@ class GSCFFF_FluentForm_Connector_Init
         return $links;
     }
 }
-// Initialize the google sheet connector class
+
 $gscfff_init = new GSCFFF_FluentForm_Connector_Init();

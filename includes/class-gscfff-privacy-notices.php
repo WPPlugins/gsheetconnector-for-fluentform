@@ -22,21 +22,30 @@ class GSCFFF_Privacy_Notices
 {
     const OPTION = 'gscfff_free_privacy_settings';
 
-    // Notices ('privacy' / 'gdpr') already printed during this page load.
     private static $rendered = array();
 
     public function __construct()
     {
+        // Handle AJAX requests to save privacy settings.
         add_action('wp_ajax_gscfff_free_save_privacy_setting', array($this, 'save_settings'));
+
+        // Handle AJAX requests to preview the Fluent Form.
         add_action('wp_ajax_gscfff_free_preview_form', array($this, 'preview_form'));
 
+        // Register and enqueue frontend styles.
         add_action('wp_enqueue_scripts', array($this, 'register_frontend_style'));
 
+        // Append privacy notices after the Fluent Form is rendered.
         add_action('fluentform/after_form_render', array($this, 'append_frontend_notices'), 10, 1);
 
         // Fallback for the Privacy Policy page when it has no Fluent form of its own.
         add_filter('the_content', array($this, 'append_page_notice_fallback'), 20);
     }
+
+    /**
+     * Register the plugin's frontend stylesheet.
+     * Define the CSS file path and plugin version for frontend style management.
+     */
 
     public function register_frontend_style()
     {
@@ -53,6 +62,7 @@ class GSCFFF_Privacy_Notices
      *
      * @param object $form Fluent form object.
      */
+
     public function append_frontend_notices($form)
     {
         wp_enqueue_style('gscfff-frontend');
@@ -60,11 +70,14 @@ class GSCFFF_Privacy_Notices
         $settings = $this->get_notice_settings();
 
         $privacy = $this->build_notice_markup($settings['privacy'], 'gscfff-frontend-privacy-notice', 'privacy');
-        $gdpr    = $this->build_notice_markup($settings['gdpr'], 'gscfff-frontend-gdpr-notice', 'gdpr');
-
-        // Order: privacy notice, GDPR notice, branding credit. Builders escape their own output.
+        $gdpr = $this->build_notice_markup($settings['gdpr'], 'gscfff-frontend-gdpr-notice', 'gdpr');
         echo $privacy . $gdpr . $this->get_branding_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     }
+
+    /**
+     * Append the privacy notice to pages when no Fluent Form has rendered it.
+     * Check page context and existing notices before generating and appending the notice markup.
+     */
 
     public function append_page_notice_fallback($content)
     {
@@ -76,17 +89,22 @@ class GSCFFF_Privacy_Notices
         }
 
         $settings = $this->get_notice_settings();
-        $notice   = $this->build_notice_markup($settings['privacy'], 'gscfff-frontend-privacy-notice', 'privacy');
+        $notice = $this->build_notice_markup($settings['privacy'], 'gscfff-frontend-privacy-notice', 'privacy');
 
         return $notice ? $content . $notice : $content;
     }
 
+    /**
+     * Generate the GSheetConnector branding HTML.
+     * Check branding settings and return the formatted attribution link when enabled and visible.
+     */
+
     public function get_branding_html()
     {
-        $all      = get_option(self::OPTION, array());
+        $all = get_option(self::OPTION, array());
         $branding = wp_parse_args(
             isset($all['branding']) && is_array($all['branding']) ? $all['branding'] : array(),
-            array('enabled' => 1, 'display' => 'visible', 'nofollow' => 1)
+            array('enabled' => 0, 'display' => 'visible', 'nofollow' => 1)
         );
 
         if (empty($branding['enabled']) || 'visible' !== $branding['display']) {
@@ -106,6 +124,7 @@ class GSCFFF_Privacy_Notices
      *
      * @return string
      */
+
     public function default_privacy_text()
     {
         $google_link = '<a href="' . esc_url('https://policies.google.com/privacy') . '" target="_blank" rel="noopener noreferrer">'
@@ -114,7 +133,7 @@ class GSCFFF_Privacy_Notices
         $gsc_link = '<a href="' . esc_url('https://www.gsheetconnector.com/privacy-policy') . '" target="_blank" rel="noopener noreferrer">'
             . esc_html__('GSheetConnector Privacy Policy', 'gsheetconnector-for-fluentform') . '</a>';
 
-        $html  = '<p><strong>' . esc_html__('Contact Form Submissions and Google Sheets Integration', 'gsheetconnector-for-fluentform') . '</strong></p>';
+        $html = '<p><strong>' . esc_html__('Contact Form Submissions and Google Sheets Integration', 'gsheetconnector-for-fluentform') . '</strong></p>';
         $html .= '<p>' . esc_html__('When you submit an inquiry through our website\'s contact forms, we collect the personal information you provide, such as your name, email address, phone number, and message details, for the purpose of processing your submission, responding to your inquiry, and providing relevant support.', 'gsheetconnector-for-fluentform') . '</p>';
 
         $html .= '<p><strong>' . esc_html__('Use of Third-Party Services', 'gsheetconnector-for-fluentform') . '</strong></p>';
@@ -143,10 +162,16 @@ class GSCFFF_Privacy_Notices
      *
      * @return string
      */
+
     public function default_gdpr_text()
     {
         return '<span>' . esc_html__('Your form submission will be securely sent to and stored in Google Sheets to help us process your request and respond to your inquiry.', 'gsheetconnector-for-fluentform') . '</span>';
     }
+
+    /**
+     * Generate the privacy or GDPR notice HTML markup.
+     * Validate notice settings, apply default text when needed, and return sanitized notice content.
+     */
 
     private function build_notice_markup($settings, $css_class, $type)
     {
@@ -154,14 +179,12 @@ class GSCFFF_Privacy_Notices
             return '';
         }
 
-        // The Privacy Policy notice belongs only on the designated Privacy Policy page.
         if ('privacy' === $type) {
             if (is_admin() || !function_exists('is_privacy_policy') || !is_privacy_policy()) {
                 return '';
             }
         }
 
-        // Until the text is customised, the default notice text is shown.
         $text = (string) ($settings['text'] ?? '');
         if ('' === trim(wp_strip_all_tags($text))) {
             $text = 'privacy' === $type ? $this->default_privacy_text() : $this->default_gdpr_text();
@@ -175,20 +198,26 @@ class GSCFFF_Privacy_Notices
         return sprintf('<div class="%s">%s</div>', esc_attr($css_class), wp_kses_post($text));
     }
 
+    /**
+     * Retrieve privacy and GDPR notice settings.
+     * Merge saved options with default values to ensure all required settings are available.
+     */
+
     private function get_notice_settings()
     {
         $settings = get_option(self::OPTION, array());
-        $defaults = array('enabled' => 1, 'text' => '', 'page_id' => 0);
+        $defaults = array('enabled' => 0, 'text' => '', 'page_id' => 0);
 
         return array(
             'privacy' => wp_parse_args($settings['privacy'] ?? array(), $defaults),
-            'gdpr'    => wp_parse_args($settings['gdpr'] ?? array(), $defaults),
+            'gdpr' => wp_parse_args($settings['gdpr'] ?? array(), $defaults),
         );
     }
 
     /**
      * AJAX: save the Privacy Policy, GDPR and branding settings together.
      */
+
     public function save_settings()
     {
         check_ajax_referer('gscfff-privacy-setting-ajax-nonce', 'nonce');
@@ -202,19 +231,19 @@ class GSCFFF_Privacy_Notices
             : 'visible';
 
         $settings = array(
-            'privacy'  => array(
+            'privacy' => array(
                 'enabled' => isset($_POST['gscfff_privacy_enable']) && 1 === (int) $_POST['gscfff_privacy_enable'] ? 1 : 0,
-                'text'    => isset($_POST['gscfff_privacy_text']) ? wp_kses_post(wp_unslash($_POST['gscfff_privacy_text'])) : '',
+                'text' => isset($_POST['gscfff_privacy_text']) ? wp_kses_post(wp_unslash($_POST['gscfff_privacy_text'])) : '',
                 'page_id' => 0,
             ),
-            'gdpr'     => array(
+            'gdpr' => array(
                 'enabled' => isset($_POST['gscfff_gdpr_enable']) && 1 === (int) $_POST['gscfff_gdpr_enable'] ? 1 : 0,
-                'text'    => isset($_POST['gscfff_gdpr_text']) ? wp_kses_post(wp_unslash($_POST['gscfff_gdpr_text'])) : '',
+                'text' => isset($_POST['gscfff_gdpr_text']) ? wp_kses_post(wp_unslash($_POST['gscfff_gdpr_text'])) : '',
                 'page_id' => 0,
             ),
             'branding' => array(
-                'enabled'  => isset($_POST['gscfff_branding_enable']) && 1 === (int) $_POST['gscfff_branding_enable'] ? 1 : 0,
-                'display'  => 'hidden' === $branding_display ? 'hidden' : 'visible',
+                'enabled' => isset($_POST['gscfff_branding_enable']) && 1 === (int) $_POST['gscfff_branding_enable'] ? 1 : 0,
+                'display' => 'hidden' === $branding_display ? 'hidden' : 'visible',
                 'nofollow' => isset($_POST['gscfff_branding_nofollow']) && 1 === (int) $_POST['gscfff_branding_nofollow'] ? 1 : 0,
             ),
         );
@@ -226,6 +255,7 @@ class GSCFFF_Privacy_Notices
     /**
      * AJAX: render a live preview of a Fluent form for the admin screen.
      */
+
     public function preview_form()
     {
         check_ajax_referer('gscfff-privacy-setting-ajax-nonce', 'nonce');

@@ -3,8 +3,6 @@
 if (!defined('ABSPATH')) {
     exit();
 }
-
-
 ?>
 
 <!--Start Pro Setting(Roll Permissions)-->

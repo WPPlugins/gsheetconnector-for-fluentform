@@ -3,9 +3,6 @@
 if (!defined('ABSPATH'))
     exit;
 
-// The Google Sheets integration now talks to the REST API v4 directly via
-// wp_remote_* (see add_row_feed / sheets_api_request), so the Google API PHP
-// client library is intentionally not required here.
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Backward compatibility.
 class GSC_FluentForm_GoogleSheet
 {
@@ -20,13 +17,13 @@ class GSC_FluentForm_GoogleSheet
      *
      * @since 1.0.0
      */
+
     private static function creds()
     {
-        // Stored encrypted since 1.1.3; plaintext from older versions passes through.
         return GSCFFF_Credential_Crypto::decrypt_array(
             is_multisite()
-                ? get_site_option('gscfff_fluentform_free_api_creds')
-                : get_option('gscfff_fluentform_free_api_creds')
+            ? get_site_option('gscfff_fluentform_free_api_creds')
+            : get_option('gscfff_fluentform_free_api_creds')
         );
     }
 
@@ -53,17 +50,18 @@ class GSC_FluentForm_GoogleSheet
     {
         try {
             $creds = self::creds();
-            if (!$creds) return;
+            if (!$creds)
+                return;
 
             $response = wp_remote_post(
                 'https://oauth2.googleapis.com/token',
                 [
                     'body' => [
-                        'code'          => $code,
-                        'client_id'     => $creds['client_id_web'],
+                        'code' => $code,
+                        'client_id' => $creds['client_id_web'],
                         'client_secret' => $creds['client_secret_web'],
-                        'redirect_uri'  => 'https://oauth.gsheetconnector.com/auth-api.php',
-                        'grant_type'    => 'authorization_code'
+                        'redirect_uri' => 'https://oauth.gsheetconnector.com/auth-api.php',
+                        'grant_type' => 'authorization_code'
                     ]
                 ]
             );
@@ -91,6 +89,7 @@ class GSC_FluentForm_GoogleSheet
             throw new LogicException('Auth error: ' . esc_html($e->getMessage()));
         }
     }
+
     /**
      * GET GOOGLE USER EMAIL FROM ACCESS TOKEN
      *
@@ -144,6 +143,7 @@ class GSC_FluentForm_GoogleSheet
             return false;
         }
     }
+
     /**
      * avd_googlesheet_pro::gsheet_print_google_account_email
      *
@@ -158,16 +158,11 @@ class GSC_FluentForm_GoogleSheet
 
     public function gsheet_print_google_account_email()
     {
-        // P1: request-static cache — never resolve the email more than once per
-        // request, even if several UI components ask for it during one render.
         static $request_cache = null;
         if (null !== $request_cache) {
             return $request_cache;
         }
 
-        // P1: persistent cache — only successful lookups are cached (never cache
-        // failed API responses). This avoids a blocking Google userinfo call on
-        // every admin render once the cache is warm.
         $cached_email = get_transient('gscfff_connected_email');
         if (is_string($cached_email) && '' !== $cached_email) {
             $request_cache = $cached_email;
@@ -218,21 +213,18 @@ class GSC_FluentForm_GoogleSheet
                 return false;
             }
 
-            // Success: cache the value and only touch the DB when it changed.
             set_transient('gscfff_connected_email', $email, DAY_IN_SECONDS);
             $this->maybe_update_email_option($email);
 
             $request_cache = $email;
             return $email;
         } catch (Exception $e) {
-
-            // Do not cache failures; keep the stored option in sync only if it changed.
             $this->maybe_update_email_option('');
 
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log(
                 __METHOD__ .
-                    ' Error fetching email: ' .
-                    $e->getMessage()
+                ' Error fetching email: ' .
+                $e->getMessage()
             );
 
             $request_cache = false;
@@ -249,12 +241,14 @@ class GSC_FluentForm_GoogleSheet
      * @param string $email Email to persist ('' clears it).
      * @return void
      */
+
     private function maybe_update_email_option($email)
     {
         if (get_option('gscfff_fluentform_email_account') !== $email) {
             update_option('gscfff_fluentform_email_account', $email, false);
         }
     }
+
     /**
      * GET ACCESS TOKEN
      *
@@ -264,7 +258,6 @@ class GSC_FluentForm_GoogleSheet
     private function token()
     {
         try {
-            // Stored encrypted since 1.1.3; plaintext from older versions passes through.
             $tokenJson = GSCFFF_Credential_Crypto::decrypt(get_option('gscfff_fluentform_token'));
             $tokenData = json_decode((string) $tokenJson, true);
 
@@ -272,27 +265,19 @@ class GSC_FluentForm_GoogleSheet
                 return false;
             }
 
-
             if (!isset($tokenData['expire'])) {
-
                 update_option('gscfff_fluentform_email_account', '');
-
                 return false;
             }
 
             if (time() > intval($tokenData['expire'])) {
-
                 $newToken = $this->refresh($tokenData);
-
                 if (!empty($newToken['access_token'])) {
-
                     self::updateToken($newToken);
-
                     return $newToken['access_token'];
                 }
 
                 update_option('gscfff_fluentform_email_account', '');
-
                 return false;
             }
 
@@ -303,6 +288,7 @@ class GSC_FluentForm_GoogleSheet
             );
         }
     }
+
     /**
      * REFRESH ACCESS TOKEN USING GOOGLE OAUTH
      *
@@ -332,10 +318,10 @@ class GSC_FluentForm_GoogleSheet
                 'https://oauth2.googleapis.com/token',
                 [
                     'body' => [
-                        'client_id'     => $creds['client_id_web'],
+                        'client_id' => $creds['client_id_web'],
                         'client_secret' => $creds['client_secret_web'],
                         'refresh_token' => $token['refresh_token'] ?? '',
-                        'grant_type'    => 'refresh_token'
+                        'grant_type' => 'refresh_token'
                     ]
                 ]
             );
@@ -354,6 +340,7 @@ class GSC_FluentForm_GoogleSheet
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log("Refresh Auto Token fail! - " . $e->getMessage());
         }
     }
+
     /**
      * Store and update Google OAuth token for manual authentication.
      *
@@ -371,7 +358,6 @@ class GSC_FluentForm_GoogleSheet
     public static function updateToken($tokenData)
     {
 
-        // Invalid token response
         if (empty($tokenData['access_token'])) {
 
             update_option('gscfff_fluentform_email_account', '');
@@ -413,7 +399,6 @@ class GSC_FluentForm_GoogleSheet
                     update_option('gscfff_fluentform_verify', 'invalid');
                     $verify = get_option('gscfff_fluentform_verify');
 
-                    // Log permission error to error logs
                     if (class_exists('gsff_error_logs')) {
                         gsff_error_logs::log_to_db(
                             'Google_Auth_Permission_Error',
@@ -431,13 +416,13 @@ class GSC_FluentForm_GoogleSheet
                 }
             }
             $tokenJson = wp_json_encode($tokenData);
-            // Non-autoloaded storage for the sensitive token value (SEC-I1).
             update_option('gscfff_fluentform_token', GSCFFF_Credential_Crypto::encrypt($tokenJson), false);
         } catch (Exception $e) {
             GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log($e->getMessage());
             return;
         }
     }
+
     /**
      * AUTHENTICATE GOOGLE CLIENT FOR API ACCESS
      *
@@ -477,6 +462,7 @@ class GSC_FluentForm_GoogleSheet
             return false;
         }
     }
+
     /**
      * Get the active Google API access token based on selected auth mode
      *
@@ -508,6 +494,7 @@ class GSC_FluentForm_GoogleSheet
             return false;
         }
     }
+
     /**
      * Set the active Google Spreadsheet ID.
      *
@@ -586,6 +573,7 @@ class GSC_FluentForm_GoogleSheet
      * @param bool   $append         Reserved for API/back-compat; append is always used.
      * @return bool True on success, false on any failure.
      */
+
     public function add_row_feed($spreadsheet_id, $sheet_title, $data, $append = true)
     {
         try {
@@ -599,12 +587,10 @@ class GSC_FluentForm_GoogleSheet
             }
 
             $worksheet_id = (string) $this->getWorkTabId();
-            $base         = 'https://sheets.googleapis.com/v4/spreadsheets/';
+            $base = 'https://sheets.googleapis.com/v4/spreadsheets/';
 
-            // 1. Resolve the target tab title from its gid (sheetId) — cached (P2).
             $target_title = $this->get_cached_tab_title($spreadsheet_id, $worksheet_id, $token);
 
-            // Fall back to the tab title saved on the feed.
             if ('' === $target_title) {
                 $target_title = (string) $sheet_title;
             }
@@ -616,8 +602,6 @@ class GSC_FluentForm_GoogleSheet
                 return false;
             }
 
-            // 2. Read the header row (row 1) of the target tab — always live, so
-            //    columns added/reordered in Google Sheets are picked up at once.
             $headers = $this->get_header_row($spreadsheet_id, $worksheet_id, $target_title, $token);
 
             if (empty($headers)) {
@@ -627,10 +611,7 @@ class GSC_FluentForm_GoogleSheet
                 return false;
             }
 
-            // 3. Deterministic (exact, collision-free) header -> value matching.
             $insert_data = $this->map_row_to_headers($headers, $data);
-
-            // 4. Append the row.
             $append_url = $base . rawurlencode($spreadsheet_id) . '/values/' . rawurlencode($target_title)
                 . ':append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS';
 
@@ -659,13 +640,13 @@ class GSC_FluentForm_GoogleSheet
      * @param array $data    Associative array of label => value.
      * @return array Ordered row values aligned to $headers.
      */
+
     private function map_row_to_headers($headers, $data)
     {
         $normalize = static function ($str) {
             return strtolower(preg_replace('/[^a-z0-9]/', '', trim((string) $str)));
         };
 
-        // Build a normalized lookup; first occurrence wins (deterministic).
         $lookup = array();
         foreach ($data as $key => $val) {
             $norm = $normalize($key);
@@ -677,7 +658,7 @@ class GSC_FluentForm_GoogleSheet
 
         $row = array();
         foreach ($headers as $header) {
-            $norm  = $normalize($header);
+            $norm = $normalize($header);
             $row[] = ('' !== $norm && array_key_exists($norm, $lookup)) ? $lookup[$norm] : '';
         }
 
@@ -691,6 +672,7 @@ class GSC_FluentForm_GoogleSheet
      * @param string $spreadsheet_id Spreadsheet ID.
      * @return string
      */
+
     private static function meta_cache_key($spreadsheet_id)
     {
         return 'gscfff_sheet_meta_' . md5((string) $spreadsheet_id);
@@ -704,6 +686,7 @@ class GSC_FluentForm_GoogleSheet
      * @param string $worksheet_id   Tab gid.
      * @return string
      */
+
     private static function headers_cache_key($spreadsheet_id, $worksheet_id)
     {
         return 'gscfff_sheet_hdr_' . md5((string) $spreadsheet_id . '|' . (string) $worksheet_id);
@@ -720,6 +703,7 @@ class GSC_FluentForm_GoogleSheet
      * @param string $token          OAuth access token.
      * @return string Tab title, or '' if unresolved.
      */
+
     private function get_cached_tab_title($spreadsheet_id, $worksheet_id, $token)
     {
         $key = self::meta_cache_key($spreadsheet_id);
@@ -729,12 +713,12 @@ class GSC_FluentForm_GoogleSheet
             $meta = $this->sheets_api_request(
                 'GET',
                 'https://sheets.googleapis.com/v4/spreadsheets/' . rawurlencode($spreadsheet_id)
-                    . '?fields=sheets.properties(sheetId,title)',
+                . '?fields=sheets.properties(sheetId,title)',
                 $token
             );
 
             if (false === $meta) {
-                return ''; // Do not cache a failed lookup.
+                return '';
             }
 
             $map = array();
@@ -768,15 +752,11 @@ class GSC_FluentForm_GoogleSheet
      */
     private function get_header_row($spreadsheet_id, $worksheet_id, $tab_title, $token)
     {
-        // Deliberately NOT cached. The header row decides which column each
-        // value lands in, so a stale copy does not merely cost freshness — it
-        // silently writes every value into the wrong column. Header edits are
-        // made in Google Sheets, where the plugin has no way to learn about
-        // them, so the only safe read is a live one. Cost is a single-row GET.
+
         $resp = $this->sheets_api_request(
             'GET',
             'https://sheets.googleapis.com/v4/spreadsheets/' . rawurlencode($spreadsheet_id)
-                . '/values/' . rawurlencode($tab_title . '!1:1'),
+            . '/values/' . rawurlencode($tab_title . '!1:1'),
             $token
         );
 
@@ -784,7 +764,6 @@ class GSC_FluentForm_GoogleSheet
             return array();
         }
 
-        // Drop any previously cached row so upgrades cannot resurrect a stale layout.
         delete_transient(self::headers_cache_key($spreadsheet_id, $worksheet_id));
 
         return $resp['values'][0];
@@ -800,6 +779,7 @@ class GSC_FluentForm_GoogleSheet
      * @param string|null $worksheet_id   Tab gid, or null to only clear metadata.
      * @return void
      */
+
     public static function clear_sheet_cache($spreadsheet_id, $worksheet_id = null)
     {
         if (empty($spreadsheet_id)) {
@@ -826,14 +806,15 @@ class GSC_FluentForm_GoogleSheet
      * @param int        $max_retries Retries after the first attempt.
      * @return array|false Decoded JSON body (array) on success, false on failure.
      */
+
     private function sheets_api_request($method, $url, $token, $body = null, $max_retries = 2)
     {
         $args = array(
-            'method'  => $method,
+            'method' => $method,
             'timeout' => 15,
             'headers' => array(
                 'Authorization' => 'Bearer ' . $token,
-                'Content-Type'  => 'application/json',
+                'Content-Type' => 'application/json',
             ),
         );
 
@@ -841,7 +822,7 @@ class GSC_FluentForm_GoogleSheet
             $args['body'] = wp_json_encode($body);
         }
 
-        $attempt   = 0;
+        $attempt = 0;
         $last_note = '';
 
         do {
@@ -851,14 +832,13 @@ class GSC_FluentForm_GoogleSheet
                 $last_note = $response->get_error_message();
             } else {
                 $code = (int) wp_remote_retrieve_response_code($response);
-                $raw  = wp_remote_retrieve_body($response);
+                $raw = wp_remote_retrieve_body($response);
 
                 if ($code >= 200 && $code < 300) {
                     $decoded = json_decode($raw, true);
                     return is_array($decoded) ? $decoded : array();
                 }
 
-                // Non-retryable client errors (except 429) fail fast.
                 if ($code < 500 && 429 !== $code) {
                     GSCFFF_Fluentform_Connector_Utility::gscfff_debug_log(
                         '[GSheet] API ' . $method . ' ' . $code . ': ' . wp_strip_all_tags($raw)
@@ -871,7 +851,6 @@ class GSC_FluentForm_GoogleSheet
 
             $attempt++;
             if ($attempt <= $max_retries) {
-                // Bounded linear backoff (200ms, 400ms) to limit request latency.
                 usleep($attempt * 200000);
             }
         } while ($attempt <= $max_retries);

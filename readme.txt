@@ -7,7 +7,7 @@ Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: fluentform
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,19 +25,25 @@ Easily connect your Fluent Forms to Google Sheets without writing code. This plu
 = ⚡️ How to Use this Plugin =
 
 * **Step 1: In Google Sheets**
-➜ Log into your Google Account and open Google Sheets.  
-➜ Create a new Sheet and name it.  
-➜ Use or rename the default tab.  
+➜ Log into your Google Account and open Google Sheets.
+➜ Create a new Sheet and name it.
+➜ Use or rename the default tab.
 ➜ Copy the Sheet Name, Sheet ID, Tab Name, and Tab ID (Refer to Screenshots)
 
-* **Step 2: In WordPress Admin**  
-➜ Create or edit the Fluent Form you want to sync.  
-➜ Navigate to the "Google Sheets" tab.  
+* **Step 2: In WordPress Admin**
+➜ Create or edit the Fluent Form you want to sync.
+➜ Navigate to the "Google Sheets" tab.
 ➜ Paste the copied Sheet and Tab names and click "Save".
 
-* **Step 3: Set up Google Sheet Columns**  
-➜ In Row 1 of your Google Sheet, use "date" as the first column.  
+* **Step 3: Set up Google Sheet Columns**
+➜ In Row 1 of your Google Sheet, use "date" as the first column.
 ➜ Use Fluent Form field names (submission tags) as headers for the remaining columns.
+
+= 🔗 Webhooks =
+Send new Fluent Form submissions to an external HTTPS URL, such as an automation service or your own application. Go to `Fluent Form > Google Sheets > Settings > Webhooks`, choose a form, enter the webhook URL, map the form fields and enable the feed. The free version supports one webhook feed.
+
+= 📦 Feed Import and Export =
+Export a feed to a JSON file and import it again, on the same site or another one. The target site needs a form with the same name and field labels.
 
 = Important Notes =
 
@@ -76,6 +82,14 @@ If it spins indefinitely and doesn’t send, check:
 * Allow access via your Google account
 * Copy the generated code and paste it back into the plugin settings.
 
+= Why can't I enable a feed? =
+
+A feed can be enabled only after its Google Sheet is connected. Click "Connect Feed" in the popup, add the sheet details on the Edit Feed page and save.
+
+= How many webhooks can I create? =
+
+The free version supports one webhook feed. The URL must be a public HTTPS address.
+
 == External services ==
 
 This plugin connects Fluent Forms with Google Sheets using Google APIs.
@@ -99,8 +113,23 @@ This plugin connects Fluent Forms with Google Sheets using Google APIs.
 - Terms: https://www.gsheetconnector.com/terms-condition
 - Privacy: https://www.gsheetconnector.com/privacy-policy
 
+4. Webhooks (optional, configured by the site administrator)
+- Purpose: Send form submissions to an external URL chosen by the site administrator.
+- Data: The mapped form fields are sent to that URL on each new submission while the webhook is enabled. Sample values are sent when the webhook is tested. Nothing is sent until a webhook is set up and enabled.
+- Terms and Privacy: Determined by the service that receives the data. Please review its policies before enabling the webhook.
 
 == Changelog ==
+
+= 1.1.5 (26-12-2026) =
+* Added: Import and Export for Google Sheet feeds.
+* Added: Webhooks to send form submissions to an external HTTPS URL, in JSON or WordWrap format (one webhook feed in the free version).
+* Added: "Google Sheet Connection Required" popup when enabling a feed that is not connected.
+* Improved: Disabled feeds now keep their normal appearance in the feeds table and send no entries, including queued retries.
+* Improved: UI of the feeds table and the Google API Setting dropdown.
+* Changed: GDPR Notice, "Powered by GSheetConnector" Credit and Privacy Policy Notice are now disabled by default on new installations.
+* Fixed: Added missing permission checks to plugin installation and upgrade from the Extensions tab.
+* Fixed: The Extensions tab now installs plugin packages from WordPress.org only.
+* Fixed: Replaced the generic grey plug icon on the Freemius opt-in screen with the official GSheetConnector for FluentForm icon.
 
 = 1.1.4 (27-11-2026) =
 * Added: JetFormBuilder extension support for array-based configurations.
